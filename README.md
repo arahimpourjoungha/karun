@@ -88,7 +88,7 @@ headroom for forecasting above a person's own AR(1).
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[ml,dev]"      # installs wnirs from GitHub as a dependency
-pytest                          # 351 tests
+pytest                          # 353 tests
 ```
 
 Python ≥ 3.10.

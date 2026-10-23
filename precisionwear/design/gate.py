@@ -27,6 +27,10 @@ from .shape import DataShape
 
 PRECISION = frozenset({"precision", "precisiongroup", "casecontrol"})
 MULTI_PERSON = frozenset({"precisiongroup", "casecontrol"})
+# Test-retest analyses need repeated sessions, not dense sampling: a classic
+# two-session study (classed ``group``) supports them, and the per-analysis
+# minimums below still refuse one session per person.
+RETEST = MULTI_PERSON | {"group"}
 
 
 class DesignOverrideWarning(PrecisionwearWarning):
@@ -73,9 +77,9 @@ for _r in (
     Requirement("reliability_null", MULTI_PERSON, 4, 2,
                 "Between-person permutation null for the reliability curve: do a person's own sessions "
                 "reproduce their map better than other people's sessions do?"),
-    Requirement("fingerprint", MULTI_PERSON, 2, 2,
+    Requirement("fingerprint", RETEST, 2, 2,
                 "Identification of a person from one session among everybody's sessions."),
-    Requirement("icc_curve", MULTI_PERSON, 2, 3,
+    Requirement("icc_curve", RETEST, 2, 3,
                 "Test-retest ICC(2,1) of a k-session average, with subjects as targets."),
     Requirement("gtheory", PRECISION, 3, 1,
                 "Generalizability theory: R_c (within-person change) always, R_1F (between-person "

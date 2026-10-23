@@ -114,3 +114,12 @@ def test_planner_needs_enough_sessions():
     st = _identity_maps(np.random.default_rng(0), 1, 3, 0.3)
     with pytest.raises(DesignError, match="at least 4 sessions"):
         plan_sessions(st, MAP_KEY)
+
+
+def test_fingerprint_and_icc_on_a_two_session_test_retest_study():
+    """Two sessions per person is a test-retest study: the gate lets it through and both analyses run."""
+    st = map_study(np.random.default_rng(5), 8, 2, 40, var_pc=1.0, var_e=0.5)
+    fp = fingerprint(st, MAP_KEY)
+    assert fp.id_accuracy > 0.8 and fp.pval < 0.05
+    icc = icc_curve(st, MAP_KEY)
+    assert len(icc) >= 1

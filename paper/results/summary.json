@@ -4,7 +4,7 @@
     "jobs": 7,
     "python": "3.12.15",
     "machine": "arm64",
-    "total_runtime_s": 1212.8
+    "total_runtime_s": 111.3
   },
   "e01_design": {
     "n_analyses": 19,
@@ -13,7 +13,7 @@
       "precision": 10,
       "precisiongroup": 18,
       "precisiongroup, 4 people": 16,
-      "group": 0,
+      "group": 2,
       "casecontrol": 19
     },
     "chance_reported_equals_pool": true,
@@ -25,7 +25,7 @@
     },
     "fingerprint_perm_fpr_mean": 0.0451,
     "fingerprint_perm_fpr_max": 0.0733,
-    "runtime_s": 93.9
+    "runtime_s": 111.2
   },
   "e02_reliability": {
     "dissociation": {

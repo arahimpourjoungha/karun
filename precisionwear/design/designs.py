@@ -62,7 +62,8 @@ DESIGNS: dict[str, Design] = {d.id: d for d in (
     Design("group", "Group", "many", "one", 2, 1, description=(
         "Many people, one session each (or too few to model within-person variation). Each person is one "
         "observation; within-person change and coupling are confounded with measurement error and are not "
-        "offered.")),
+        "offered. When people have two or more sessions (a test-retest study), fingerprinting and the ICC "
+        "curve are offered, since they need repetition rather than dense sampling.")),
     Design("casecontrol", "Case-control precision", "arms", "many", 4, DENSE_MIN_SESSIONS, min_arms=2,
            min_subjects_per_arm=2, description=(
                "Two or more arms (for example patients and controls) of densely sampled people. Everything the "

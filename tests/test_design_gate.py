@@ -131,3 +131,14 @@ def test_shape_from_table_is_what_the_gate_counts():
     with warnings.catch_warnings():
         warnings.simplefilter("error")
         assert check(_study(3, 5), "rm_correlation", shape=sh).ok
+
+
+def test_two_session_test_retest_supports_fingerprint_and_icc():
+    """A conventional test-retest study (classed `group`) gets the analyses that need only repetition."""
+    from precisionwear.design import check
+    two = _study(6, 2)
+    assert infer_design(two).id == "group"
+    assert check(two, "fingerprint") and check(two, "icc_curve")
+    assert not check(two, "gtheory") and not check(two, "coupling")
+    one = _study(6, 1)
+    assert not check(one, "fingerprint") and not check(one, "icc_curve")
