@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+runs/
+*.egg-info/
+.DS_Store
+.pytest_cache/
+*.pt
+*.onnx
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg

@@ -1,0 +1,22 @@
+quantity,recovered,planted,ok,note
+fNIRS map from raw vs planted: slope,0.7034382120655183,1.0,True,r = 0.996; the GLM's regressor scaling
+EEG log alpha power from raw vs planted: slope,0.9597023736203227,1.0,True,r = 0.998
+design,casecontrol,casecontrol,True,
+"fNIRS Rc (one channel), raw / planted",0.389172706056252,0.41214232391503747,True,from the simulated maps directly: 0.40
+"fNIRS R1F (one channel), raw / planted",0.6050940371626664,0.617489470448486,True,from the simulated maps directly: 0.61
+fNIRS fingerprint accuracy,0.7166666666666667,chance 0.09,True,p = 0.002
+"EEG Rc (one channel), raw / planted",0.38421572757780187,0.38835008355841566,True,from the simulated maps directly: 0.38
+"EEG R1F (one channel), raw / planted",0.6198688120406718,0.6667229656271983,True,from the simulated maps directly: 0.63
+EEG fingerprint accuracy,0.425,chance 0.09,True,p = 0.002
+"change detection: share of channels called 'step', stepped vs other subjects",0.00 vs 0.00,2 of 10 subjects stepped,True,
+linear trend of OFC activation per week (rescaled),0.09331759009752245,0.1434240751489539,True,planted growth term alone 0.05; the rest is treatment-driven state change and step changes
+"within-person coupling sign, activation ~ ema:mood",0.2271995220490535,1.0,True,p = 0.000822
+"within-person coupling sign, activation ~ ema:stress",-0.28213859226073823,-1.0,True,p = 0.00114
+"between-person coupling, activation ~ ema:stress",0.19630361522624087,1.0,True,"opposite in sign to the within effect, as planted"
+lagged coupling: lag with the largest |r|,0,0,True,mood leads activation by k sessions
+design diagnostic: staggered (phase separable from time),True,True,True,Subjects switch at different times (staggered baselines): a time effect shared across people can be separated from treatment by multilevel_phase_effect
+treatment - baseline map: responsive minus other channels (rescaled),0.5276383117216773,0.49443213612693315,True,"responsive: S1-D10, S1-D12, S2-D10...; planted: mean treatment term over treated sessions"
+time-adjusted phase effect: dlPFC minus other regions (rescaled),0.3751060366876814,0.49443213612693315,True,only dlPFC is responsive
+per-person phase effect on dlPFC (Hedges' g): planted responders vs others,1.23 vs -0.27,9 responders,True,
+"person-specific VAR(1): mean autoregression, daily EMA",0.22989175473781573,0.4205052731861813,True,attenuated by EMA measurement error
+"person-specific VAR(1): r(estimated, planted) over all coefficients",0.6010937105400705,1.0,True,10 people

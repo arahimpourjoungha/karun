@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "precisionwear"
+version = "0.1.0"
+description = "Dense-sampled multimodal longitudinal analysis of wearable data: wristband, EMA, fNIRS and EEG"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "wnirs @ git+https://github.com/arahimpourjoungha/wnirs",
+    "numpy", "scipy", "pandas", "matplotlib", "statsmodels",
+]
+
+[project.optional-dependencies]
+ml = ["torch>=2.2", "scikit-learn"]
+dev = ["pytest", "pyflakes"]
+
+[tool.setuptools.packages.find]
+include = ["precisionwear*"]
+
+[tool.setuptools.package-data]
+precisionwear = ["data/*.csv", "data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

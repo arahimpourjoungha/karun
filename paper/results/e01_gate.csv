@@ -1,0 +1,115 @@
+design,analysis,ok,kind,reason
+session,reliability_curve,False,undefined,"reliability_curve is not defined for a 'session' design (one subject, too few sessions to be dense). Split-half reliability of a person's map against the number of sessions averaged. It needs one of: casecontrol, precision, precisiongroup."
+session,reliability_null,False,undefined,"reliability_null is not defined for a 'session' design (one subject, too few sessions to be dense). Between-person permutation null for the reliability curve: do a person's own sessions reproduce their map better than other people's sessions do? It needs one of: casecontrol, precisiongroup."
+session,fingerprint,False,undefined,"fingerprint is not defined for a 'session' design (one subject, too few sessions to be dense). Identification of a person from one session among everybody's sessions. It needs one of: casecontrol, precisiongroup."
+session,icc_curve,False,undefined,"icc_curve is not defined for a 'session' design (one subject, too few sessions to be dense). Test-retest ICC(2,1) of a k-session average, with subjects as targets. It needs one of: casecontrol, precisiongroup."
+session,gtheory,False,undefined,"gtheory is not defined for a 'session' design (one subject, too few sessions to be dense). Generalizability theory: R_c (within-person change) always, R_1F (between-person differences) from two subjects on. It needs one of: casecontrol, precision, precisiongroup."
+session,iv_metrics,False,undefined,"iv_metrics is not defined for a 'session' design (one subject, too few sessions to be dense). Intraindividual variability: order-free dispersion and order-bearing succession metrics. It needs one of: casecontrol, precision, precisiongroup."
+session,change_detection,False,undefined,"change_detection is not defined for a 'session' design (one subject, too few sessions to be dense). Constant vs linear drift vs step in one person's session series. It needs one of: casecontrol, precision, precisiongroup."
+session,growth_curve,False,undefined,"growth_curve is not defined for a 'session' design (one subject, too few sessions to be dense). Population trajectory across people (random intercept). It needs one of: casecontrol, precisiongroup."
+session,growth_random_slope,False,undefined,"growth_random_slope is not defined for a 'session' design (one subject, too few sessions to be dense). Between-person variance of individual rates of change. It needs one of: casecontrol, precisiongroup."
+session,growth_by_arm,False,undefined,"growth_by_arm is not defined for a 'session' design (one subject, too few sessions to be dense). Difference in average rate of change between arms. It needs one of: casecontrol."
+session,state_trait,False,undefined,"state_trait is not defined for a 'session' design (one subject, too few sessions to be dense). Within-person (state) versus between-person (trait) share of a feature's variance. It needs one of: casecontrol, precisiongroup."
+session,session_planner,False,undefined,"session_planner is not defined for a 'session' design (one subject, too few sessions to be dense). Sessions needed to reach a target reliability, from the reliability curve. It needs one of: casecontrol, precision, precisiongroup."
+session,coupling,False,undefined,"coupling is not defined for a 'session' design (one subject, too few sessions to be dense). Within-person coupling of two features by a person-mean-centred multilevel model. It needs one of: casecontrol, precision, precisiongroup."
+session,coupling_between,False,undefined,"coupling_between is not defined for a 'session' design (one subject, too few sessions to be dense). Between-person effect of the person means; withheld below 8 people. It needs one of: casecontrol, precisiongroup."
+session,coupling_random_slope,False,undefined,"coupling_random_slope is not defined for a 'session' design (one subject, too few sessions to be dense). Person-specific coupling slopes as a random effect. It needs one of: casecontrol, precisiongroup."
+session,person_correlation,False,undefined,"person_correlation is not defined for a 'session' design (one subject, too few sessions to be dense). Per-person rank correlation with Benjamini-Hochberg control across people. It needs one of: casecontrol, precision, precisiongroup."
+session,rm_correlation,False,undefined,"rm_correlation is not defined for a 'session' design (one subject, too few sessions to be dense). Repeated-measures correlation: one within-person slope shared by everybody. It needs one of: casecontrol, precision, precisiongroup."
+session,lagged_coupling,False,undefined,"lagged_coupling is not defined for a 'session' design (one subject, too few sessions to be dense). Coupling of one feature at session t with another at t + k. It needs one of: casecontrol, precision, precisiongroup."
+session,phase_moderation,False,undefined,"phase_moderation is not defined for a 'session' design (one subject, too few sessions to be dense). Whether within-person coupling differs between two phases. It needs one of: casecontrol, precision, precisiongroup."
+precision,reliability_curve,True,available,1 eligible subject(s) under the 'precision' design
+precision,reliability_null,False,undefined,"reliability_null is not defined for a 'precision' design (one subject with 20 sessions). Between-person permutation null for the reliability curve: do a person's own sessions reproduce their map better than other people's sessions do? It needs one of: casecontrol, precisiongroup."
+precision,fingerprint,False,undefined,"fingerprint is not defined for a 'precision' design (one subject with 20 sessions). Identification of a person from one session among everybody's sessions. It needs one of: casecontrol, precisiongroup."
+precision,icc_curve,False,undefined,"icc_curve is not defined for a 'precision' design (one subject with 20 sessions). Test-retest ICC(2,1) of a k-session average, with subjects as targets. It needs one of: casecontrol, precisiongroup."
+precision,gtheory,True,available,1 eligible subject(s) under the 'precision' design
+precision,iv_metrics,True,available,1 eligible subject(s) under the 'precision' design
+precision,change_detection,True,available,1 eligible subject(s) under the 'precision' design
+precision,growth_curve,False,undefined,"growth_curve is not defined for a 'precision' design (one subject with 20 sessions). Population trajectory across people (random intercept). It needs one of: casecontrol, precisiongroup."
+precision,growth_random_slope,False,undefined,"growth_random_slope is not defined for a 'precision' design (one subject with 20 sessions). Between-person variance of individual rates of change. It needs one of: casecontrol, precisiongroup."
+precision,growth_by_arm,False,undefined,growth_by_arm is not defined for a 'precision' design (one subject with 20 sessions). Difference in average rate of change between arms. It needs one of: casecontrol.
+precision,state_trait,False,undefined,"state_trait is not defined for a 'precision' design (one subject with 20 sessions). Within-person (state) versus between-person (trait) share of a feature's variance. It needs one of: casecontrol, precisiongroup."
+precision,session_planner,True,available,1 eligible subject(s) under the 'precision' design
+precision,coupling,True,available,1 eligible subject(s) under the 'precision' design
+precision,coupling_between,False,undefined,"coupling_between is not defined for a 'precision' design (one subject with 20 sessions). Between-person effect of the person means; withheld below 8 people. It needs one of: casecontrol, precisiongroup."
+precision,coupling_random_slope,False,undefined,"coupling_random_slope is not defined for a 'precision' design (one subject with 20 sessions). Person-specific coupling slopes as a random effect. It needs one of: casecontrol, precisiongroup."
+precision,person_correlation,True,available,1 eligible subject(s) under the 'precision' design
+precision,rm_correlation,True,available,1 eligible subject(s) under the 'precision' design
+precision,lagged_coupling,True,available,1 eligible subject(s) under the 'precision' design
+precision,phase_moderation,True,available,1 eligible subject(s) under the 'precision' design
+precisiongroup,reliability_curve,True,available,10 eligible subject(s) under the 'precisiongroup' design
+precisiongroup,reliability_null,True,available,10 eligible subject(s) under the 'precisiongroup' design
+precisiongroup,fingerprint,True,available,10 eligible subject(s) under the 'precisiongroup' design
+precisiongroup,icc_curve,True,available,10 eligible subject(s) under the 'precisiongroup' design
+precisiongroup,gtheory,True,available,10 eligible subject(s) under the 'precisiongroup' design
+precisiongroup,iv_metrics,True,available,10 eligible subject(s) under the 'precisiongroup' design
+precisiongroup,change_detection,True,available,10 eligible subject(s) under the 'precisiongroup' design
+precisiongroup,growth_curve,True,available,10 eligible subject(s) under the 'precisiongroup' design
+precisiongroup,growth_random_slope,True,available,10 eligible subject(s) under the 'precisiongroup' design
+precisiongroup,growth_by_arm,False,undefined,growth_by_arm is not defined for a 'precisiongroup' design (10 subjects with a median of 16 sessions each). Difference in average rate of change between arms. It needs one of: casecontrol.
+precisiongroup,state_trait,True,available,10 eligible subject(s) under the 'precisiongroup' design
+precisiongroup,session_planner,True,available,10 eligible subject(s) under the 'precisiongroup' design
+precisiongroup,coupling,True,available,10 eligible subject(s) under the 'precisiongroup' design
+precisiongroup,coupling_between,True,available,10 eligible subject(s) under the 'precisiongroup' design
+precisiongroup,coupling_random_slope,True,available,10 eligible subject(s) under the 'precisiongroup' design
+precisiongroup,person_correlation,True,available,10 eligible subject(s) under the 'precisiongroup' design
+precisiongroup,rm_correlation,True,available,10 eligible subject(s) under the 'precisiongroup' design
+precisiongroup,lagged_coupling,True,available,10 eligible subject(s) under the 'precisiongroup' design
+precisiongroup,phase_moderation,True,available,10 eligible subject(s) under the 'precisiongroup' design
+group,reliability_curve,False,undefined,"reliability_curve is not defined for a 'group' design (30 subjects with a median of 2 session(s) each). Split-half reliability of a person's map against the number of sessions averaged. It needs one of: casecontrol, precision, precisiongroup."
+group,reliability_null,False,undefined,"reliability_null is not defined for a 'group' design (30 subjects with a median of 2 session(s) each). Between-person permutation null for the reliability curve: do a person's own sessions reproduce their map better than other people's sessions do? It needs one of: casecontrol, precisiongroup."
+group,fingerprint,False,undefined,"fingerprint is not defined for a 'group' design (30 subjects with a median of 2 session(s) each). Identification of a person from one session among everybody's sessions. It needs one of: casecontrol, precisiongroup."
+group,icc_curve,False,undefined,"icc_curve is not defined for a 'group' design (30 subjects with a median of 2 session(s) each). Test-retest ICC(2,1) of a k-session average, with subjects as targets. It needs one of: casecontrol, precisiongroup."
+group,gtheory,False,undefined,"gtheory is not defined for a 'group' design (30 subjects with a median of 2 session(s) each). Generalizability theory: R_c (within-person change) always, R_1F (between-person differences) from two subjects on. It needs one of: casecontrol, precision, precisiongroup."
+group,iv_metrics,False,undefined,"iv_metrics is not defined for a 'group' design (30 subjects with a median of 2 session(s) each). Intraindividual variability: order-free dispersion and order-bearing succession metrics. It needs one of: casecontrol, precision, precisiongroup."
+group,change_detection,False,undefined,"change_detection is not defined for a 'group' design (30 subjects with a median of 2 session(s) each). Constant vs linear drift vs step in one person's session series. It needs one of: casecontrol, precision, precisiongroup."
+group,growth_curve,False,undefined,"growth_curve is not defined for a 'group' design (30 subjects with a median of 2 session(s) each). Population trajectory across people (random intercept). It needs one of: casecontrol, precisiongroup."
+group,growth_random_slope,False,undefined,"growth_random_slope is not defined for a 'group' design (30 subjects with a median of 2 session(s) each). Between-person variance of individual rates of change. It needs one of: casecontrol, precisiongroup."
+group,growth_by_arm,False,undefined,growth_by_arm is not defined for a 'group' design (30 subjects with a median of 2 session(s) each). Difference in average rate of change between arms. It needs one of: casecontrol.
+group,state_trait,False,undefined,"state_trait is not defined for a 'group' design (30 subjects with a median of 2 session(s) each). Within-person (state) versus between-person (trait) share of a feature's variance. It needs one of: casecontrol, precisiongroup."
+group,session_planner,False,undefined,"session_planner is not defined for a 'group' design (30 subjects with a median of 2 session(s) each). Sessions needed to reach a target reliability, from the reliability curve. It needs one of: casecontrol, precision, precisiongroup."
+group,coupling,False,undefined,"coupling is not defined for a 'group' design (30 subjects with a median of 2 session(s) each). Within-person coupling of two features by a person-mean-centred multilevel model. It needs one of: casecontrol, precision, precisiongroup."
+group,coupling_between,False,undefined,"coupling_between is not defined for a 'group' design (30 subjects with a median of 2 session(s) each). Between-person effect of the person means; withheld below 8 people. It needs one of: casecontrol, precisiongroup."
+group,coupling_random_slope,False,undefined,"coupling_random_slope is not defined for a 'group' design (30 subjects with a median of 2 session(s) each). Person-specific coupling slopes as a random effect. It needs one of: casecontrol, precisiongroup."
+group,person_correlation,False,undefined,"person_correlation is not defined for a 'group' design (30 subjects with a median of 2 session(s) each). Per-person rank correlation with Benjamini-Hochberg control across people. It needs one of: casecontrol, precision, precisiongroup."
+group,rm_correlation,False,undefined,"rm_correlation is not defined for a 'group' design (30 subjects with a median of 2 session(s) each). Repeated-measures correlation: one within-person slope shared by everybody. It needs one of: casecontrol, precision, precisiongroup."
+group,lagged_coupling,False,undefined,"lagged_coupling is not defined for a 'group' design (30 subjects with a median of 2 session(s) each). Coupling of one feature at session t with another at t + k. It needs one of: casecontrol, precision, precisiongroup."
+group,phase_moderation,False,undefined,"phase_moderation is not defined for a 'group' design (30 subjects with a median of 2 session(s) each). Whether within-person coupling differs between two phases. It needs one of: casecontrol, precision, precisiongroup."
+casecontrol,reliability_curve,True,available,12 eligible subject(s) under the 'casecontrol' design
+casecontrol,reliability_null,True,available,12 eligible subject(s) under the 'casecontrol' design
+casecontrol,fingerprint,True,available,12 eligible subject(s) under the 'casecontrol' design
+casecontrol,icc_curve,True,available,12 eligible subject(s) under the 'casecontrol' design
+casecontrol,gtheory,True,available,12 eligible subject(s) under the 'casecontrol' design
+casecontrol,iv_metrics,True,available,12 eligible subject(s) under the 'casecontrol' design
+casecontrol,change_detection,True,available,12 eligible subject(s) under the 'casecontrol' design
+casecontrol,growth_curve,True,available,12 eligible subject(s) under the 'casecontrol' design
+casecontrol,growth_random_slope,True,available,12 eligible subject(s) under the 'casecontrol' design
+casecontrol,growth_by_arm,True,available,12 eligible subject(s) under the 'casecontrol' design
+casecontrol,state_trait,True,available,12 eligible subject(s) under the 'casecontrol' design
+casecontrol,session_planner,True,available,12 eligible subject(s) under the 'casecontrol' design
+casecontrol,coupling,True,available,12 eligible subject(s) under the 'casecontrol' design
+casecontrol,coupling_between,True,available,12 eligible subject(s) under the 'casecontrol' design
+casecontrol,coupling_random_slope,True,available,12 eligible subject(s) under the 'casecontrol' design
+casecontrol,person_correlation,True,available,12 eligible subject(s) under the 'casecontrol' design
+casecontrol,rm_correlation,True,available,12 eligible subject(s) under the 'casecontrol' design
+casecontrol,lagged_coupling,True,available,12 eligible subject(s) under the 'casecontrol' design
+casecontrol,phase_moderation,True,available,12 eligible subject(s) under the 'casecontrol' design
+"precisiongroup, 4 people",reliability_curve,True,available,4 eligible subject(s) under the 'precisiongroup' design
+"precisiongroup, 4 people",reliability_null,True,available,4 eligible subject(s) under the 'precisiongroup' design
+"precisiongroup, 4 people",fingerprint,True,available,4 eligible subject(s) under the 'precisiongroup' design
+"precisiongroup, 4 people",icc_curve,True,available,4 eligible subject(s) under the 'precisiongroup' design
+"precisiongroup, 4 people",gtheory,True,available,4 eligible subject(s) under the 'precisiongroup' design
+"precisiongroup, 4 people",iv_metrics,True,available,4 eligible subject(s) under the 'precisiongroup' design
+"precisiongroup, 4 people",change_detection,True,available,4 eligible subject(s) under the 'precisiongroup' design
+"precisiongroup, 4 people",growth_curve,True,available,4 eligible subject(s) under the 'precisiongroup' design
+"precisiongroup, 4 people",growth_random_slope,False,too few data,growth_random_slope needs 8 subject(s) with at least 3 sessions in a known time order (distinct session order or numeric session labels); 4 of 4 qualify.
+"precisiongroup, 4 people",growth_by_arm,False,undefined,growth_by_arm is not defined for a 'precisiongroup' design (4 subjects with a median of 16 sessions each). Difference in average rate of change between arms. It needs one of: casecontrol.
+"precisiongroup, 4 people",state_trait,True,available,4 eligible subject(s) under the 'precisiongroup' design
+"precisiongroup, 4 people",session_planner,True,available,4 eligible subject(s) under the 'precisiongroup' design
+"precisiongroup, 4 people",coupling,True,available,4 eligible subject(s) under the 'precisiongroup' design
+"precisiongroup, 4 people",coupling_between,False,too few data,coupling_between needs 8 subject(s) with at least 5 sessions; 4 of 4 qualify.
+"precisiongroup, 4 people",coupling_random_slope,True,available,4 eligible subject(s) under the 'precisiongroup' design
+"precisiongroup, 4 people",person_correlation,True,available,4 eligible subject(s) under the 'precisiongroup' design
+"precisiongroup, 4 people",rm_correlation,True,available,4 eligible subject(s) under the 'precisiongroup' design
+"precisiongroup, 4 people",lagged_coupling,True,available,4 eligible subject(s) under the 'precisiongroup' design
+"precisiongroup, 4 people",phase_moderation,True,available,4 eligible subject(s) under the 'precisiongroup' design

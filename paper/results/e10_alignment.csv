@@ -1,0 +1,14 @@
+modality,feature,rule,statistic,sessions_with_value,sessions_total,readings_used,main_reason_missing
+ema,energetic,same_day_mean,mean,120,120,484,
+ema,happy,same_day_mean,mean,120,120,483,
+ema,mood,same_day_mean,mean,120,120,492,
+ema,relaxed,nearest,nearest,114,120,114,no readings in window
+ema,sad,same_day_mean,mean,120,120,479,
+ema,stress,same_day_mean,mean,120,120,492,
+ema,stressed,nearest,nearest,114,120,114,no readings in window
+ema,tired,same_day_mean,mean,120,120,486,
+wristband,HRV_RMSSD,previous_night,mean,118,120,118,no readings in window
+wristband,HeartRate,presession,mean,114,120,13202,no readings in window
+wristband,SleepEfficiency,previous_night,mean,118,120,118,no readings in window
+wristband,SleepMinutes,previous_night,sum,118,120,118,no readings in window
+wristband,Steps,daily_sum,sum,120,120,172800,

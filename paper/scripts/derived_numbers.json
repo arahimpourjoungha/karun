@@ -1,0 +1,118 @@
+{
+  "e01_reps_per_cell": 300,
+  "e01_null_fpr_range": [
+    0.0167,
+    0.0733
+  ],
+  "e02_n_dissociation_per_measure": 100,
+  "e02_n_recovery_studies": 200,
+  "e02_planner_people": 240,
+  "e02_Rc_single_mean_by_sessions": {
+    "4": 0.3151,
+    "6": 0.3355,
+    "8": 0.3304,
+    "12": 0.3231,
+    "16": 0.3367,
+    "24": 0.3302
+  },
+  "e02_Rc_single_planted": 0.3333,
+  "e02_R1F_single_planted": 0.5,
+  "e03_step_1.5_detect": {
+    "12": 0.3451,
+    "24": 0.6865
+  },
+  "e03_step_1.5_classified": {
+    "12": 0.2221,
+    "24": 0.498
+  },
+  "e03_drift_0.5_detect": {
+    "12": 0.4496,
+    "24": 1.0
+  },
+  "e03_drift_0.5_classified": {
+    "12": 0.2335,
+    "24": 0.8938
+  },
+  "e03_people_per_cell": 96,
+  "e04_reps_per_size": 150,
+  "e04_coverage_ci_16_32": {
+    "16": [
+      0.9267,
+      0.8735,
+      0.9586
+    ],
+    "24": [
+      0.9333,
+      0.8816,
+      0.9634
+    ],
+    "32": [
+      0.9333,
+      0.8816,
+      0.9634
+    ]
+  },
+  "e05_n_fallacy": 300,
+  "e05_n_fpr_per_tau": 400,
+  "e05_n_lagged_studies": 300,
+  "e05_n_phase_per_scenario": 300,
+  "e06_period_power_effect_0.5": {
+    "none": 0.385,
+    "linear": 0.3067,
+    "curved": 0.3567
+  },
+  "e06_n_studies_per_cell": 150,
+  "e06_early_n_pseudo_median": 9.0,
+  "e06_early_n_people_per_scenario": {
+    "effect": 720,
+    "null": 720
+  },
+  "e07_var_reps_per_T": 400,
+  "e07_mlvar_reps_per_size": 60,
+  "e08_catalogue_seeds": 40,
+  "e08_fingerprint_seeds": 32,
+  "e09_seeds": 24,
+  "e11_demo_oracle_within_vs_ar1": [
+    0.05,
+    0.0203,
+    0.0796
+  ],
+  "e11_demo_pooled_ridge_daily_hybrid_vs_ar1": [
+    0.0294,
+    -0.0035,
+    0.0623
+  ],
+  "e11_demo_pooled_ridge_hybrid_vs_ar1": [
+    0.0084,
+    -0.0373,
+    0.0541
+  ],
+  "e11_demo_oracle_vs_persistence": [
+    0.283,
+    0.2565,
+    0.3095
+  ],
+  "e11_demo_oracle_vs_person_mean": [
+    0.2008,
+    0.1699,
+    0.2317
+  ],
+  "e11_demo_perm_seeds_q_lt_0.05": {
+    "behaviour": 1,
+    "design": 0,
+    "eeg": 0,
+    "ema": 4,
+    "fnirs": 0,
+    "history": 5,
+    "wristband": 2
+  },
+  "e11_null_perm_seeds_q_lt_0.05": {
+    "behaviour": 0,
+    "design": 0,
+    "eeg": 0,
+    "ema": 0,
+    "fnirs": 0,
+    "history": 5,
+    "wristband": 0
+  }
+}

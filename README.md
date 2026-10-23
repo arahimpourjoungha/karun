@@ -1,0 +1,155 @@
+# precisionwear
+
+**Dense-sampled, multimodal, longitudinal analysis of wearable data.**
+
+`precisionwear` is a Python toolbox for studies that measure the *same people
+many times* with several wearables at once: wristband biosensors, ecological
+momentary assessment (EMA), wearable fNIRS and EEG. It brings every stream onto
+one per-session time base, then analyses it with methods built for
+many-session, single-person data. Every method is validated against planted
+ground truth in a built-in simulator.
+
+```
+ wristband CSV ─┐              ┌─ features: one value per person × session × measure
+ EMA export   ──┤  io → align ─┤
+ fNIRS (wnirs)──┤              └─ maps: per-session channel maps / connectivity
+ EEG (OpenBCI)──┘                        │
+                                         ▼
+          design gating ── refuses analyses the study design cannot support
+                                         │
+   longitudinal   reliability of change (R_c) vs of differences (R_1F), IIV,
+                  change detection, growth curves, session planner
+   coupling       within- vs between-person, lagged, phase-moderated
+   intervention   phase effects, time-confound diagnostic, stepped-wedge model,
+                  early response, cross-validated feature selection, multiverse
+   dynamics       person-specific and multilevel VAR, cross-modal lagged chains
+   ml             leakage-safe multimodal forecasting against strong baselines
+   simulate       a full multimodal study with planted ground truth (and raw files)
+```
+
+fNIRS processing comes from [`wnirs`](https://github.com/arahimpourjoungha/wnirs).
+
+## Why
+
+Dense sampling changes which questions a study can answer, and several
+standard tools give misleading answers when applied to it:
+
+- **Reliability statistics treat change as error.** A measure that tracks real
+  week-to-week change looks *unreliable* by test–retest standards.
+  `precisionwear` uses generalizability theory to estimate the reliability of
+  within-person change (R_c) and of between-person differences (R_1F)
+  separately.
+- **Within- and between-person effects can have opposite signs.** A pooled
+  correlation can get the sign wrong, so coupling analyses keep the two apart.
+- **Treatment is confounded with time** whenever every treatment session comes
+  after every baseline session. The toolbox measures this confound and warns
+  about it. It provides estimators that stay valid only under the designs that
+  allow them (staggered starts with a stepped-wedge model).
+- **Streams need measure-specific alignment.** Sleep belongs to the night before
+  a session, steps are summed and not averaged, and HRV is read before the
+  session. One window for everything gives wrong values.
+- **Zero-lag EEG connectivity fingerprints head shape, not brains.** The
+  default connectivity measures are robust to volume conduction.
+
+## Validation (all synthetic, planted ground truth)
+
+`python scripts/validation/run_all.py` reproduces every figure and table in
+`paper/figures/` and `paper/results/` (about 20 min on a laptop; `--quick` takes 2 min). Selected results:
+
+![reliability](paper/figures/e02_reliability.png)
+*G-theory separates a measure that tracks change from a stable trait measure
+(a), recovers planted R_c and R_1F across random designs (b–c), and the session
+planner predicts how many sessions a target reliability needs (h).*
+
+![coupling](paper/figures/e05_coupling.png)
+*The pooled slope has the wrong sign in every one of 300 simulated studies.
+Separating within- and between-person effects recovers both correctly (a–b).
+Lagged and phase-moderated coupling are recovered at the right lag and
+strength, at nominal error rates (d–f).*
+
+![intervention](paper/figures/e06_intervention.png)
+*Under drift, a naive treatment-vs-baseline test is significant about half the
+time with no effect. Only the stepped-wedge model in a staggered design stays
+valid under curved drift (a–c). Choosing "responsive" features on the same data
+that test them inflates the effect; held-out selection does not (e–f).*
+
+![eeg](paper/figures/e08_eeg.png)
+*People whose brains are identical but whose heads differ are "identified" by
+zero-lag EEG connectivity (aec, coh, plv) and not by volume-conduction-robust
+measures (b). With real individual coupling, the robust measures identify
+people (c).*
+
+The validation results (`paper/results/`) also record where methods fall short,
+for example multilevel VAR autoregression under Nickell bias, and the small
+headroom for forecasting above a person's own AR(1).
+
+## Install
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -e ".[ml,dev]"      # installs wnirs from GitHub as a dependency
+pytest                          # 351 tests
+```
+
+Python ≥ 3.10.
+
+## Quick start
+
+```python
+import precisionwear as pw
+
+sim = pw.simulate_study(pw.simulate.demo_config(n_subjects=8))   # Study + planted truth
+study = sim.study
+
+from precisionwear import align, longitudinal, coupling, intervention
+
+# streams (wristband, EMA) -> one value per session, with a rule per measure
+align.align(study, rules={"HRV_RMSSD": "previous_night"}, add=True)
+
+pw.available_analyses(study)            # what this design supports, and why not
+
+g = longitudinal.gtheory(study, ("fnirs", "NBack", "hbo_beta/task"))
+g.Rc, g.R1F                             # reliability of change vs of differences
+
+c = coupling.coupling(study, "fnirs:hbo_beta/task/dlPFC", "ema:happy")
+c.table                                 # within- and between-person effects, separately
+
+intervention.design_diagnostic(study)   # is treatment confounded with time?
+```
+
+From raw files to analyses, with every step checked against the simulator's
+truth: `examples/end_to_end.py`. It reads wristband exports, REDCap-style EMA,
+fNIRS headband recordings and OpenBCI EEG, aligns them, and runs the analyses.
+
+## Package layout
+
+| subpackage | contents |
+|---|---|
+| `io` | wristband readers with editable column mappings and brand presets; EMA reader (REDCap quirks, missing codes, item direction, compliance, composites) |
+| `align` | rule catalogue (pre-/post-session windows, previous night, daily sum, nearest prompt, rolling mean …) with per-measure defaults and a coverage report |
+| `fnirs` | adapter from `wnirs` recordings to features, maps and PFC-region summaries |
+| `eeg` | OpenBCI/CSV readers, montages, preprocessing, band power, peak alpha, asymmetry, aperiodic exponent, connectivity (wPLI, imaginary coherence, orthogonalised AEC, …) |
+| `design` | design inference and the analysis catalogue that gates every analysis |
+| `longitudinal` | reliability curve, fingerprinting, ICC, G-theory, IIV, change detection, growth curves, state/trait, session planner |
+| `coupling` | within/between coupling, per-person correlations, rmcorr, lagged coupling, phase moderation |
+| `intervention` | phase effects with permutation baselines, time-confound diagnostic, order-adjusted and stepped-wedge estimators, domain comparison, early response, cross-validated responsive features, multiverse, EZ-diffusion features |
+| `dynamics` | person-specific VAR(p) with bootstrap and surrogate tests, multilevel VAR(1), cross-modal lagged chains |
+| `ml` | daily panels, leakage guards, idiographic / pooled / sequence models, forward-chaining and leave-one-subject-out evaluation, modality ablation |
+| `simulate` | generative multimodal study with planted ground truth, presets (null, demo, confounded, staggered), raw-file writers |
+
+**A note on wristband presets:** the brand presets map vendor column names to
+canonical measures. None has been verified against a real export from that
+vendor yet, and each says so. Check the proposed mapping
+(`io.wristband.propose_mapping`) on your files.
+
+## Citation
+
+A toolbox paper is in preparation. Until it appears, please cite the
+platform paper behind the fNIRS methods:
+
+> Rahimpour Jounghani A. *et al.* **Wearable fNIRS platform for dense sampling
+> and precision functional neuroimaging.** *npj Digital Medicine* 8, 271 (2025).
+
+## License
+
+MIT, see `LICENSE`.

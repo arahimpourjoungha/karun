@@ -1,0 +1,97 @@
+n_subjects,n_sessions,outcome,reason
+1,1,refused,"growth_curve is not defined for a 'session' design (one subject, too few sessions to be dense). Population trajectory across people (random intercept). It needs one of: casecontrol, precisiongroup."
+1,2,refused,"growth_curve is not defined for a 'session' design (one subject, too few sessions to be dense). Population trajectory across people (random intercept). It needs one of: casecontrol, precisiongroup."
+1,3,refused,"growth_curve is not defined for a 'precision' design (one subject with 3 sessions). Population trajectory across people (random intercept). It needs one of: casecontrol, precisiongroup."
+1,4,refused,"growth_curve is not defined for a 'precision' design (one subject with 4 sessions). Population trajectory across people (random intercept). It needs one of: casecontrol, precisiongroup."
+1,5,refused,"growth_curve is not defined for a 'precision' design (one subject with 5 sessions). Population trajectory across people (random intercept). It needs one of: casecontrol, precisiongroup."
+1,6,refused,"growth_curve is not defined for a 'precision' design (one subject with 6 sessions). Population trajectory across people (random intercept). It needs one of: casecontrol, precisiongroup."
+1,7,refused,"growth_curve is not defined for a 'precision' design (one subject with 7 sessions). Population trajectory across people (random intercept). It needs one of: casecontrol, precisiongroup."
+1,8,refused,"growth_curve is not defined for a 'precision' design (one subject with 8 sessions). Population trajectory across people (random intercept). It needs one of: casecontrol, precisiongroup."
+2,1,refused,"growth_curve is not defined for a 'group' design (2 subjects with a median of 1 session(s) each). Population trajectory across people (random intercept). It needs one of: casecontrol, precisiongroup."
+2,2,refused,"growth_curve is not defined for a 'group' design (2 subjects with a median of 2 session(s) each). Population trajectory across people (random intercept). It needs one of: casecontrol, precisiongroup."
+2,3,refused,growth_curve needs 3 subject(s) with at least 3 sessions in a known time order (distinct session order or numeric session labels); 2 of 2 qualify.
+2,4,refused,growth_curve needs 3 subject(s) with at least 3 sessions in a known time order (distinct session order or numeric session labels); 2 of 2 qualify.
+2,5,refused,growth_curve needs 3 subject(s) with at least 3 sessions in a known time order (distinct session order or numeric session labels); 2 of 2 qualify.
+2,6,refused,growth_curve needs 3 subject(s) with at least 3 sessions in a known time order (distinct session order or numeric session labels); 2 of 2 qualify.
+2,7,refused,growth_curve needs 3 subject(s) with at least 3 sessions in a known time order (distinct session order or numeric session labels); 2 of 2 qualify.
+2,8,refused,growth_curve needs 3 subject(s) with at least 3 sessions in a known time order (distinct session order or numeric session labels); 2 of 2 qualify.
+3,1,refused,"growth_curve is not defined for a 'group' design (3 subjects with a median of 1 session(s) each). Population trajectory across people (random intercept). It needs one of: casecontrol, precisiongroup."
+3,2,refused,"growth_curve is not defined for a 'group' design (3 subjects with a median of 2 session(s) each). Population trajectory across people (random intercept). It needs one of: casecontrol, precisiongroup."
+3,3,intercept only,growth_random_slope needs 8 subject(s) with at least 3 sessions in a known time order (distinct session order or numeric session labels); 3 of 3 qualify.
+3,4,intercept only,growth_random_slope needs 8 subject(s) with at least 3 sessions in a known time order (distinct session order or numeric session labels); 3 of 3 qualify.
+3,5,intercept only,growth_random_slope needs 8 subject(s) with at least 3 sessions in a known time order (distinct session order or numeric session labels); 3 of 3 qualify.
+3,6,intercept only,growth_random_slope needs 8 subject(s) with at least 3 sessions in a known time order (distinct session order or numeric session labels); 3 of 3 qualify.
+3,7,intercept only,growth_random_slope needs 8 subject(s) with at least 3 sessions in a known time order (distinct session order or numeric session labels); 3 of 3 qualify.
+3,8,intercept only,growth_random_slope needs 8 subject(s) with at least 3 sessions in a known time order (distinct session order or numeric session labels); 3 of 3 qualify.
+4,1,refused,"growth_curve is not defined for a 'group' design (4 subjects with a median of 1 session(s) each). Population trajectory across people (random intercept). It needs one of: casecontrol, precisiongroup."
+4,2,refused,"growth_curve is not defined for a 'group' design (4 subjects with a median of 2 session(s) each). Population trajectory across people (random intercept). It needs one of: casecontrol, precisiongroup."
+4,3,intercept only,growth_random_slope needs 8 subject(s) with at least 3 sessions in a known time order (distinct session order or numeric session labels); 4 of 4 qualify.
+4,4,intercept only,growth_random_slope needs 8 subject(s) with at least 3 sessions in a known time order (distinct session order or numeric session labels); 4 of 4 qualify.
+4,5,intercept only,growth_random_slope needs 8 subject(s) with at least 3 sessions in a known time order (distinct session order or numeric session labels); 4 of 4 qualify.
+4,6,intercept only,growth_random_slope needs 8 subject(s) with at least 3 sessions in a known time order (distinct session order or numeric session labels); 4 of 4 qualify.
+4,7,intercept only,growth_random_slope needs 8 subject(s) with at least 3 sessions in a known time order (distinct session order or numeric session labels); 4 of 4 qualify.
+4,8,intercept only,growth_random_slope needs 8 subject(s) with at least 3 sessions in a known time order (distinct session order or numeric session labels); 4 of 4 qualify.
+5,1,refused,"growth_curve is not defined for a 'group' design (5 subjects with a median of 1 session(s) each). Population trajectory across people (random intercept). It needs one of: casecontrol, precisiongroup."
+5,2,refused,"growth_curve is not defined for a 'group' design (5 subjects with a median of 2 session(s) each). Population trajectory across people (random intercept). It needs one of: casecontrol, precisiongroup."
+5,3,intercept only,growth_random_slope needs 8 subject(s) with at least 3 sessions in a known time order (distinct session order or numeric session labels); 5 of 5 qualify.
+5,4,intercept only,growth_random_slope needs 8 subject(s) with at least 3 sessions in a known time order (distinct session order or numeric session labels); 5 of 5 qualify.
+5,5,intercept only,growth_random_slope needs 8 subject(s) with at least 3 sessions in a known time order (distinct session order or numeric session labels); 5 of 5 qualify.
+5,6,intercept only,growth_random_slope needs 8 subject(s) with at least 3 sessions in a known time order (distinct session order or numeric session labels); 5 of 5 qualify.
+5,7,intercept only,growth_random_slope needs 8 subject(s) with at least 3 sessions in a known time order (distinct session order or numeric session labels); 5 of 5 qualify.
+5,8,intercept only,growth_random_slope needs 8 subject(s) with at least 3 sessions in a known time order (distinct session order or numeric session labels); 5 of 5 qualify.
+6,1,refused,"growth_curve is not defined for a 'group' design (6 subjects with a median of 1 session(s) each). Population trajectory across people (random intercept). It needs one of: casecontrol, precisiongroup."
+6,2,refused,"growth_curve is not defined for a 'group' design (6 subjects with a median of 2 session(s) each). Population trajectory across people (random intercept). It needs one of: casecontrol, precisiongroup."
+6,3,intercept only,growth_random_slope needs 8 subject(s) with at least 3 sessions in a known time order (distinct session order or numeric session labels); 6 of 6 qualify.
+6,4,intercept only,growth_random_slope needs 8 subject(s) with at least 3 sessions in a known time order (distinct session order or numeric session labels); 6 of 6 qualify.
+6,5,intercept only,growth_random_slope needs 8 subject(s) with at least 3 sessions in a known time order (distinct session order or numeric session labels); 6 of 6 qualify.
+6,6,intercept only,growth_random_slope needs 8 subject(s) with at least 3 sessions in a known time order (distinct session order or numeric session labels); 6 of 6 qualify.
+6,7,intercept only,growth_random_slope needs 8 subject(s) with at least 3 sessions in a known time order (distinct session order or numeric session labels); 6 of 6 qualify.
+6,8,intercept only,growth_random_slope needs 8 subject(s) with at least 3 sessions in a known time order (distinct session order or numeric session labels); 6 of 6 qualify.
+7,1,refused,"growth_curve is not defined for a 'group' design (7 subjects with a median of 1 session(s) each). Population trajectory across people (random intercept). It needs one of: casecontrol, precisiongroup."
+7,2,refused,"growth_curve is not defined for a 'group' design (7 subjects with a median of 2 session(s) each). Population trajectory across people (random intercept). It needs one of: casecontrol, precisiongroup."
+7,3,intercept only,growth_random_slope needs 8 subject(s) with at least 3 sessions in a known time order (distinct session order or numeric session labels); 7 of 7 qualify.
+7,4,intercept only,growth_random_slope needs 8 subject(s) with at least 3 sessions in a known time order (distinct session order or numeric session labels); 7 of 7 qualify.
+7,5,intercept only,growth_random_slope needs 8 subject(s) with at least 3 sessions in a known time order (distinct session order or numeric session labels); 7 of 7 qualify.
+7,6,intercept only,growth_random_slope needs 8 subject(s) with at least 3 sessions in a known time order (distinct session order or numeric session labels); 7 of 7 qualify.
+7,7,intercept only,growth_random_slope needs 8 subject(s) with at least 3 sessions in a known time order (distinct session order or numeric session labels); 7 of 7 qualify.
+7,8,intercept only,growth_random_slope needs 8 subject(s) with at least 3 sessions in a known time order (distinct session order or numeric session labels); 7 of 7 qualify.
+8,1,refused,"growth_curve is not defined for a 'group' design (8 subjects with a median of 1 session(s) each). Population trajectory across people (random intercept). It needs one of: casecontrol, precisiongroup."
+8,2,refused,"growth_curve is not defined for a 'group' design (8 subjects with a median of 2 session(s) each). Population trajectory across people (random intercept). It needs one of: casecontrol, precisiongroup."
+8,3,random slope,8 eligible subject(s) under the 'precisiongroup' design
+8,4,random slope,8 eligible subject(s) under the 'precisiongroup' design
+8,5,random slope,8 eligible subject(s) under the 'precisiongroup' design
+8,6,random slope,8 eligible subject(s) under the 'precisiongroup' design
+8,7,random slope,8 eligible subject(s) under the 'precisiongroup' design
+8,8,random slope,8 eligible subject(s) under the 'precisiongroup' design
+9,1,refused,"growth_curve is not defined for a 'group' design (9 subjects with a median of 1 session(s) each). Population trajectory across people (random intercept). It needs one of: casecontrol, precisiongroup."
+9,2,refused,"growth_curve is not defined for a 'group' design (9 subjects with a median of 2 session(s) each). Population trajectory across people (random intercept). It needs one of: casecontrol, precisiongroup."
+9,3,random slope,9 eligible subject(s) under the 'precisiongroup' design
+9,4,random slope,9 eligible subject(s) under the 'precisiongroup' design
+9,5,random slope,9 eligible subject(s) under the 'precisiongroup' design
+9,6,random slope,9 eligible subject(s) under the 'precisiongroup' design
+9,7,random slope,9 eligible subject(s) under the 'precisiongroup' design
+9,8,random slope,9 eligible subject(s) under the 'precisiongroup' design
+10,1,refused,"growth_curve is not defined for a 'group' design (10 subjects with a median of 1 session(s) each). Population trajectory across people (random intercept). It needs one of: casecontrol, precisiongroup."
+10,2,refused,"growth_curve is not defined for a 'group' design (10 subjects with a median of 2 session(s) each). Population trajectory across people (random intercept). It needs one of: casecontrol, precisiongroup."
+10,3,random slope,10 eligible subject(s) under the 'precisiongroup' design
+10,4,random slope,10 eligible subject(s) under the 'precisiongroup' design
+10,5,random slope,10 eligible subject(s) under the 'precisiongroup' design
+10,6,random slope,10 eligible subject(s) under the 'precisiongroup' design
+10,7,random slope,10 eligible subject(s) under the 'precisiongroup' design
+10,8,random slope,10 eligible subject(s) under the 'precisiongroup' design
+11,1,refused,"growth_curve is not defined for a 'group' design (11 subjects with a median of 1 session(s) each). Population trajectory across people (random intercept). It needs one of: casecontrol, precisiongroup."
+11,2,refused,"growth_curve is not defined for a 'group' design (11 subjects with a median of 2 session(s) each). Population trajectory across people (random intercept). It needs one of: casecontrol, precisiongroup."
+11,3,random slope,11 eligible subject(s) under the 'precisiongroup' design
+11,4,random slope,11 eligible subject(s) under the 'precisiongroup' design
+11,5,random slope,11 eligible subject(s) under the 'precisiongroup' design
+11,6,random slope,11 eligible subject(s) under the 'precisiongroup' design
+11,7,random slope,11 eligible subject(s) under the 'precisiongroup' design
+11,8,random slope,11 eligible subject(s) under the 'precisiongroup' design
+12,1,refused,"growth_curve is not defined for a 'group' design (12 subjects with a median of 1 session(s) each). Population trajectory across people (random intercept). It needs one of: casecontrol, precisiongroup."
+12,2,refused,"growth_curve is not defined for a 'group' design (12 subjects with a median of 2 session(s) each). Population trajectory across people (random intercept). It needs one of: casecontrol, precisiongroup."
+12,3,random slope,12 eligible subject(s) under the 'precisiongroup' design
+12,4,random slope,12 eligible subject(s) under the 'precisiongroup' design
+12,5,random slope,12 eligible subject(s) under the 'precisiongroup' design
+12,6,random slope,12 eligible subject(s) under the 'precisiongroup' design
+12,7,random slope,12 eligible subject(s) under the 'precisiongroup' design
+12,8,random slope,12 eligible subject(s) under the 'precisiongroup' design

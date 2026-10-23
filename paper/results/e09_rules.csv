@@ -1,0 +1,361 @@
+seed,measure,rule,default,coverage,reference,mae,ratio,r_within,n
+0,SleepMinutes,previous_night,True,0.96875,true minutes asleep,0,1,1,93
+0,SleepMinutes,presession,False,0.0520833,true minutes asleep,0,1,1,5
+0,SleepMinutes,previous_day,False,1,true minutes asleep,37.7634,1.00228,0.0920488,93
+0,HRV_RMSSD,previous_night,True,0.96875,true RMSSD,4.37022e-14,1,1,93
+0,HRV_RMSSD,presession,False,0.0520833,true RMSSD,3.41061e-14,1,1,5
+0,HRV_RMSSD,previous_day,False,1,true RMSSD,7.34624,0.998062,0.231201,93
+0,Steps,daily_sum,True,1,true daily steps,0,1,1,96
+0,Steps,presession,False,1,true daily steps,15051.8,0.0874516,0.436354,96
+0,Steps,"mean, uncatalogued",False,1,true daily steps,16906.3,0.000694444,1,96
+0,HeartRate,presession,True,0.958333,planted stress state,,,0.532301,92
+0,HeartRate,same_day_mean,False,0.96875,planted stress state,,,0.955158,93
+0,HeartRate,during,False,0.927083,planted stress state,,,0.501243,89
+0,stressed,nearest,True,0.96875,planted stress state,,,0.785813,93
+0,stressed,presession,False,0.520833,planted stress state,,,0.835012,50
+0,stressed,same_day_mean,False,1,planted stress state,,,0.926992,96
+1,SleepMinutes,previous_night,True,0.979167,true minutes asleep,0,1,1,94
+1,SleepMinutes,presession,False,0.0416667,true minutes asleep,0,1,,4
+1,SleepMinutes,previous_day,False,0.958333,true minutes asleep,41.8778,0.994469,0.1425,90
+1,HRV_RMSSD,previous_night,True,0.979167,true RMSSD,4.6412e-14,1,1,94
+1,HRV_RMSSD,presession,False,0.0416667,true RMSSD,4.26326e-14,1,,4
+1,HRV_RMSSD,previous_day,False,0.958333,true RMSSD,6.62111,1.01802,0.192279,90
+1,Steps,daily_sum,True,1,true daily steps,0,1,1,96
+1,Steps,presession,False,1,true daily steps,15403.7,0.0971612,0.52674,96
+1,Steps,"mean, uncatalogued",False,1,true daily steps,17275.2,0.000694444,1,96
+1,HeartRate,presession,True,0.979167,planted stress state,,,0.564005,94
+1,HeartRate,same_day_mean,False,0.979167,planted stress state,,,0.913896,94
+1,HeartRate,during,False,0.958333,planted stress state,,,0.452994,92
+1,stressed,nearest,True,0.90625,planted stress state,,,0.73578,87
+1,stressed,presession,False,0.604167,planted stress state,,,0.728506,58
+1,stressed,same_day_mean,False,1,planted stress state,,,0.859784,96
+2,SleepMinutes,previous_night,True,1,true minutes asleep,0,1,1,96
+2,SleepMinutes,presession,False,0.03125,true minutes asleep,0,1,,3
+2,SleepMinutes,previous_day,False,1,true minutes asleep,44.5312,1.00222,-0.0465349,96
+2,HRV_RMSSD,previous_night,True,1,true RMSSD,4.88498e-14,1,1,96
+2,HRV_RMSSD,presession,False,0.03125,true RMSSD,7.10543e-15,1,,3
+2,HRV_RMSSD,previous_day,False,1,true RMSSD,6.69687,0.983093,0.126892,96
+2,Steps,daily_sum,True,1,true daily steps,0,1,1,96
+2,Steps,presession,False,1,true daily steps,16180.3,0.103434,0.602392,96
+2,Steps,"mean, uncatalogued",False,1,true daily steps,18416.3,0.000694444,1,96
+2,HeartRate,presession,True,1,planted stress state,,,0.45763,96
+2,HeartRate,same_day_mean,False,1,planted stress state,,,0.920879,96
+2,HeartRate,during,False,0.979167,planted stress state,,,0.388165,94
+2,stressed,nearest,True,0.927083,planted stress state,,,0.747024,89
+2,stressed,presession,False,0.53125,planted stress state,,,0.694,51
+2,stressed,same_day_mean,False,1,planted stress state,,,0.897581,96
+3,SleepMinutes,previous_night,True,0.96875,true minutes asleep,0,1,1,93
+3,SleepMinutes,presession,False,0.0208333,true minutes asleep,,,,
+3,SleepMinutes,previous_day,False,0.958333,true minutes asleep,36.4944,1.00248,0.177948,89
+3,HRV_RMSSD,previous_night,True,0.96875,true RMSSD,3.69024e-14,1,1,93
+3,HRV_RMSSD,presession,False,0.0208333,true RMSSD,,,,
+3,HRV_RMSSD,previous_day,False,0.958333,true RMSSD,4.95393,1.00259,0.181632,89
+3,Steps,daily_sum,True,1,true daily steps,0,1,1,96
+3,Steps,presession,False,1,true daily steps,13958.4,0.102833,0.465639,96
+3,Steps,"mean, uncatalogued",False,1,true daily steps,15922.6,0.000694444,1,96
+3,HeartRate,presession,True,0.96875,planted stress state,,,0.526188,93
+3,HeartRate,same_day_mean,False,0.96875,planted stress state,,,0.85583,93
+3,HeartRate,during,False,0.9375,planted stress state,,,0.309254,90
+3,stressed,nearest,True,0.947917,planted stress state,,,0.748019,91
+3,stressed,presession,False,0.552083,planted stress state,,,0.706694,53
+3,stressed,same_day_mean,False,1,planted stress state,,,0.917009,96
+4,SleepMinutes,previous_night,True,0.9375,true minutes asleep,0,1,1,90
+4,SleepMinutes,presession,False,0.0208333,true minutes asleep,,,,
+4,SleepMinutes,previous_day,False,0.947917,true minutes asleep,43.3882,1.01134,0.125258,85
+4,HRV_RMSSD,previous_night,True,0.9375,true RMSSD,4.33036e-14,1,1,90
+4,HRV_RMSSD,presession,False,0.0208333,true RMSSD,,,,
+4,HRV_RMSSD,previous_day,False,0.947917,true RMSSD,6.26,0.977366,0.0359956,85
+4,Steps,daily_sum,True,1,true daily steps,0,1,1,96
+4,Steps,presession,False,1,true daily steps,13491.1,0.128179,0.605781,96
+4,Steps,"mean, uncatalogued",False,1,true daily steps,15677,0.000694444,1,96
+4,HeartRate,presession,True,0.9375,planted stress state,,,0.509397,90
+4,HeartRate,same_day_mean,False,0.9375,planted stress state,,,0.920217,90
+4,HeartRate,during,False,0.90625,planted stress state,,,0.315098,87
+4,stressed,nearest,True,0.9375,planted stress state,,,0.813701,90
+4,stressed,presession,False,0.541667,planted stress state,,,0.833497,52
+4,stressed,same_day_mean,False,1,planted stress state,,,0.929426,96
+5,SleepMinutes,previous_night,True,0.979167,true minutes asleep,0,1,1,94
+5,SleepMinutes,presession,False,0.0104167,true minutes asleep,,,,
+5,SleepMinutes,previous_day,False,0.947917,true minutes asleep,40.5618,1,0.0912703,89
+5,HRV_RMSSD,previous_night,True,0.979167,true RMSSD,4.27459e-14,1,1,94
+5,HRV_RMSSD,presession,False,0.0104167,true RMSSD,,,,
+5,HRV_RMSSD,previous_day,False,0.947917,true RMSSD,7.51124,0.970032,0.0786696,89
+5,Steps,daily_sum,True,1,true daily steps,0,1,1,96
+5,Steps,presession,False,1,true daily steps,16054.2,0.090918,0.467442,96
+5,Steps,"mean, uncatalogued",False,1,true daily steps,18003,0.000694444,1,96
+5,HeartRate,presession,True,0.979167,planted stress state,,,0.546684,94
+5,HeartRate,same_day_mean,False,0.979167,planted stress state,,,0.921144,94
+5,HeartRate,during,False,0.927083,planted stress state,,,0.297828,89
+5,stressed,nearest,True,0.916667,planted stress state,,,0.666511,88
+5,stressed,presession,False,0.458333,planted stress state,,,0.697748,44
+5,stressed,same_day_mean,False,1,planted stress state,,,0.859788,96
+6,SleepMinutes,previous_night,True,0.96875,true minutes asleep,0,1,1,93
+6,SleepMinutes,presession,False,0.0729167,true minutes asleep,0,1,1,7
+6,SleepMinutes,previous_day,False,0.927083,true minutes asleep,44.6977,0.990669,0.072258,86
+6,HRV_RMSSD,previous_night,True,0.96875,true RMSSD,4.4619e-14,1,1,93
+6,HRV_RMSSD,presession,False,0.0729167,true RMSSD,3.14669e-14,1,1,7
+6,HRV_RMSSD,previous_day,False,0.927083,true RMSSD,7.52791,1.00542,0.095963,86
+6,Steps,daily_sum,True,1,true daily steps,0,1,1,96
+6,Steps,presession,False,1,true daily steps,15417.1,0.0923751,0.257527,96
+6,Steps,"mean, uncatalogued",False,1,true daily steps,17243.4,0.000694444,1,96
+6,HeartRate,presession,True,0.947917,planted stress state,,,0.400793,91
+6,HeartRate,same_day_mean,False,0.96875,planted stress state,,,0.787352,93
+6,HeartRate,during,False,0.916667,planted stress state,,,0.198267,88
+6,stressed,nearest,True,0.927083,planted stress state,,,0.588409,89
+6,stressed,presession,False,0.541667,planted stress state,,,0.666292,52
+6,stressed,same_day_mean,False,1,planted stress state,,,0.813027,96
+7,SleepMinutes,previous_night,True,0.958333,true minutes asleep,0,1,1,92
+7,SleepMinutes,presession,False,0.0208333,true minutes asleep,,,,
+7,SleepMinutes,previous_day,False,0.979167,true minutes asleep,42.7778,0.996988,0.0703753,90
+7,HRV_RMSSD,previous_night,True,0.958333,true RMSSD,4.57605e-14,1,1,92
+7,HRV_RMSSD,presession,False,0.0208333,true RMSSD,,,,
+7,HRV_RMSSD,previous_day,False,0.979167,true RMSSD,7.46,0.984418,-0.0230406,90
+7,Steps,daily_sum,True,1,true daily steps,0,1,1,96
+7,Steps,presession,False,1,true daily steps,14724.6,0.096037,0.547879,96
+7,Steps,"mean, uncatalogued",False,1,true daily steps,16644.9,0.000694444,1,96
+7,HeartRate,presession,True,0.947917,planted stress state,,,0.427634,91
+7,HeartRate,same_day_mean,False,0.958333,planted stress state,,,0.836201,92
+7,HeartRate,during,False,0.916667,planted stress state,,,0.29933,88
+7,stressed,nearest,True,0.885417,planted stress state,,,0.746824,85
+7,stressed,presession,False,0.510417,planted stress state,,,0.746132,49
+7,stressed,same_day_mean,False,1,planted stress state,,,0.883004,96
+8,SleepMinutes,previous_night,True,0.96875,true minutes asleep,0,1,1,93
+8,SleepMinutes,presession,False,0.0729167,true minutes asleep,0,1,1,7
+8,SleepMinutes,previous_day,False,0.916667,true minutes asleep,40.6588,1.0092,0.0519077,85
+8,HRV_RMSSD,previous_night,True,0.96875,true RMSSD,4.30528e-14,1,1,93
+8,HRV_RMSSD,presession,False,0.0729167,true RMSSD,6.09037e-14,1,1,7
+8,HRV_RMSSD,previous_day,False,0.916667,true RMSSD,5.12588,0.97,0.248566,85
+8,Steps,daily_sum,True,1,true daily steps,0,1,1,96
+8,Steps,presession,False,1,true daily steps,14069.7,0.117537,0.587434,96
+8,Steps,"mean, uncatalogued",False,1,true daily steps,16183.5,0.000694444,1,96
+8,HeartRate,presession,True,0.96875,planted stress state,,,0.359641,93
+8,HeartRate,same_day_mean,False,0.96875,planted stress state,,,0.866233,93
+8,HeartRate,during,False,0.9375,planted stress state,,,0.30325,90
+8,stressed,nearest,True,0.927083,planted stress state,,,0.722126,89
+8,stressed,presession,False,0.489583,planted stress state,,,0.686778,47
+8,stressed,same_day_mean,False,1,planted stress state,,,0.916774,96
+9,SleepMinutes,previous_night,True,0.958333,true minutes asleep,0,1,1,92
+9,SleepMinutes,presession,False,0.0520833,true minutes asleep,0,1,1,5
+9,SleepMinutes,previous_day,False,0.979167,true minutes asleep,41.1667,0.97346,0.2191,90
+9,HRV_RMSSD,previous_night,True,0.958333,true RMSSD,3.2013e-14,1,1,92
+9,HRV_RMSSD,presession,False,0.0520833,true RMSSD,3.48166e-14,1,1,5
+9,HRV_RMSSD,previous_day,False,0.979167,true RMSSD,6.40111,0.98382,0.216386,90
+9,Steps,daily_sum,True,1,true daily steps,0,1,1,96
+9,Steps,presession,False,1,true daily steps,14609.1,0.131352,0.619015,96
+9,Steps,"mean, uncatalogued",False,1,true daily steps,16890,0.000694444,1,96
+9,HeartRate,presession,True,0.958333,planted stress state,,,0.55847,92
+9,HeartRate,same_day_mean,False,0.958333,planted stress state,,,0.939791,92
+9,HeartRate,during,False,0.927083,planted stress state,,,0.364946,89
+9,stressed,nearest,True,0.96875,planted stress state,,,0.754629,93
+9,stressed,presession,False,0.510417,planted stress state,,,0.799446,49
+9,stressed,same_day_mean,False,0.989583,planted stress state,,,0.891467,95
+10,SleepMinutes,previous_night,True,0.979167,true minutes asleep,0,1,1,94
+10,SleepMinutes,presession,False,0.0416667,true minutes asleep,0,1,,4
+10,SleepMinutes,previous_day,False,0.958333,true minutes asleep,46.0444,1.00427,0.081739,90
+10,HRV_RMSSD,previous_night,True,0.979167,true RMSSD,4.35396e-14,1,1,94
+10,HRV_RMSSD,presession,False,0.0416667,true RMSSD,3.37508e-14,1,,4
+10,HRV_RMSSD,previous_day,False,0.958333,true RMSSD,8.79778,1.02048,0.0442851,90
+10,Steps,daily_sum,True,1,true daily steps,0,1,1,96
+10,Steps,presession,False,1,true daily steps,14610.2,0.0996477,0.486867,96
+10,Steps,"mean, uncatalogued",False,1,true daily steps,16683.4,0.000694444,1,96
+10,HeartRate,presession,True,0.979167,planted stress state,,,0.529912,94
+10,HeartRate,same_day_mean,False,0.979167,planted stress state,,,0.902229,94
+10,HeartRate,during,False,0.958333,planted stress state,,,0.483977,92
+10,stressed,nearest,True,0.947917,planted stress state,,,0.778643,91
+10,stressed,presession,False,0.614583,planted stress state,,,0.82586,59
+10,stressed,same_day_mean,False,0.989583,planted stress state,,,0.908179,95
+11,SleepMinutes,previous_night,True,0.979167,true minutes asleep,0,1,1,94
+11,SleepMinutes,presession,False,0.0416667,true minutes asleep,0,1,,4
+11,SleepMinutes,previous_day,False,0.979167,true minutes asleep,42.5109,1.01899,0.128884,92
+11,HRV_RMSSD,previous_night,True,0.979167,true RMSSD,4.58451e-14,1,1,94
+11,HRV_RMSSD,presession,False,0.0416667,true RMSSD,3.37508e-14,1,,4
+11,HRV_RMSSD,previous_day,False,0.979167,true RMSSD,6.28261,1.01282,0.210016,92
+11,Steps,daily_sum,True,1,true daily steps,0,1,1,96
+11,Steps,presession,False,1,true daily steps,15010.6,0.0979815,0.430138,96
+11,Steps,"mean, uncatalogued",False,1,true daily steps,17048.5,0.000694444,1,96
+11,HeartRate,presession,True,0.958333,planted stress state,,,0.606972,92
+11,HeartRate,same_day_mean,False,0.979167,planted stress state,,,0.92735,94
+11,HeartRate,during,False,0.9375,planted stress state,,,0.316395,90
+11,stressed,nearest,True,0.90625,planted stress state,,,0.704605,87
+11,stressed,presession,False,0.53125,planted stress state,,,0.702442,51
+11,stressed,same_day_mean,False,1,planted stress state,,,0.880135,96
+12,SleepMinutes,previous_night,True,0.958333,true minutes asleep,0,1,1,92
+12,SleepMinutes,presession,False,0.0104167,true minutes asleep,,,,
+12,SleepMinutes,previous_day,False,0.96875,true minutes asleep,40.3371,1.01711,0.159805,89
+12,HRV_RMSSD,previous_night,True,0.958333,true RMSSD,3.98522e-14,1,1,92
+12,HRV_RMSSD,presession,False,0.0104167,true RMSSD,,,,
+12,HRV_RMSSD,previous_day,False,0.96875,true RMSSD,6.58876,1.00813,-0.0133344,89
+12,Steps,daily_sum,True,1,true daily steps,0,1,1,96
+12,Steps,presession,False,1,true daily steps,15165.9,0.105366,0.571546,96
+12,Steps,"mean, uncatalogued",False,1,true daily steps,17325,0.000694444,1,96
+12,HeartRate,presession,True,0.9375,planted stress state,,,0.399597,90
+12,HeartRate,same_day_mean,False,0.958333,planted stress state,,,0.794345,92
+12,HeartRate,during,False,0.916667,planted stress state,,,0.482232,88
+12,stressed,nearest,True,0.958333,planted stress state,,,0.796354,92
+12,stressed,presession,False,0.541667,planted stress state,,,0.716903,52
+12,stressed,same_day_mean,False,0.989583,planted stress state,,,0.893769,95
+13,SleepMinutes,previous_night,True,1,true minutes asleep,0,1,1,96
+13,SleepMinutes,presession,False,0.03125,true minutes asleep,0,1,,3
+13,SleepMinutes,previous_day,False,0.958333,true minutes asleep,38.4674,0.999843,0.255654,92
+13,HRV_RMSSD,previous_night,True,1,true RMSSD,3.91539e-14,1,1,96
+13,HRV_RMSSD,presession,False,0.03125,true RMSSD,4.5001e-14,1,,3
+13,HRV_RMSSD,previous_day,False,0.958333,true RMSSD,6.66087,1.00943,0.176089,92
+13,Steps,daily_sum,True,1,true daily steps,0,1,1,96
+13,Steps,presession,False,1,true daily steps,14802.9,0.109708,0.408247,96
+13,Steps,"mean, uncatalogued",False,1,true daily steps,16913.9,0.000694444,1,96
+13,HeartRate,presession,True,0.989583,planted stress state,,,0.599094,95
+13,HeartRate,same_day_mean,False,1,planted stress state,,,0.906702,96
+13,HeartRate,during,False,0.96875,planted stress state,,,0.346525,93
+13,stressed,nearest,True,0.947917,planted stress state,,,0.821508,91
+13,stressed,presession,False,0.489583,planted stress state,,,0.75961,47
+13,stressed,same_day_mean,False,1,planted stress state,,,0.92316,96
+14,SleepMinutes,previous_night,True,0.958333,true minutes asleep,0,1,1,92
+14,SleepMinutes,presession,False,0.03125,true minutes asleep,0,1,,3
+14,SleepMinutes,previous_day,False,0.958333,true minutes asleep,40.5114,1.02398,0.138209,88
+14,HRV_RMSSD,previous_night,True,0.958333,true RMSSD,3.21675e-14,1,1,92
+14,HRV_RMSSD,presession,False,0.03125,true RMSSD,2.72375e-14,1,,3
+14,HRV_RMSSD,previous_day,False,0.958333,true RMSSD,4.60795,1.01421,0.372953,88
+14,Steps,daily_sum,True,1,true daily steps,0,1,1,96
+14,Steps,presession,False,1,true daily steps,15241.9,0.0771117,0.455975,96
+14,Steps,"mean, uncatalogued",False,1,true daily steps,17044.7,0.000694444,1,96
+14,HeartRate,presession,True,0.947917,planted stress state,,,0.458018,91
+14,HeartRate,same_day_mean,False,0.958333,planted stress state,,,0.86817,92
+14,HeartRate,during,False,0.9375,planted stress state,,,0.16098,90
+14,stressed,nearest,True,0.96875,planted stress state,,,0.686355,93
+14,stressed,presession,False,0.510417,planted stress state,,,0.717031,49
+14,stressed,same_day_mean,False,1,planted stress state,,,0.876351,96
+15,SleepMinutes,previous_night,True,0.989583,true minutes asleep,0,1,1,95
+15,SleepMinutes,presession,False,0.0208333,true minutes asleep,,,,
+15,SleepMinutes,previous_day,False,1,true minutes asleep,44.0737,1.03308,0.0557962,95
+15,HRV_RMSSD,previous_night,True,0.989583,true RMSSD,4.51756e-14,1,1,95
+15,HRV_RMSSD,presession,False,0.0208333,true RMSSD,,,,
+15,HRV_RMSSD,previous_day,False,1,true RMSSD,7.42,0.993151,0.165139,95
+15,Steps,daily_sum,True,1,true daily steps,0,1,1,96
+15,Steps,presession,False,1,true daily steps,14696.9,0.107218,0.339207,96
+15,Steps,"mean, uncatalogued",False,1,true daily steps,16706.3,0.000694444,1,96
+15,HeartRate,presession,True,0.989583,planted stress state,,,0.489194,95
+15,HeartRate,same_day_mean,False,0.989583,planted stress state,,,0.858229,95
+15,HeartRate,during,False,0.947917,planted stress state,,,0.390498,91
+15,stressed,nearest,True,0.9375,planted stress state,,,0.71612,90
+15,stressed,presession,False,0.5625,planted stress state,,,0.598799,54
+15,stressed,same_day_mean,False,1,planted stress state,,,0.881622,96
+16,SleepMinutes,previous_night,True,0.96875,true minutes asleep,0,1,1,93
+16,SleepMinutes,presession,False,0.0416667,true minutes asleep,0,1,,4
+16,SleepMinutes,previous_day,False,0.958333,true minutes asleep,39.8652,1.00223,0.231791,89
+16,HRV_RMSSD,previous_night,True,0.96875,true RMSSD,3.49159e-14,1,1,93
+16,HRV_RMSSD,presession,False,0.0416667,true RMSSD,4.9738e-14,1,,4
+16,HRV_RMSSD,previous_day,False,0.958333,true RMSSD,5.11011,1.01811,0.291512,89
+16,Steps,daily_sum,True,1,true daily steps,0,1,1,96
+16,Steps,presession,False,1,true daily steps,14507.5,0.108489,0.507777,96
+16,Steps,"mean, uncatalogued",False,1,true daily steps,16537,0.000694444,1,96
+16,HeartRate,presession,True,0.947917,planted stress state,,,0.507393,91
+16,HeartRate,same_day_mean,False,0.96875,planted stress state,,,0.831492,93
+16,HeartRate,during,False,0.916667,planted stress state,,,0.373951,88
+16,stressed,nearest,True,0.927083,planted stress state,,,0.744667,89
+16,stressed,presession,False,0.46875,planted stress state,,,0.71614,45
+16,stressed,same_day_mean,False,1,planted stress state,,,0.894019,96
+17,SleepMinutes,previous_night,True,0.979167,true minutes asleep,0,1,1,94
+17,SleepMinutes,presession,False,0.0625,true minutes asleep,0,1,1,6
+17,SleepMinutes,previous_day,False,0.989583,true minutes asleep,45.9032,1,-0.020594,93
+17,HRV_RMSSD,previous_night,True,0.979167,true RMSSD,4.08562e-14,1,1,94
+17,HRV_RMSSD,presession,False,0.0625,true RMSSD,3.78956e-14,1,1,6
+17,HRV_RMSSD,previous_day,False,0.989583,true RMSSD,6.90215,0.985258,0.00267011,93
+17,Steps,daily_sum,True,1,true daily steps,0,1,1,96
+17,Steps,presession,False,1,true daily steps,14555.3,0.0935703,0.539083,96
+17,Steps,"mean, uncatalogued",False,1,true daily steps,16436.5,0.000694444,1,96
+17,HeartRate,presession,True,0.96875,planted stress state,,,0.533348,93
+17,HeartRate,same_day_mean,False,0.979167,planted stress state,,,0.914037,94
+17,HeartRate,during,False,0.96875,planted stress state,,,0.462979,93
+17,stressed,nearest,True,0.947917,planted stress state,,,0.769118,91
+17,stressed,presession,False,0.510417,planted stress state,,,0.758843,49
+17,stressed,same_day_mean,False,0.989583,planted stress state,,,0.900341,95
+18,SleepMinutes,previous_night,True,0.989583,true minutes asleep,0,1,1,95
+18,SleepMinutes,presession,False,0.0208333,true minutes asleep,,,,
+18,SleepMinutes,previous_day,False,0.979167,true minutes asleep,39.6129,0.988987,0.287306,93
+18,HRV_RMSSD,previous_night,True,0.989583,true RMSSD,4.51756e-14,1,1,95
+18,HRV_RMSSD,presession,False,0.0208333,true RMSSD,,,,
+18,HRV_RMSSD,previous_day,False,0.979167,true RMSSD,5.58817,1.03035,0.244675,93
+18,Steps,daily_sum,True,1,true daily steps,0,1,1,96
+18,Steps,presession,False,1,true daily steps,14752.5,0.0897443,0.332685,96
+18,Steps,"mean, uncatalogued",False,1,true daily steps,16565.4,0.000694444,1,96
+18,HeartRate,presession,True,0.96875,planted stress state,,,0.631599,93
+18,HeartRate,same_day_mean,False,0.989583,planted stress state,,,0.891711,95
+18,HeartRate,during,False,0.927083,planted stress state,,,0.454891,89
+18,stressed,nearest,True,0.916667,planted stress state,,,0.769415,88
+18,stressed,presession,False,0.479167,planted stress state,,,0.787282,46
+18,stressed,same_day_mean,False,0.989583,planted stress state,,,0.89021,95
+19,SleepMinutes,previous_night,True,0.958333,true minutes asleep,0,1,1,92
+19,SleepMinutes,presession,False,0.0729167,true minutes asleep,0,1,1,7
+19,SleepMinutes,previous_day,False,0.96875,true minutes asleep,41.3596,0.992228,0.103123,89
+19,HRV_RMSSD,previous_night,True,0.958333,true RMSSD,4.49882e-14,1,1,92
+19,HRV_RMSSD,presession,False,0.0729167,true RMSSD,8.01898e-14,1,1,7
+19,HRV_RMSSD,previous_day,False,0.96875,true RMSSD,6.24719,0.99763,0.203654,89
+19,Steps,daily_sum,True,1,true daily steps,0,1,1,96
+19,Steps,presession,False,1,true daily steps,13371.8,0.0978762,0.524131,96
+19,Steps,"mean, uncatalogued",False,1,true daily steps,15174.5,0.000694444,1,96
+19,HeartRate,presession,True,0.947917,planted stress state,,,0.460404,91
+19,HeartRate,same_day_mean,False,0.958333,planted stress state,,,0.895375,92
+19,HeartRate,during,False,0.916667,planted stress state,,,0.467978,88
+19,stressed,nearest,True,0.947917,planted stress state,,,0.816831,91
+19,stressed,presession,False,0.572917,planted stress state,,,0.808866,55
+19,stressed,same_day_mean,False,1,planted stress state,,,0.924478,96
+20,SleepMinutes,previous_night,True,0.979167,true minutes asleep,0,1,1,94
+20,SleepMinutes,presession,False,0.0208333,true minutes asleep,,,,
+20,SleepMinutes,previous_day,False,0.958333,true minutes asleep,44.7333,1,0.091511,90
+20,HRV_RMSSD,previous_night,True,0.979167,true RMSSD,5.58608e-14,1,1,94
+20,HRV_RMSSD,presession,False,0.0208333,true RMSSD,,,,
+20,HRV_RMSSD,previous_day,False,0.958333,true RMSSD,6.54222,1.03989,0.214614,90
+20,Steps,daily_sum,True,1,true daily steps,0,1,1,96
+20,Steps,presession,False,1,true daily steps,15116.5,0.105112,0.528082,96
+20,Steps,"mean, uncatalogued",False,1,true daily steps,17079.3,0.000694444,1,96
+20,HeartRate,presession,True,0.958333,planted stress state,,,0.547238,92
+20,HeartRate,same_day_mean,False,0.979167,planted stress state,,,0.804429,94
+20,HeartRate,during,False,0.927083,planted stress state,,,0.404791,89
+20,stressed,nearest,True,0.979167,planted stress state,,,0.682443,94
+20,stressed,presession,False,0.510417,planted stress state,,,0.713326,49
+20,stressed,same_day_mean,False,1,planted stress state,,,0.875246,96
+21,SleepMinutes,previous_night,True,0.979167,true minutes asleep,0,1,1,94
+21,SleepMinutes,presession,False,0.09375,true minutes asleep,0,1,1,9
+21,SleepMinutes,previous_day,False,0.979167,true minutes asleep,37.75,0.984168,0.222412,92
+21,HRV_RMSSD,previous_night,True,0.979167,true RMSSD,3.59429e-14,1,1,94
+21,HRV_RMSSD,presession,False,0.09375,true RMSSD,4.10536e-14,1,1,9
+21,HRV_RMSSD,previous_day,False,0.979167,true RMSSD,5.47826,0.979988,0.246308,92
+21,Steps,daily_sum,True,1,true daily steps,0,1,1,96
+21,Steps,presession,False,1,true daily steps,14844.5,0.0927689,0.548053,96
+21,Steps,"mean, uncatalogued",False,1,true daily steps,16750.2,0.000694444,1,96
+21,HeartRate,presession,True,0.979167,planted stress state,,,0.552907,94
+21,HeartRate,same_day_mean,False,0.979167,planted stress state,,,0.918067,94
+21,HeartRate,during,False,0.947917,planted stress state,,,0.510277,91
+21,stressed,nearest,True,0.979167,planted stress state,,,0.832084,94
+21,stressed,presession,False,0.604167,planted stress state,,,0.898798,58
+21,stressed,same_day_mean,False,1,planted stress state,,,0.912762,96
+22,SleepMinutes,previous_night,True,0.979167,true minutes asleep,0,1,1,94
+22,SleepMinutes,presession,False,0.03125,true minutes asleep,0,1,,3
+22,SleepMinutes,previous_day,False,0.96875,true minutes asleep,44.1429,0.997773,0.139411,91
+22,HRV_RMSSD,previous_night,True,0.979167,true RMSSD,3.77192e-14,1,1,94
+22,HRV_RMSSD,presession,False,0.03125,true RMSSD,3.31587e-14,1,,3
+22,HRV_RMSSD,previous_day,False,0.96875,true RMSSD,6.66044,1.0078,0.136654,91
+22,Steps,daily_sum,True,1,true daily steps,0,1,1,96
+22,Steps,presession,False,1,true daily steps,15396.2,0.0823786,0.499419,96
+22,Steps,"mean, uncatalogued",False,1,true daily steps,17303.8,0.000694444,1,96
+22,HeartRate,presession,True,0.979167,planted stress state,,,0.497305,94
+22,HeartRate,same_day_mean,False,0.979167,planted stress state,,,0.771736,94
+22,HeartRate,during,False,0.90625,planted stress state,,,0.30523,87
+22,stressed,nearest,True,0.958333,planted stress state,,,0.760004,92
+22,stressed,presession,False,0.604167,planted stress state,,,0.759932,58
+22,stressed,same_day_mean,False,0.989583,planted stress state,,,0.888345,95
+23,SleepMinutes,previous_night,True,0.958333,true minutes asleep,0,1,1,92
+23,SleepMinutes,presession,False,0.0208333,true minutes asleep,,,,
+23,SleepMinutes,previous_day,False,0.979167,true minutes asleep,37,0.987986,0.226082,90
+23,HRV_RMSSD,previous_night,True,0.958333,true RMSSD,4.26326e-14,1,1,92
+23,HRV_RMSSD,presession,False,0.0208333,true RMSSD,,,,
+23,HRV_RMSSD,previous_day,False,0.979167,true RMSSD,7.40111,0.998829,0.139584,90
+23,Steps,daily_sum,True,1,true daily steps,0,1,1,96
+23,Steps,presession,False,1,true daily steps,14728.6,0.104572,0.406589,96
+23,Steps,"mean, uncatalogued",False,1,true daily steps,16886.7,0.000694444,1,96
+23,HeartRate,presession,True,0.958333,planted stress state,,,0.560138,92
+23,HeartRate,same_day_mean,False,0.958333,planted stress state,,,0.887196,92
+23,HeartRate,during,False,0.9375,planted stress state,,,0.565354,90
+23,stressed,nearest,True,0.979167,planted stress state,,,0.694275,94
+23,stressed,presession,False,0.5625,planted stress state,,,0.775146,54
+23,stressed,same_day_mean,False,1,planted stress state,,,0.885563,96

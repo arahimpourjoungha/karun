@@ -1,0 +1,16 @@
+check,result,warned,leaky_skill,oracle_skill,seed
+lag-0 feature,refused,,,,0
+disguised copy flagged by audit,True,True,,,0
+skill vs AR(1): leaky model / oracle,0.932 / 0.081,,0.931796,0.0808284,0
+lag-0 feature,refused,,,,1
+disguised copy flagged by audit,True,True,,,1
+skill vs AR(1): leaky model / oracle,0.928 / 0.033,,0.928383,0.0334594,1
+lag-0 feature,refused,,,,2
+disguised copy flagged by audit,True,True,,,2
+skill vs AR(1): leaky model / oracle,0.928 / 0.020,,0.927559,0.0201466,2
+lag-0 feature,refused,,,,3
+disguised copy flagged by audit,True,True,,,3
+skill vs AR(1): leaky model / oracle,0.931 / 0.063,,0.931327,0.0627665,3
+lag-0 feature,refused,,,,4
+disguised copy flagged by audit,True,True,,,4
+skill vs AR(1): leaky model / oracle,0.911 / 0.053,,0.910989,0.0526512,4
