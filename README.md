@@ -87,8 +87,8 @@ headroom for forecasting above a person's own AR(1).
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
-pip install -e ".[ml,dev]"      # installs wnirs from GitHub as a dependency
-pytest                          # 353 tests
+pip install -e ".[ml,dev,gui]"  # installs wnirs from GitHub as a dependency
+pytest                          # 376 tests
 ```
 
 Python ≥ 3.10.
@@ -121,6 +121,39 @@ From raw files to analyses, with every step checked against the simulator's
 truth: `examples/end_to_end.py`. It reads wristband exports, REDCap-style EMA,
 fNIRS headband recordings and OpenBCI EEG, aligns them, and runs the analyses.
 
+## GUI
+
+A browser front end is an optional extra:
+
+```bash
+pip install "precisionwear[gui]"
+precisionwear gui                 # or: python -m precisionwear.gui
+```
+
+It walks a study through six stages in a left rail, each marked done, ready,
+optional or locked:
+
+1. **Import**: the simulator demo (subjects, sessions, staggered or blocked
+   treatment starts, seed), a study folder, or uploaded files (wristband CSVs,
+   EMA exports, fNIRS headband recordings, OpenBCI EEG, `participants.csv`).
+2. **Map columns**: the proposed wristband column mapping as an editable
+   table, brand presets, saving a corrected mapping as a user preset, and the
+   EMA item declarations (direction, scale, rule).
+3. **Align**: a rule per measure with the defaults filled in, then the
+   coverage report: how many sessions got a value, why the others did not,
+   and every alignment warning.
+4. **Design**: the inferred design and why, the option to declare one, and
+   the full list of analyses this design supports or refuses, with reasons.
+5. **Analyses**: reliability, fingerprinting and G-theory on a map; change
+   detection and growth on a feature; within/between and lagged coupling;
+   intervention phase effects with the time-confound diagnostic; a
+   person-specific VAR. Each shows its table, a figure and the package's
+   warnings. A refusal is shown as a result, with its reason.
+6. **Report**: one HTML file with every table and figure of the session, the
+   alignment coverage and the design check, plus a ZIP of CSVs.
+
+See [docs/gui.md](docs/gui.md).
+
 ## Package layout
 
 | subpackage | contents |
@@ -136,6 +169,7 @@ fNIRS headband recordings and OpenBCI EEG, aligns them, and runs the analyses.
 | `dynamics` | person-specific VAR(p) with bootstrap and surrogate tests, multilevel VAR(1), cross-modal lagged chains |
 | `ml` | daily panels, leakage guards, idiographic / pooled / sequence models, forward-chaining and leave-one-subject-out evaluation, modality ablation |
 | `simulate` | generative multimodal study with planted ground truth, presets (null, demo, confounded, staggered), raw-file writers |
+| `gui` | the optional browser front end (`precisionwear gui`); its pipeline logic is importable without streamlit |
 
 **A note on wristband presets:** the brand presets map vendor column names to
 canonical measures. None has been verified against a real export from that

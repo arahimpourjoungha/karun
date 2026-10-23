@@ -203,13 +203,19 @@ def _slash_dayfirst(text: pd.Series, dayfirst: bool | None, label: str) -> bool:
 #: digits is a Unix time and a run after a letter is a device serial, as in the
 #: E4 folder name ``1767625200_A01234``; neither is a person.
 SUBJECT_PATTERN = r"(?<![0-9A-Za-z])\d{3,9}(?!\d)"
+# A folder names a subject only when the WHOLE name is an id ("1001",
+# "sub-1001", "P1001"): a number inside a longer name ("pytest-102",
+# "study_2026", an E4 "<epoch>_<serial>" folder) is not.
+SUBJECT_FOLDER_PATTERN = r"(?i)(?:sub(?:ject)?|p(?:articipant)?|s)?[-_]?(\d{3,9})"
 
 
 def subject_from_path(path: Path, pattern: str = SUBJECT_PATTERN, root: Path | None = None) -> str | None:
     """A subject id from the folders around a file, or from its name, by ``pattern``.
 
     Folders are tried first, innermost outward, because a wearable export's
-    file name usually names the measure rather than the person. The folders
+    file name usually names the measure rather than the person. A folder
+    counts only if its whole name is an id (``1001``, ``sub-1001``,
+    ``P1001``); the file name is then searched for ``pattern`` anywhere. The folders
     searched run from the file up to the parent of ``root`` (the folder a
     reader was pointed at), so both ``study/<subject>/...`` and
     ``<subject>/wristband/`` work as a root; without ``root``, the two
@@ -217,15 +223,17 @@ def subject_from_path(path: Path, pattern: str = SUBJECT_PATTERN, root: Path | N
     temp directory further up the path is never mistaken for a subject.
     """
     rx = re.compile(pattern)
+    folder_rx = re.compile(SUBJECT_FOLDER_PATTERN if pattern == SUBJECT_PATTERN else pattern)
     if root is not None and path.parent.is_relative_to(root.parent.parent):
         folders = path.parent.relative_to(root.parent.parent).parts
     else:
         folders = path.parent.parts[-2:]
-    for part in [*reversed(folders), path.stem]:
-        m = rx.search(part)
+    for part in reversed(folders):
+        m = folder_rx.fullmatch(part)
         if m:
-            return m.group(0)
-    return None
+            return m.group(m.lastindex or 0)
+    m = rx.search(path.stem)
+    return m.group(0) if m else None
 
 
 def empty_streams() -> pd.DataFrame:

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "precisionwear"
-version = "0.1.0"
+version = "0.2.0"
 description = "Dense-sampled multimodal longitudinal analysis of wearable data: wristband, EMA, fNIRS and EEG"
 requires-python = ">=3.10"
 license = { text = "MIT" }
@@ -16,6 +16,10 @@ dependencies = [
 [project.optional-dependencies]
 ml = ["torch>=2.2", "scikit-learn"]
 dev = ["pytest", "pyflakes"]
+gui = ["streamlit>=1.30"]
+
+[project.scripts]
+precisionwear = "precisionwear.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["precisionwear*"]

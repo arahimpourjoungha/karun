@@ -200,3 +200,15 @@ def test_folder_reader_skips_unreadable_files_with_a_warning(tmp_path):
         s = wb.read_wristband(tmp_path)
     assert any("skipped b.csv" in str(x.message) for x in w)
     assert len(s) == 5 and set(s.subject) == {"90008"}
+
+
+def test_subject_id_needs_a_whole_folder_name():
+    """A number inside a longer folder name (a temp dir, a year, an E4 epoch folder) is not a subject."""
+    from pathlib import Path
+    from precisionwear.io._common import subject_from_path
+    assert subject_from_path(Path("/x/pytest-102/test_a0/hr.csv")) is None
+    assert subject_from_path(Path("/x/study_2026/run/hr.csv")) is None
+    assert subject_from_path(Path("/d/1001/wristband/hr.csv")) == "1001"
+    assert subject_from_path(Path("/d/sub-1002/ema/x.csv")) == "1002"
+    assert subject_from_path(Path("/d/1004/1767625200_A01234/EDA.csv")) == "1004"
+    assert subject_from_path(Path("/t/pytest-102/x/90051_EMA_raw.csv")) == "90051"

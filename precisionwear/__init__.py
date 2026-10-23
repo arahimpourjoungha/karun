@@ -34,7 +34,7 @@ from .errors import InsufficientDataError, PrecisionwearError, PrecisionwearWarn
 if TYPE_CHECKING:
     import pandas as pd
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 SUBPACKAGES = ("align", "conventions", "coupling", "design", "dynamics", "eeg", "fnirs", "intervention", "io",
                "longitudinal", "ml", "simulate")
