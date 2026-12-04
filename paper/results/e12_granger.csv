@@ -1,0 +1,129 @@
+seed,form,category,rate,n
+3000,classical,"lagged, planted direction",1,6
+3000,classical,"lagged, reverse",0,6
+3000,classical,zero-lag,0.0833333,12
+3000,classical,no edge,0.0397351,906
+3000,modified,"lagged, planted direction",1,6
+3000,modified,"lagged, reverse",0.333333,6
+3000,modified,zero-lag,1,12
+3000,modified,no edge,0.0298013,906
+3001,classical,"lagged, planted direction",1,6
+3001,classical,"lagged, reverse",0,6
+3001,classical,zero-lag,0.166667,12
+3001,classical,no edge,0.0408389,906
+3001,modified,"lagged, planted direction",1,6
+3001,modified,"lagged, reverse",0,6
+3001,modified,zero-lag,1,12
+3001,modified,no edge,0.0298013,906
+3002,classical,"lagged, planted direction",1,6
+3002,classical,"lagged, reverse",0,6
+3002,classical,zero-lag,0,12
+3002,classical,no edge,0.0629139,906
+3002,modified,"lagged, planted direction",1,6
+3002,modified,"lagged, reverse",0,6
+3002,modified,zero-lag,1,12
+3002,modified,no edge,0.0441501,906
+3003,classical,"lagged, planted direction",1,6
+3003,classical,"lagged, reverse",0,6
+3003,classical,zero-lag,0.0833333,12
+3003,classical,no edge,0.0397351,906
+3003,modified,"lagged, planted direction",1,6
+3003,modified,"lagged, reverse",0.166667,6
+3003,modified,zero-lag,1,12
+3003,modified,no edge,0.0375276,906
+3004,classical,"lagged, planted direction",1,6
+3004,classical,"lagged, reverse",0,6
+3004,classical,zero-lag,0,12
+3004,classical,no edge,0.0397351,906
+3004,modified,"lagged, planted direction",1,6
+3004,modified,"lagged, reverse",0.166667,6
+3004,modified,zero-lag,1,12
+3004,modified,no edge,0.0386313,906
+3005,classical,"lagged, planted direction",1,6
+3005,classical,"lagged, reverse",0,6
+3005,classical,zero-lag,0.0833333,12
+3005,classical,no edge,0.0474614,906
+3005,modified,"lagged, planted direction",1,6
+3005,modified,"lagged, reverse",0.166667,6
+3005,modified,zero-lag,1,12
+3005,modified,no edge,0.0397351,906
+3006,classical,"lagged, planted direction",1,6
+3006,classical,"lagged, reverse",0,6
+3006,classical,zero-lag,0.0833333,12
+3006,classical,no edge,0.0485651,906
+3006,modified,"lagged, planted direction",1,6
+3006,modified,"lagged, reverse",0,6
+3006,modified,zero-lag,1,12
+3006,modified,no edge,0.0397351,906
+3007,classical,"lagged, planted direction",1,6
+3007,classical,"lagged, reverse",0.166667,6
+3007,classical,zero-lag,0.0833333,12
+3007,classical,no edge,0.0375276,906
+3007,modified,"lagged, planted direction",1,6
+3007,modified,"lagged, reverse",0,6
+3007,modified,zero-lag,1,12
+3007,modified,no edge,0.0375276,906
+3008,classical,"lagged, planted direction",1,6
+3008,classical,"lagged, reverse",0,6
+3008,classical,zero-lag,0.0833333,12
+3008,classical,no edge,0.0463576,906
+3008,modified,"lagged, planted direction",1,6
+3008,modified,"lagged, reverse",0,6
+3008,modified,zero-lag,1,12
+3008,modified,no edge,0.0507726,906
+3009,classical,"lagged, planted direction",1,6
+3009,classical,"lagged, reverse",0,6
+3009,classical,zero-lag,0.0833333,12
+3009,classical,no edge,0.0441501,906
+3009,modified,"lagged, planted direction",1,6
+3009,modified,"lagged, reverse",0,6
+3009,modified,zero-lag,1,12
+3009,modified,no edge,0.0375276,906
+3010,classical,"lagged, planted direction",1,6
+3010,classical,"lagged, reverse",0,6
+3010,classical,zero-lag,0,12
+3010,classical,no edge,0.0474614,906
+3010,modified,"lagged, planted direction",1,6
+3010,modified,"lagged, reverse",0,6
+3010,modified,zero-lag,1,12
+3010,modified,no edge,0.0353201,906
+3011,classical,"lagged, planted direction",1,6
+3011,classical,"lagged, reverse",0,6
+3011,classical,zero-lag,0.0833333,12
+3011,classical,no edge,0.0264901,906
+3011,modified,"lagged, planted direction",1,6
+3011,modified,"lagged, reverse",0,6
+3011,modified,zero-lag,1,12
+3011,modified,no edge,0.0242826,906
+3012,classical,"lagged, planted direction",1,6
+3012,classical,"lagged, reverse",0,6
+3012,classical,zero-lag,0.25,12
+3012,classical,no edge,0.0463576,906
+3012,modified,"lagged, planted direction",1,6
+3012,modified,"lagged, reverse",0,6
+3012,modified,zero-lag,1,12
+3012,modified,no edge,0.0353201,906
+3013,classical,"lagged, planted direction",1,6
+3013,classical,"lagged, reverse",0,6
+3013,classical,zero-lag,0,12
+3013,classical,no edge,0.0562914,906
+3013,modified,"lagged, planted direction",1,6
+3013,modified,"lagged, reverse",0,6
+3013,modified,zero-lag,1,12
+3013,modified,no edge,0.0408389,906
+3014,classical,"lagged, planted direction",1,6
+3014,classical,"lagged, reverse",0,6
+3014,classical,zero-lag,0.0833333,12
+3014,classical,no edge,0.0320088,906
+3014,modified,"lagged, planted direction",1,6
+3014,modified,"lagged, reverse",0,6
+3014,modified,zero-lag,1,12
+3014,modified,no edge,0.0364238,906
+3015,classical,"lagged, planted direction",1,6
+3015,classical,"lagged, reverse",0,6
+3015,classical,zero-lag,0,12
+3015,classical,no edge,0.0386313,906
+3015,modified,"lagged, planted direction",1,6
+3015,modified,"lagged, reverse",0,6
+3015,modified,zero-lag,1,12
+3015,modified,no edge,0.0419426,906

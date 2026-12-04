@@ -1,0 +1,265 @@
+scenario,seed,method,fpr
+AR noise,1000,long,0.0322581
+AR noise,1000,long LS,0.0516129
+AR noise,1000,both,0.0322581
+AR noise,1000,both LS,0.0516129
+AR noise,1001,long,0.0322581
+AR noise,1001,long LS,0.0666667
+AR noise,1001,both,0.0322581
+AR noise,1001,both LS,0.0666667
+AR noise,1002,long,0.0494624
+AR noise,1002,long LS,0.0731183
+AR noise,1002,both,0.0494624
+AR noise,1002,both LS,0.0731183
+AR noise,1003,long,0.0494624
+AR noise,1003,long LS,0.0645161
+AR noise,1003,both,0.0494624
+AR noise,1003,both LS,0.0645161
++ physiology,1000,long,0.124731
++ physiology,1000,long LS,0.193548
++ physiology,1000,both,0.0752688
++ physiology,1000,both LS,0.105376
++ physiology,1001,long,0.109677
++ physiology,1001,long LS,0.208602
++ physiology,1001,both,0.0645161
++ physiology,1001,both LS,0.146237
++ physiology,1002,long,0.135484
++ physiology,1002,long LS,0.208602
++ physiology,1002,both,0.0967742
++ physiology,1002,both LS,0.167742
++ physiology,1003,long,0.133333
++ physiology,1003,long LS,0.210753
++ physiology,1003,both,0.0645161
++ physiology,1003,both LS,0.109677
++ physiology + motion,1000,long,0.135484
++ physiology + motion,1000,long LS,0.47957
++ physiology + motion,1000,both,0.0645161
++ physiology + motion,1000,both LS,0.643011
++ physiology + motion,1001,long,0.122581
++ physiology + motion,1001,long LS,0.619355
++ physiology + motion,1001,both,0.0731183
++ physiology + motion,1001,both LS,0.541935
++ physiology + motion,1002,long,0.126882
++ physiology + motion,1002,long LS,0.48172
++ physiology + motion,1002,both,0.0946237
++ physiology + motion,1002,both LS,0.372043
++ physiology + motion,1003,long,0.141935
++ physiology + motion,1003,long LS,0.48172
++ physiology + motion,1003,both,0.0623656
++ physiology + motion,1003,both LS,0.322581
+AR noise,1000,Pearson,0.0602151
+AR noise,1000,short,0.0215054
+AR noise,1000,short LS,0.055914
+AR noise,1001,Pearson,0.0623656
+AR noise,1001,short,0.0258065
+AR noise,1001,short LS,0.0623656
+AR noise,1002,Pearson,0.0688172
+AR noise,1002,short,0.0451613
+AR noise,1002,short LS,0.0580645
+AR noise,1003,Pearson,0.0623656
+AR noise,1003,short,0.0451613
+AR noise,1003,short LS,0.0537634
+AR noise,1004,Pearson,0.0387097
+AR noise,1004,short,0.0150538
+AR noise,1004,short LS,0.0344086
+AR noise,1005,Pearson,0.0473118
+AR noise,1005,short,0.0215054
+AR noise,1005,short LS,0.0408602
+AR noise,1006,Pearson,0.0451613
+AR noise,1006,short,0.0215054
+AR noise,1006,short LS,0.0408602
+AR noise,1007,Pearson,0.0473118
+AR noise,1007,short,0.0344086
+AR noise,1007,short LS,0.0580645
+AR noise,1008,Pearson,0.0451613
+AR noise,1008,short,0.0150538
+AR noise,1008,short LS,0.0365591
+AR noise,1009,Pearson,0.0494624
+AR noise,1009,short,0.0193548
+AR noise,1009,short LS,0.0494624
+AR noise,1010,Pearson,0.0602151
+AR noise,1010,short,0.0301075
+AR noise,1010,short LS,0.0645161
+AR noise,1011,Pearson,0.0365591
+AR noise,1011,short,0.0129032
+AR noise,1011,short LS,0.0408602
+AR noise,1012,Pearson,0.0516129
+AR noise,1012,short,0.027957
+AR noise,1012,short LS,0.0494624
+AR noise,1013,Pearson,0.0430108
+AR noise,1013,short,0.027957
+AR noise,1013,short LS,0.0494624
+AR noise,1014,Pearson,0.0430108
+AR noise,1014,short,0.0258065
+AR noise,1014,short LS,0.0408602
+AR noise,1015,Pearson,0.0494624
+AR noise,1015,short,0.0258065
+AR noise,1015,short LS,0.0537634
+AR noise,1016,Pearson,0.0645161
+AR noise,1016,short,0.0494624
+AR noise,1016,short LS,0.0623656
+AR noise,1017,Pearson,0.0473118
+AR noise,1017,short,0.0322581
+AR noise,1017,short LS,0.0473118
+AR noise,1018,Pearson,0.0494624
+AR noise,1018,short,0.0172043
+AR noise,1018,short LS,0.0473118
+AR noise,1019,Pearson,0.0473118
+AR noise,1019,short,0.0258065
+AR noise,1019,short LS,0.0473118
+AR noise,1020,Pearson,0.0537634
+AR noise,1020,short,0.0344086
+AR noise,1020,short LS,0.0451613
+AR noise,1021,Pearson,0.0430108
+AR noise,1021,short,0.0236559
+AR noise,1021,short LS,0.0516129
+AR noise,1022,Pearson,0.0602151
+AR noise,1022,short,0.0473118
+AR noise,1022,short LS,0.0666667
+AR noise,1023,Pearson,0.0516129
+AR noise,1023,short,0.0387097
+AR noise,1023,short LS,0.0516129
++ physiology,1000,Pearson,1
++ physiology,1000,short,0.0215054
++ physiology,1000,short LS,0.0516129
++ physiology,1001,Pearson,1
++ physiology,1001,short,0.0193548
++ physiology,1001,short LS,0.055914
++ physiology,1002,Pearson,1
++ physiology,1002,short,0.0301075
++ physiology,1002,short LS,0.0666667
++ physiology,1003,Pearson,1
++ physiology,1003,short,0.0408602
++ physiology,1003,short LS,0.0537634
++ physiology,1004,Pearson,1
++ physiology,1004,short,0.0107527
++ physiology,1004,short LS,0.0322581
++ physiology,1005,Pearson,1
++ physiology,1005,short,0.0236559
++ physiology,1005,short LS,0.0516129
++ physiology,1006,Pearson,1
++ physiology,1006,short,0.0150538
++ physiology,1006,short LS,0.0408602
++ physiology,1007,Pearson,1
++ physiology,1007,short,0.0344086
++ physiology,1007,short LS,0.0623656
++ physiology,1008,Pearson,0.995699
++ physiology,1008,short,0.0236559
++ physiology,1008,short LS,0.0365591
++ physiology,1009,Pearson,1
++ physiology,1009,short,0.0215054
++ physiology,1009,short LS,0.0387097
++ physiology,1010,Pearson,1
++ physiology,1010,short,0.0236559
++ physiology,1010,short LS,0.0752688
++ physiology,1011,Pearson,1
++ physiology,1011,short,0.0215054
++ physiology,1011,short LS,0.0322581
++ physiology,1012,Pearson,1
++ physiology,1012,short,0.0344086
++ physiology,1012,short LS,0.0516129
++ physiology,1013,Pearson,1
++ physiology,1013,short,0.0387097
++ physiology,1013,short LS,0.0645161
++ physiology,1014,Pearson,1
++ physiology,1014,short,0.0236559
++ physiology,1014,short LS,0.0451613
++ physiology,1015,Pearson,1
++ physiology,1015,short,0.027957
++ physiology,1015,short LS,0.055914
++ physiology,1016,Pearson,1
++ physiology,1016,short,0.0408602
++ physiology,1016,short LS,0.0623656
++ physiology,1017,Pearson,0.991398
++ physiology,1017,short,0.027957
++ physiology,1017,short LS,0.0494624
++ physiology,1018,Pearson,1
++ physiology,1018,short,0.0215054
++ physiology,1018,short LS,0.0473118
++ physiology,1019,Pearson,1
++ physiology,1019,short,0.0172043
++ physiology,1019,short LS,0.0494624
++ physiology,1020,Pearson,1
++ physiology,1020,short,0.027957
++ physiology,1020,short LS,0.0408602
++ physiology,1021,Pearson,1
++ physiology,1021,short,0.0193548
++ physiology,1021,short LS,0.0451613
++ physiology,1022,Pearson,1
++ physiology,1022,short,0.0258065
++ physiology,1022,short LS,0.0580645
++ physiology,1023,Pearson,1
++ physiology,1023,short,0.0408602
++ physiology,1023,short LS,0.0709677
++ physiology + motion,1000,Pearson,0.922581
++ physiology + motion,1000,short,0.0236559
++ physiology + motion,1000,short LS,0.855914
++ physiology + motion,1001,Pearson,0.916129
++ physiology + motion,1001,short,0.0430108
++ physiology + motion,1001,short LS,0.8
++ physiology + motion,1002,Pearson,0.903226
++ physiology + motion,1002,short,0.0258065
++ physiology + motion,1002,short LS,0.890323
++ physiology + motion,1003,Pearson,0.886022
++ physiology + motion,1003,short,0.0387097
++ physiology + motion,1003,short LS,0.825806
++ physiology + motion,1004,Pearson,0.909677
++ physiology + motion,1004,short,0.0172043
++ physiology + motion,1004,short LS,0.845161
++ physiology + motion,1005,Pearson,0.926882
++ physiology + motion,1005,short,0.027957
++ physiology + motion,1005,short LS,0.855914
++ physiology + motion,1006,Pearson,0.888172
++ physiology + motion,1006,short,0.0236559
++ physiology + motion,1006,short LS,0.830108
++ physiology + motion,1007,Pearson,0.905376
++ physiology + motion,1007,short,0.0322581
++ physiology + motion,1007,short LS,0.834409
++ physiology + motion,1008,Pearson,0.88172
++ physiology + motion,1008,short,0.0258065
++ physiology + motion,1008,short LS,0.851613
++ physiology + motion,1009,Pearson,0.892473
++ physiology + motion,1009,short,0.0215054
++ physiology + motion,1009,short LS,0.834409
++ physiology + motion,1010,Pearson,0.924731
++ physiology + motion,1010,short,0.027957
++ physiology + motion,1010,short LS,0.812903
++ physiology + motion,1011,Pearson,0.922581
++ physiology + motion,1011,short,0.0236559
++ physiology + motion,1011,short LS,0.847312
++ physiology + motion,1012,Pearson,0.939785
++ physiology + motion,1012,short,0.0408602
++ physiology + motion,1012,short LS,0.909677
++ physiology + motion,1013,Pearson,0.901075
++ physiology + motion,1013,short,0.0322581
++ physiology + motion,1013,short LS,0.832258
++ physiology + motion,1014,Pearson,0.896774
++ physiology + motion,1014,short,0.0387097
++ physiology + motion,1014,short LS,0.870968
++ physiology + motion,1015,Pearson,0.916129
++ physiology + motion,1015,short,0.0258065
++ physiology + motion,1015,short LS,0.830108
++ physiology + motion,1016,Pearson,0.862366
++ physiology + motion,1016,short,0.0408602
++ physiology + motion,1016,short LS,0.862366
++ physiology + motion,1017,Pearson,0.843011
++ physiology + motion,1017,short,0.0129032
++ physiology + motion,1017,short LS,0.825806
++ physiology + motion,1018,Pearson,0.868817
++ physiology + motion,1018,short,0.027957
++ physiology + motion,1018,short LS,0.754839
++ physiology + motion,1019,Pearson,0.873118
++ physiology + motion,1019,short,0.0215054
++ physiology + motion,1019,short LS,0.855914
++ physiology + motion,1020,Pearson,0.909677
++ physiology + motion,1020,short,0.0365591
++ physiology + motion,1020,short LS,0.851613
++ physiology + motion,1021,Pearson,0.866667
++ physiology + motion,1021,short,0.027957
++ physiology + motion,1021,short LS,0.834409
++ physiology + motion,1022,Pearson,0.935484
++ physiology + motion,1022,short,0.0344086
++ physiology + motion,1022,short LS,0.864516
++ physiology + motion,1023,Pearson,0.898925
++ physiology + motion,1023,short,0.0494624
++ physiology + motion,1023,short LS,0.864516

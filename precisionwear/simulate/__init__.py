@@ -85,12 +85,18 @@ EEG pipelines name what they compute from recordings (``hbo_beta/task``,
 :mod:`precisionwear.conventions`), so an analysis written against a simulated
 study runs unchanged on the same study rebuilt from ``write_raw`` files.
 
+Channel-level resting-state fNIRS (scalp physiology with a person-specific
+spatial fingerprint, AR noise, motion, planted zero-lag and lagged
+connections) is generated separately by :func:`resting_state` and
+:func:`rest_cohort` (:mod:`precisionwear.simulate.fnirs_rest`).
+
 Presets: :func:`null_study` (no effects; false-positive calibration),
 :func:`demo_study` (every effect), :func:`confounded_study` versus
 :func:`staggered_study` (treatment and time confounded or separable).
 """
 from .config import (BehaviourConfig, BrainConfig, DesignConfig, EMAConfig, EMAItem, MapEffects, StateConfig,
                      StudyConfig, WristbandConfig)
+from .fnirs_rest import RestTruth, physiology_weights, rest_cohort, resting_state
 from .maps import MapTruth, fnirs_channels, to_matrix
 from .presets import (confounded_config, confounded_study, demo_config, demo_study, null_config, null_study,
                       staggered_config, staggered_study)
@@ -100,7 +106,7 @@ from .truth import GroundTruth
 
 __all__ = [
     "BehaviourConfig", "BrainConfig", "DesignConfig", "Dynamics", "EMAConfig", "EMAItem", "GroundTruth",
-    "MapEffects", "MapTruth", "SimulatedStudy", "StateConfig", "StudyConfig", "WristbandConfig",
+    "MapEffects", "MapTruth", "RestTruth", "SimulatedStudy", "StateConfig", "StudyConfig", "WristbandConfig",
     "confounded_config", "confounded_study", "demo_config", "demo_study", "fnirs_channels", "null_config",
-    "null_study", "simulate_study", "staggered_config", "staggered_study", "to_matrix",
+    "null_study", "physiology_weights", "rest_cohort", "resting_state", "simulate_study", "staggered_config", "staggered_study", "to_matrix",
 ]

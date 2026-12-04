@@ -114,3 +114,14 @@ Script: `scripts/validation/e11_forecasting.py`
 - `e11_ablation.csv`: Per study x seed x variant (drop/add) x modality: skill change and its tests.
 - `e11_permutation.csv`: Per study x seed x modality group: permutation importance and its tests.
 - `e11_leakage.csv`: Per demo seed: lag-0 refusal, audit flag of the disguised copy, leaky and oracle skill vs AR(1).
+
+## E12: fNIRS scalp physiology
+
+Script: `scripts/validation/e12_fnirs_physiology.py`
+
+- `e12_fnirs_physiology.pdf/.png`: Figure E12: false-positive rate per connectivity method and scenario; ROC and power at matched FPR; Granger direction recovery; fingerprint accuracy when only physiology, or only the brain, differs between people.
+- `e12_fpr.csv`: Per scenario x seed x method: false-positive rate at alpha 0.05 over the long-channel pairs.
+- `e12_power.csv`: Per seed x method: AUC, nominal FPR and power (p < 0.05), with planted zero-lag edges.
+- `e12_roc.csv`: Per method: pooled ROC curve (fpr, tpr) and power at matched 5% FPR.
+- `e12_granger.csv`: Per seed x Granger form x edge category: proportion of directed pairs with p < 0.05.
+- `e12_fingerprint.csv`: Per scenario x seed x method: identification accuracy, chance, permutation p.
