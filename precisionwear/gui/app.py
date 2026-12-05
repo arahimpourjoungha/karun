@@ -34,6 +34,11 @@ ORDER = [s for s, _ in STAGES]
 
 # ---- state and helpers --------------------------------------------------------------------------------------
 
+
+def fit_height(n_rows: int, cap: int = 900) -> int:
+    """Table height showing every row (up to ``cap`` pixels), so short tables never hide their last rows."""
+    return min(cap, 38 + 35 * max(n_rows, 1))
+
 def session() -> Session:
     if "pw" not in st.session_state:
         st.session_state.pw = Session()
@@ -363,7 +368,7 @@ def stage_align(sess: Session) -> None:
     st.write("Each stream measure becomes one value per session by its own rule. The defaults come from the "
              "measure catalogue and the EMA item declarations; change any of them here.")
     frame = E.rule_frame(sess.base, sess.catalogue, sess.rules)
-    edited = st.data_editor(frame, key="rules", hide_index=True,
+    edited = st.data_editor(frame, key="rules", hide_index=True, height=fit_height(len(frame)),
                             disabled=["modality", "measure", "readings", "default_rule"],
                             column_config={"rule": st.column_config.SelectboxColumn(options=list(RULES),
                                                                                     required=True)})
@@ -430,7 +435,7 @@ def stage_design(sess: Session) -> None:
     view = avail.assign(status=avail["ok"].map({True: "available", False: "refused"}))[
         ["analysis", "status", "reason", "description"]]
     st.dataframe(view.style.apply(lambda r: [("color: #c62f2d" if r["status"] == "refused" else "")] * len(r),
-                                  axis=1), hide_index=True)
+                                  axis=1), hide_index=True, height=fit_height(len(view)))
     if "phase" in sess.study.sessions and sess.study.sessions["phase"].nunique() >= 2:
         st.subheader("Treatment and time")
         diag = capture(pw.intervention.design_diagnostic, sess.study)

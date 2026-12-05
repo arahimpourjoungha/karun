@@ -56,6 +56,20 @@ def main() -> None:
             page.goto(url)
             idle = lambda: page.wait_for_selector('[data-testid="stStatusWidget"]', state="detached", timeout=180_000)
 
+            def full_height() -> None:
+                """Grow the window to the page's content so nothing is cut at the bottom."""
+                h = page.evaluate("""() => Math.max(...[...document.querySelectorAll(
+                    '[data-testid="stMain"], [data-testid="stAppViewContainer"], section.main, main')]
+                    .map(e => e.scrollHeight))""")
+                page.set_viewport_size({"width": 1500, "height": int(min(max(h, 950), 4000))})
+                page.wait_for_timeout(800)
+
+            def shot(name: str) -> None:
+                full_height()
+                page.screenshot(path=a.out / name)
+                page.set_viewport_size({"width": 1500, "height": 950})
+                page.wait_for_timeout(400)
+
             def stage(label: str) -> None:
                 page.locator('[data-testid="stSidebar"] label').filter(has_text=label).first.click()
                 page.wait_for_timeout(800)
@@ -64,22 +78,22 @@ def main() -> None:
             page.get_by_role("button", name="Load demo").click()
             page.wait_for_timeout(1000)
             idle()
-            page.screenshot(path=a.out / "1_import.png")
+            shot("1_import.png")
 
             stage("3. Align")
             page.get_by_role("button", name="Run alignment").click()
             page.wait_for_timeout(1000)
             idle()
-            page.screenshot(path=a.out / "3_align.png")
+            shot("3_align.png")
 
             stage("4. Design")
-            page.screenshot(path=a.out / "4_design.png")
+            shot("4_design.png")
 
             stage("5. Analyses")
             page.get_by_role("button", name="Run", exact=True).click()
             page.wait_for_timeout(1000)
             idle()
-            page.screenshot(path=a.out / "5_analyses.png")
+            shot("5_analyses.png")
     finally:
         proc.terminate()
         proc.wait(10)
