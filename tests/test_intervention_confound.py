@@ -80,3 +80,29 @@ def test_multilevel_refuses_when_unidentified():
     with pytest.warns(TimeConfoundWarning, match="linear"):
         M = multilevel_phase_effect(make_study(n_subjects=4, switch=10, n_features=2, rng=0), time_model="linear")
     assert M.estimate.notna().all()
+
+
+def test_concurrent_control_arm_identifies_the_time_course():
+    """Everyone treated switches at the same session, but an untreated arm observed over the same
+    sessions gives the time course: the free-time-course model must run and recover the effect."""
+    import numpy as np
+    from helpers_intervention import make_study
+    from precisionwear.intervention import design_diagnostic, multilevel_phase_effect
+    n_sess = 20
+    masks = [np.arange(n_sess) >= 10] * 6 + [np.zeros(n_sess, bool)] * 6     # 6 treated together, 6 controls
+    st = make_study(n_subjects=12, n_sessions=n_sess, schedules=masks, n_features=1, effect=1.0,
+                    drift=0.05, curvature=1.5, noise=0.6, rng=4)
+    d = design_diagnostic(st, warn=False)
+    assert not d.confounded and "control" in d.message
+    r = multilevel_phase_effect(st, time_model="period").iloc[0]
+    assert abs(r["estimate"] - 1.0) < 0.3 and r["p"] < 0.01
+
+
+def test_blocked_without_controls_is_still_refused():
+    import pytest
+    from helpers_intervention import make_study
+    from precisionwear.intervention import multilevel_phase_effect
+    from precisionwear.intervention._common import UnidentifiedEffectError
+    st = make_study(n_subjects=6, n_sessions=20, switch=10, n_features=1, effect=1.0, rng=5)
+    with pytest.raises(UnidentifiedEffectError):
+        multilevel_phase_effect(st, time_model="period")

@@ -15,13 +15,19 @@ tracking    cross-validated responsive features, their time course and lags
 multiverse  one effect across every defensible pipeline
 maps        treatment - baseline maps with a per-channel session rule
 ddm         EZ-diffusion parameters per session as features
+its         interrupted time series: change in level and slope at the switch,
+            per person (autocorrelation-corrected) and across people
+clinical    effect sizes as AUC, success-rate difference and NNT
 """
 from ._common import TimeConfoundWarning, UnidentifiedEffectError
+from .clinical import (EffectInterpretation, auc_mann_whitney, auc_to_d, auc_to_srd, d_to_auc, d_to_nnt,
+                       effect_translation, interpret_effect, srd_to_nnt)
 from .confound import (DesignDiagnostic, design_diagnostic, multilevel_phase_effect, order_adjusted_effects,
                        within_phase_trends)
 from .ddm import CeilingWarning, ddm_features
 from .domains import DEFAULT_DOMAINS, DomainComparison, clinical_change, domain_comparison
 from .early import EarlyResponse, early_response
+from .its import interrupted_time_series, multilevel_its, segmented_regression
 from .effects import hedges_g, phase_effects
 from .maps import PhaseMaps, phase_maps
 from .multiverse import MultiverseResult, multiverse, options
@@ -29,6 +35,9 @@ from .tracking import ResponsiveSelection, response_lags, responsive_features, t
 
 __all__ = [
     "CeilingWarning", "DEFAULT_DOMAINS", "DesignDiagnostic", "DomainComparison", "EarlyResponse",
+    "EffectInterpretation", "auc_mann_whitney", "auc_to_d", "auc_to_srd", "d_to_auc", "d_to_nnt",
+    "effect_translation", "interpret_effect", "interrupted_time_series", "multilevel_its", "segmented_regression",
+    "srd_to_nnt",
     "MultiverseResult", "PhaseMaps", "ResponsiveSelection", "TimeConfoundWarning", "UnidentifiedEffectError",
     "clinical_change", "ddm_features", "design_diagnostic", "domain_comparison", "early_response", "hedges_g",
     "multilevel_phase_effect", "multiverse", "options", "order_adjusted_effects", "phase_effects", "phase_maps",

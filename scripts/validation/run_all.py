@@ -20,7 +20,8 @@ import time
 import _common as C
 
 EXPERIMENTS = ("e01_design", "e02_reliability", "e03_change", "e04_growth", "e05_coupling", "e06_intervention",
-               "e07_dynamics", "e08_eeg", "e09_alignment", "e10_end_to_end", "e11_forecasting", "e12_fnirs_physiology")
+               "e07_dynamics", "e08_eeg", "e09_alignment", "e10_end_to_end", "e11_forecasting", "e12_fnirs_physiology",
+               "e13_autocorrelation", "e14_location_scale", "e15_its_missing", "e16_design_planner")
 
 
 def readme(modules: list, summary_note: str) -> str:

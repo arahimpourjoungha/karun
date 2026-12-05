@@ -49,12 +49,22 @@ standard tools give misleading answers when applied to it:
   a session, steps are summed and not averaged, and HRV is read before the
   session. One window for everything gives wrong values.
 - **Zero-lag EEG connectivity fingerprints head shape, not brains.** The
-  default connectivity measures are robust to volume conduction.
+  default connectivity measures are robust to volume conduction. The fNIRS
+  counterpart is shared systemic physiology, removed by partial correlation on
+  the short-separation channels.
+- **Sessions are autocorrelated and unevenly spaced.** Mixed models can treat
+  residuals as continuous-time AR(1); assuming independence inflated false
+  positives up to 7-fold in simulation.
+- **Variability is an outcome, not noise.** Location-scale models test whether
+  treatment or time changes how much a person fluctuates, and estimate each
+  person's volatility.
+- **Designs should be planned by simulation.** The planner reports power,
+  false-positive rate, bias, coverage and refusals for each candidate design.
 
 ## Validation (all synthetic, planted ground truth)
 
 `python scripts/validation/run_all.py` reproduces every figure and table in
-`paper/figures/` and `paper/results/` (about 20 min on a laptop; `--quick` takes 2 min). Selected results:
+`paper/figures/` and `paper/results/` (about 45 min on a laptop; `--quick` takes about 3 min). Selected results:
 
 ![reliability](paper/figures/e02_reliability.png)
 *G-theory separates a measure that tracks change from a stable trait measure
@@ -88,7 +98,7 @@ headroom for forecasting above a person's own AR(1).
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[ml,dev,gui]"  # installs wnirs from GitHub as a dependency
-pytest                          # 376 tests
+pytest                          # 452 tests
 ```
 
 Python ≥ 3.10.
@@ -165,13 +175,15 @@ See [docs/gui.md](docs/gui.md).
 | `align` | rule catalogue (pre-/post-session windows, previous night, daily sum, nearest prompt, rolling mean …) with per-measure defaults and a coverage report |
 | `fnirs` | adapter from `wnirs` recordings to features, maps and PFC-region summaries |
 | `eeg` | OpenBCI/CSV readers, montages, preprocessing, band power, peak alpha, asymmetry, aperiodic exponent, connectivity (wPLI, imaginary coherence, orthogonalised AEC, …) |
-| `design` | design inference and the analysis catalogue that gates every analysis |
-| `longitudinal` | reliability curve, fingerprinting, ICC, G-theory, IIV, change detection, growth curves, state/trait, session planner |
+| `design` | design inference, the analysis catalogue that gates every analysis, and a CONSORT-style study flow (enrolled → sessions → usable after QC, per phase) |
+| `longitudinal` | reliability curve, fingerprinting, ICC, G-theory, IIV, change detection, growth curves, state/trait, session planner, mixed models with continuous-time AR(1) residuals, location-scale models of within-person variability |
 | `coupling` | within/between coupling, per-person correlations, rmcorr, lagged coupling, phase moderation |
-| `intervention` | phase effects with permutation baselines, time-confound diagnostic, order-adjusted and stepped-wedge estimators, domain comparison, early response, cross-validated responsive features, multiverse, EZ-diffusion features |
+| `intervention` | phase effects with permutation baselines, time-confound diagnostic, order-adjusted and stepped-wedge estimators, domain comparison, early response, cross-validated responsive features, multiverse, EZ-diffusion features, interrupted time series (level and slope change), clinically interpretable effect sizes (AUC, success-rate difference, NNT) |
 | `dynamics` | person-specific VAR(p) with bootstrap and surrogate tests, multilevel VAR(1), cross-modal lagged chains |
 | `ml` | daily panels, leakage guards, idiographic / pooled / sequence models, forward-chaining and leave-one-subject-out evaluation, modality ablation |
 | `simulate` | generative multimodal study with planted ground truth, presets (null, demo, confounded, staggered), raw-file writers |
+| `missing` | missingness diagnostics (does missingness depend on time, phase or the previous state?), compliance, delta-adjusted multiple imputation for MNAR sensitivity analysis |
+| `planning` | simulation-based power, false-positive rate, bias, coverage and refusal rate per design; minimum-design search; power curves |
 | `gui` | the optional browser front end (`precisionwear gui`); its pipeline logic is importable without streamlit |
 
 **A note on wristband presets:** the brand presets map vendor column names to

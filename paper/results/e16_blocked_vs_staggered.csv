@@ -1,0 +1,25 @@
+n_subjects,n_sessions,schedule,switch_window,n_arms,missing,compliance,gap_days,analysis,n_rep,truth,power,power_mcse,fpr,fpr_mcse,bias,bias_mcse,rmse,emp_se,mean_se,coverage,coverage_mcse,refusal_rate,failure_rate,warning_rate,reason,power_analytic,se_analytic,expected_analytic,verdict
+10,20,blocked,0.3-0.7,1,0,0.8,3,order_adjusted,100,0.5,0.08,0.027266,0.13,0.0337998,-0.305338,0.0270953,0.407323,0.270953,0.278773,0.87,0.0337998,0,0,0,,,,,inflated FPR; biased; under-covers
+10,20,blocked,0.3-0.7,1,0,0.8,3,phase_linear,100,0.5,0.1,0.0301511,0.16,0.0368453,-0.305338,0.0270953,0.407323,0.270953,0.289697,0.84,0.0368453,0,0,1,,0.416071,0.283912,,inflated FPR; biased; under-covers
+10,20,blocked,0.3-0.7,1,0,0.8,3,phase_period,100,0.5,,,,,,,,,,,,1,0,0,"Every subject switches at the same time and no one alternates, so treatment is a function of time and a free time course absorbs it completely",,inf,,refused
+10,20,blocked,0.3-0.7,1,0,0.8,3,prepost,100,0.5,1,0,0.79,0.040936,0.431722,0.0131631,0.451151,0.131631,0.140955,0.21,0.040936,0,0,1,,,,,inflated FPR; biased; under-covers
+10,20,staggered,0.3-0.7,1,0,0.8,3,order_adjusted,100,0.5,0.15,0.035887,0.07,0.0256432,-0.204712,0.0273177,0.340274,0.273177,0.278048,0.93,0.0256432,0,0,0,,,,,biased
+10,20,staggered,0.3-0.7,1,0,0.8,3,phase_linear,100,0.5,0.17,0.0377525,0.11,0.0314466,-0.199612,0.0265426,0.331046,0.265426,0.273217,0.89,0.0314466,0,0,0,,0.453454,0.269367,,inflated FPR; biased
+10,20,staggered,0.3-0.7,1,0,0.8,3,phase_period,100,0.5,0.35,0.0479372,0.05,0.0219043,-0.0187833,0.028181,0.281026,0.28181,0.296212,0.95,0.0219043,0,0,0,,0.376524,0.301511,,ok
+10,20,staggered,0.3-0.7,1,0,0.8,3,prepost,100,0.5,1,0,0.77,0.0422953,0.436129,0.0137034,0.456945,0.137034,0.144657,0.23,0.0422953,0,0,0,,,,,inflated FPR; biased; under-covers
+30,20,blocked,0.3-0.7,1,0,0.8,3,order_adjusted,100,0.5,0.2,0.0402015,0.41,0.0494311,-0.307292,0.0153642,0.343217,0.153642,0.162152,0.59,0.0494311,0,0,0,,,,,inflated FPR; biased; under-covers
+30,20,blocked,0.3-0.7,1,0,0.8,3,phase_linear,100,0.5,0.18,0.0386123,0.42,0.0496045,-0.307292,0.0153642,0.343217,0.153642,0.168963,0.58,0.0496045,0,0,1,,0.861318,0.163917,,inflated FPR; biased; under-covers
+30,20,blocked,0.3-0.7,1,0,0.8,3,phase_period,100,0.5,,,,,,,,,,,,1,0,0,"Every subject switches at the same time and no one alternates, so treatment is a function of time and a free time course absorbs it completely",,inf,,refused
+30,20,blocked,0.3-0.7,1,0,0.8,3,prepost,100,0.5,1,0,0.99,0.01,0.435207,0.00810658,0.442618,0.0810658,0.0821022,0.01,0.01,0,0,1,,,,,inflated FPR; biased; under-covers
+30,20,staggered,0.3-0.7,1,0,0.8,3,order_adjusted,100,0.5,0.45,0.05,0.17,0.0377525,-0.207617,0.0150322,0.255882,0.150322,0.165019,0.83,0.0377525,0,0,0,,,,,inflated FPR; biased; under-covers
+30,20,staggered,0.3-0.7,1,0,0.8,3,phase_linear,100,0.5,0.5,0.0502519,0.2,0.0402015,-0.198811,0.0151478,0.249483,0.151478,0.160194,0.8,0.0402015,0,0,0,,0.893641,0.155754,,inflated FPR; biased; under-covers
+30,20,staggered,0.3-0.7,1,0,0.8,3,phase_period,100,0.5,0.82,0.0386123,0.05,0.0219043,-0.0111676,0.017432,0.173805,0.17432,0.173887,0.95,0.0219043,0,0,0,,0.814641,0.174874,,ok
+30,20,staggered,0.3-0.7,1,0,0.8,3,prepost,100,0.5,1,0,1,0,0.447692,0.00918586,0.456926,0.0918586,0.0877626,0,0,0,0,0,,,,,inflated FPR; biased; under-covers
+90,20,blocked,0.3-0.7,1,0,0.8,3,order_adjusted,100,0.5,0.55,0.05,0.84,0.0368453,-0.290558,0.00930492,0.304951,0.0930492,0.0949791,0.16,0.0368453,0,0,0,,,,,inflated FPR; biased; under-covers
+90,20,blocked,0.3-0.7,1,0,0.8,3,phase_linear,100,0.5,0.57,0.049757,0.85,0.035887,-0.290558,0.00930492,0.304951,0.0930492,0.0976051,0.15,0.035887,0,0,1,,0.999553,0.0946374,,inflated FPR; biased; under-covers
+90,20,blocked,0.3-0.7,1,0,0.8,3,phase_period,100,0.5,,,,,,,,,,,,1,0,0,"Every subject switches at the same time and no one alternates, so treatment is a function of time and a free time course absorbs it completely",,inf,,refused
+90,20,blocked,0.3-0.7,1,0,0.8,3,prepost,100,0.5,1,0,1,0,0.43098,0.00482541,0.433646,0.0482541,0.0478727,0,0,0,0,1,,,,,inflated FPR; biased; under-covers
+90,20,staggered,0.3-0.7,1,0,0.8,3,order_adjusted,100,0.5,0.87,0.0337998,0.53,0.0501614,-0.208003,0.00811158,0.223112,0.0811158,0.0962978,0.47,0.0501614,0,0,0,,,,,inflated FPR; biased; under-covers
+90,20,staggered,0.3-0.7,1,0,0.8,3,phase_linear,100,0.5,0.92,0.027266,0.57,0.049757,-0.197788,0.00804125,0.213358,0.0804125,0.0930397,0.43,0.049757,0,0,0,,0.999834,0.0900923,,inflated FPR; biased; under-covers
+90,20,staggered,0.3-0.7,1,0,0.8,3,phase_period,100,0.5,1,0,0.04,0.0196946,-0.00283355,0.00981606,0.0977097,0.0981606,0.101547,0.97,0.0171447,0,0,0,,0.998421,0.101768,,ok
+90,20,staggered,0.3-0.7,1,0,0.8,3,prepost,100,0.5,1,0,1,0,0.449291,0.00469487,0.451713,0.0469487,0.0501186,0,0,0,0,0,,,,,inflated FPR; biased; under-covers

@@ -18,8 +18,8 @@ only when a sequence model is built)::
     pw.coupling.coupling(sim.study, "fnirs:hbo_beta/task/dlPFC", "ema:happy")
 
 Subpackages: ``io``, ``align``, ``fnirs``, ``eeg``, ``design``,
-``longitudinal``, ``coupling``, ``intervention``, ``dynamics``, ``ml``,
-``simulate``. Shared conventions (feature and map names, the ``time`` axis)
+``longitudinal``, ``coupling``, ``intervention``, ``dynamics``, ``missing``,
+``ml``, ``planning``, ``simulate``. Shared conventions (feature and map names, the ``time`` axis)
 are in :mod:`precisionwear.conventions`, the exception and warning bases in
 :mod:`precisionwear.errors`.
 """
@@ -34,10 +34,10 @@ from .errors import InsufficientDataError, PrecisionwearError, PrecisionwearWarn
 if TYPE_CHECKING:
     import pandas as pd
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 SUBPACKAGES = ("align", "conventions", "coupling", "design", "dynamics", "eeg", "fnirs", "intervention", "io",
-               "longitudinal", "ml", "simulate")
+               "longitudinal", "missing", "ml", "planning", "simulate")
 _FROM_SIMULATE = ("simulate_study", "SimulatedStudy", "StudyConfig", "demo_study", "null_study",
                   "confounded_study", "staggered_study")
 

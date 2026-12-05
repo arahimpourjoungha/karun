@@ -114,6 +114,18 @@ for _r in (
                 "Coupling of one feature at session t with another at t + k.", needs_order=True),
     Requirement("phase_moderation", PRECISION, 6, 1,
                 "Whether within-person coupling differs between two phases.", needs_phase=True),
+    Requirement("interrupted_time_series", PRECISION, 8, 1,
+                "Per-person segmented regression: change in level and in slope at the treatment switch, "
+                "with autocorrelation-corrected standard errors.", needs_order=True, needs_phase=True),
+    Requirement("multilevel_its", MULTI_PERSON, 8, 3,
+                "Average change in level and slope at the switch across people (mixed model).",
+                needs_order=True, needs_phase=True),
+    Requirement("location_scale", PRECISION, 10, 1,
+                "Heteroscedastic model of one feature: covariates on its mean and on its log within-person "
+                "variance (does treatment change how much a person fluctuates?)."),
+    Requirement("location_scale_random_scale", MULTI_PERSON, 10, 8,
+                "Mixed-effects location-scale model: between-person variance of volatility and its correlation "
+                "with the person's level."),
 ):
     register(_r)
 

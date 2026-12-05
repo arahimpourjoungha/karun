@@ -27,6 +27,14 @@ interleaved             phases alternate within a person (ABAB, N-of-1 cross-
 and time are confounded; :func:`order_adjusted_effects` and
 :func:`within_phase_trends` are the single-person checks;
 :func:`multilevel_phase_effect` is the multi-person model that uses staggering.
+
+Serial correlation. Both models take ``residual="ar1"``/``"car1"``
+(:mod:`precisionwear.longitudinal.mixed_ar`). A phase indicator in a
+two-block design is the slowest-varying predictor possible, and residuals
+that carry over between sessions make the independent-residual standard
+error of its effect too small (Ma, Mermelstein & Hedeker 2020); the
+continuous-time AR(1) on ``time`` lets that carry-over decay with the gap
+between sessions.
 """
 from __future__ import annotations
 
@@ -42,6 +50,7 @@ from wnirs.analysis import fdr_bh, fit_mixed
 from wnirs.analysis.mixed import random_intercept, random_slope
 
 from ..core import Study
+from ..longitudinal.mixed_ar import Residual, check_residual, fit_mixed_ar, lr_test
 from ._common import (FEATURE, Labels, TimeAxis, TimeConfoundWarning, UnidentifiedEffectError, feature_table, ols,
                       session_arms, t_two_sided)
 
@@ -102,7 +111,14 @@ def design_diagnostic(study: Study, *, baseline: Labels = "baseline", treatment:
     with_both = P[P["n_baseline"].gt(0) & P["n_treatment"].gt(0)]
     interleaved = bool((with_both["n_switches"] > 1).any())
     staggered = bool(with_both["switch_time"].nunique() >= 2)
-    confounded = not (interleaved or staggered)
+    # Untreated people observed while others are treated (a concurrent control
+    # arm) give the time course directly, whatever the switching pattern.
+    first_switch = with_both["switch_time"].min()
+    untreated = P["n_treatment"].eq(0) & P["n_baseline"].ge(2)
+    late = S.groupby("subject")["time"].max()
+    controls = bool(np.isfinite(first_switch)
+                    and late.reindex(P.loc[untreated, "subject"]).ge(first_switch).any())
+    confounded = not (interleaved or staggered or controls)
 
     xc = S["treated"].astype(float) - S.groupby("subject")["treated"].transform("mean")
     tc = S["time"] - S.groupby("subject")["time"].transform("mean")
@@ -111,6 +127,10 @@ def design_diagnostic(study: Study, *, baseline: Labels = "baseline", treatment:
     if interleaved:
         msg = ("Phases alternate within at least one person, so time and treatment are separated within "
                "person for those subjects.")
+    elif controls:
+        msg = ("Untreated people are observed while others are treated (a concurrent control arm), so the "
+               "time course is estimated from the controls and separated from treatment by "
+               "multilevel_phase_effect.")
     elif staggered:
         msg = ("Subjects switch at different times (staggered baselines): a time effect shared across "
                "people can be separated from treatment by multilevel_phase_effect. Within any one person "
@@ -133,7 +153,7 @@ def _poly(t: np.ndarray, degree: int) -> np.ndarray:
 def order_adjusted_effects(study: Study, *, baseline: Labels = "baseline", treatment: Labels = "treatment",
                            modalities: Sequence[str] | None = None, measures: Sequence[str] | None = None,
                            tasks: Sequence[str] | None = None, degree: int = 1, min_sessions: int = 3,
-                           time: TimeAxis = "order") -> pd.DataFrame:
+                           time: TimeAxis = "order", residual: Residual = "iid") -> pd.DataFrame:
     """Phase effect per person and feature with a polynomial in time as covariate.
 
     Fits ``value ~ 1 + treated + time + ... + time^degree`` by least squares
@@ -149,12 +169,20 @@ def order_adjusted_effects(study: Study, *, baseline: Labels = "baseline", treat
     ``degree`` makes the model more agnostic and the estimate less precise;
     with blocked phases a high enough degree absorbs any step.
 
+    ``residual="ar1"``/``"car1"`` fits the same model by generalised least
+    squares with serially correlated errors on ``time`` (REML), still on
+    ``n - p`` df. With a few dozen sessions the autocorrelation is estimated
+    with a downward bias, so this narrows but does not close the gap to
+    nominal error rates when residuals carry over.
+
     Returns
     -------
     DataFrame
         subject, modality, task, measure, n, difference (unadjusted), estimate,
-        se, t, df, p (two-sided), q (BH across features within subject), vif.
+        se, t, df, p (two-sided), q (BH across features within subject), vif,
+        residual, rho (estimated autocorrelation; 0 for 'iid').
     """
+    check_residual(residual)
     F = feature_table(study, baseline, treatment, modalities=modalities, measures=measures, tasks=tasks,
                       time=time)
     rows = []
@@ -164,13 +192,19 @@ def order_adjusted_effects(study: Study, *, baseline: Labels = "baseline", treat
         if min(x.sum(), (1 - x).sum()) < min_sessions or x.size < degree + 3:
             continue
         T = np.column_stack([np.ones_like(t), _poly(t, degree)])
-        beta, se, df = ols(np.column_stack([T[:, :1], x, T[:, 1:]]), y)
+        XT = np.column_stack([T[:, :1], x, T[:, 1:]])
+        rho = 0.0
+        if residual == "iid":
+            beta, se, df = ols(XT, y)
+        else:
+            f = fit_mixed_ar(y, XT, np.zeros(y.size), time=t, residual=residual)
+            beta, se, df, rho = f.beta, f.se, y.size - XT.shape[1], f.rho
         fx = T @ np.linalg.lstsq(T, x, rcond=None)[0]
         r2 = 1 - np.sum((x - fx) ** 2) / np.sum((x - x.mean()) ** 2)
         rows.append(dict(zip(["subject", *FEATURE], key)) | dict(
             n=x.size, difference=y[x == 1].mean() - y[x == 0].mean(), estimate=beta[1], se=se[1],
             t=beta[1] / se[1], df=df, p=float(t_two_sided(beta[1] / se[1], df)),
-            vif=1 / max(1 - r2, 1e-12)))
+            vif=1 / max(1 - r2, 1e-12), residual=residual, rho=rho))
     if not rows:
         raise ValueError(f"No subject x feature has {min_sessions}+ sessions in both arms.")
     out = pd.DataFrame(rows)
@@ -234,7 +268,8 @@ def _time_terms(t: np.ndarray, model: str, periods: int | None) -> np.ndarray:
     return (codes[:, None] == levels[None, 1:]).astype(float)
 
 
-def _fit_phase(y: np.ndarray, X: np.ndarray, subject: np.ndarray, slope: np.ndarray | None) -> dict:
+def _fit_phase(y: np.ndarray, X: np.ndarray, subject: np.ndarray, slope: np.ndarray | None, t: np.ndarray,
+               residual: str) -> dict:
     """REML fit of the treatment coefficient (column 1 of ``X``).
 
     :func:`wnirs.analysis.fit_mixed` is used first. Its unbounded optimiser
@@ -242,7 +277,18 @@ def _fit_phase(y: np.ndarray, X: np.ndarray, subject: np.ndarray, slope: np.ndar
     factor breaks down (the subject effects span the intercept and the time
     terms); statsmodels' MixedLM then fits the same model, and ``engine``
     records which one did. Inference uses n - p residual df either way.
+    With a serially correlated residual the model is fitted by
+    :func:`~precisionwear.longitudinal.mixed_ar.fit_mixed_ar` instead.
     """
+    df = X.shape[0] - X.shape[1]
+    if residual != "iid":
+        Z = np.column_stack([np.ones_like(y), slope]) if slope is not None else np.ones((y.size, 1))
+        fit = fit_mixed_ar(y, X, subject, Z=Z, time=t, residual=residual)
+        null = fit_mixed_ar(y, X, subject, Z=Z, time=t, residual="iid")
+        b, se = fit.beta[1], fit.se[1]
+        return dict(estimate=b, se=se, t=b / se, df=df, p=float(t_two_sided(b / se, df)),
+                    effect_sd=b / np.sqrt(fit.sigma2), converged=fit.converged, engine="precisionwear",
+                    rho=fit.rho, p_lrt_residual=lr_test(fit, null)["p"])
     try:
         term = random_slope("subject", subject, slope) if slope is not None else random_intercept("subject", subject)
         fit = fit_mixed(y, X, [term], method="reml")
@@ -253,9 +299,8 @@ def _fit_phase(y: np.ndarray, X: np.ndarray, subject: np.ndarray, slope: np.ndar
             warnings.simplefilter("ignore")
             fit = MixedLM(y, X, groups=subject, exog_re=exog_re).fit(reml=True)
         b, se, s2, ok, engine = fit.fe_params[1], fit.bse_fe[1], fit.scale, fit.converged, "statsmodels"
-    df = X.shape[0] - X.shape[1]
     return dict(estimate=b, se=se, t=b / se, df=df, p=float(t_two_sided(b / se, df)), effect_sd=b / np.sqrt(s2),
-                converged=bool(ok), engine=engine)
+                converged=bool(ok), engine=engine, rho=0.0, p_lrt_residual=np.nan)
 
 
 def multilevel_phase_effect(study: Study, *, baseline: Labels = "baseline", treatment: Labels = "treatment",
@@ -263,7 +308,7 @@ def multilevel_phase_effect(study: Study, *, baseline: Labels = "baseline", trea
                             tasks: Sequence[str] | None = None,
                             time_model: Literal["period", "linear"] = "period", periods: int | None = None,
                             subject_slopes: bool = True, time: TimeAxis = "order",
-                            min_subjects: int = 2) -> pd.DataFrame:
+                            min_subjects: int = 2, residual: Residual = "iid") -> pd.DataFrame:
     """Treatment effect across people, with time modelled separately, by mixed model.
 
     Fits, per feature, ``value ~ treated + time terms + (1 [+ time] | subject)``
@@ -283,6 +328,8 @@ def multilevel_phase_effect(study: Study, *, baseline: Labels = "baseline", trea
 
     ``subject_slopes`` adds a random time slope per subject, so that people
     may drift at different rates around the shared time course.
+    ``residual="ar1"``/``"car1"`` lets a person's session residuals be
+    serially correlated on ``time`` (module docstring).
 
     What it can conclude: the average within-person step at the switch,
     beyond a time course common to all subjects (and, with subject slopes,
@@ -298,8 +345,11 @@ def multilevel_phase_effect(study: Study, *, baseline: Labels = "baseline", trea
     DataFrame
         One row per feature: modality, task, measure, estimate, se, t, df, p,
         q (BH across features), effect_sd (estimate over the residual
-        within-person SD), n_subjects, n_obs, time_model, converged.
+        within-person SD), n_subjects, n_obs, time_model, converged, engine,
+        residual, rho (residual autocorrelation; 0 for 'iid') and
+        p_lrt_residual (likelihood-ratio p of that autocorrelation).
     """
+    check_residual(residual)
     if time_model not in ("period", "linear"):
         raise ValueError(f"time_model must be 'period' or 'linear', not {time_model!r}.")
     diag = design_diagnostic(study, baseline=baseline, treatment=treatment, time=time, warn=False)
@@ -328,12 +378,12 @@ def multilevel_phase_effect(study: Study, *, baseline: Labels = "baseline", trea
         if np.linalg.matrix_rank(X) < X.shape[1] or row["n_subjects"] < min_subjects:
             rows.append(row | dict(converged=False))
             continue
-        rows.append(row | _fit_phase(y, X, subj, _poly(t, 1)[:, 0] if subject_slopes else None))
-    out = pd.DataFrame(rows)
-    for c in ("estimate", "se", "t", "df", "p", "effect_sd"):
+        rows.append(row | _fit_phase(y, X, subj, _poly(t, 1)[:, 0] if subject_slopes else None, t, residual))
+    out = pd.DataFrame(rows).assign(residual=residual)
+    for c in ("estimate", "se", "t", "df", "p", "effect_sd", "rho", "p_lrt_residual"):
         if c not in out:
             out[c] = np.nan
     out["q"] = fdr_bh(out["p"].to_numpy(float))
     cols = [*FEATURE, "estimate", "se", "t", "df", "p", "q", "effect_sd", "n_subjects", "n_obs", "time_model",
-            "converged", "engine"]
+            "converged", "engine", "residual", "rho", "p_lrt_residual"]
     return out[cols]

@@ -20,6 +20,13 @@ Two complementary tests of the same question:
 A correlation can differ between phases because the spread of x differs
 while the slope is identical, and vice versa; when the two tests disagree,
 that is usually why.
+
+The multilevel model takes ``residual="ar1"``/``"car1"`` for serially
+correlated session residuals (:mod:`precisionwear.longitudinal.mixed_ar`).
+This matters more here than for plain coupling: the phase indicator is a
+slowly varying predictor (one switch), whose standard error independent
+residuals understate when residuals carry over. The Fisher z test assumes
+independent sessions either way.
 """
 from __future__ import annotations
 
@@ -33,7 +40,10 @@ from wnirs.analysis import rmcorr
 
 from ..core import Study
 from ..design import DataShape, check, require
+from ..conventions import TimeAxis
+from ..longitudinal.data import time_axis
 from ..longitudinal.mixed import fit_named
+from ..longitudinal.mixed_ar import Residual
 from ._pairs import centre, paired
 
 
@@ -44,7 +54,9 @@ class PhaseModeration:
     ``correlations``: phase, r, df, n, n_subjects. ``z``/``p_fisher``: the
     Fisher comparison (phase a minus phase b). ``interaction``: estimate, se,
     p of the slope change from a to b; ``slopes``: the within-person slope in
-    each phase from the same model.
+    each phase from the same model. ``residual``, ``rho`` and ``lrt``:
+    the model's residual structure, its autocorrelation and the
+    likelihood-ratio test against independent residuals (None for 'iid').
     """
     phases: tuple[str, str]
     correlations: pd.DataFrame
@@ -53,11 +65,14 @@ class PhaseModeration:
     interaction: pd.Series
     slopes: dict[str, float]
     notes: list[str] = field(default_factory=list)
+    residual: str = "iid"
+    rho: float = 0.0
+    lrt: dict | None = None
 
 
 def phase_moderation(study: Study, x: str, y: str, *, phases: Sequence[str] | None = None,
-                     task: str | None = None, random_slope: bool | None = None,
-                     override: bool = False) -> PhaseModeration:
+                     task: str | None = None, random_slope: bool | None = None, residual: Residual = "iid",
+                     time: TimeAxis = "order", override: bool = False) -> PhaseModeration:
     """Test whether the within-person coupling of ``y`` on ``x`` differs between two phases.
 
     Parameters
@@ -67,6 +82,10 @@ def phase_moderation(study: Study, x: str, y: str, *, phases: Sequence[str] | No
         (in sorted order); more than two must be chosen explicitly.
     random_slope : bool, optional
         Random within-person slope by subject; default when 3+ people.
+    residual : {'iid', 'ar1', 'car1'}
+        Residual correlation between a person's sessions in the model.
+    time : {'order', 'start'}
+        Time axis of that correlation.
     """
     P, _ = paired(study, x, y, "phase_moderation", task=task, override=override)
     P = P[P["phase"].notna()].assign(phase=lambda d: d["phase"].astype(str))
@@ -102,9 +121,13 @@ def phase_moderation(study: Study, x: str, y: str, *, phases: Sequence[str] | No
         require(study, "coupling_random_slope", shape=shape, override=override)
     n_subj = P["subject"].nunique()
     inter = f"x_within:phase[{b}]"
+    if residual != "iid":
+        P = P.assign(time_axis=time_axis(P, time))
     fit = fit_named(P, "y", [f"phase[{b}]", "x_within", inter], group="subject",
-                    slope="x_within" if random_slope and n_subj >= 2 else None)
+                    slope="x_within" if random_slope and n_subj >= 2 else None, residual=residual,
+                    time="time_axis" if residual != "iid" else None)
     i = fit.coef(inter)[["estimate", "se", "p"]]
     slope_a = float(fit.coef("x_within")["estimate"])
     return PhaseModeration((a, b), C, z, float(2 * stats.norm.sf(abs(z))), i,
-                           {a: slope_a, b: slope_a + float(i["estimate"])}, fit.notes)
+                           {a: slope_a, b: slope_a + float(i["estimate"])}, fit.notes, fit.residual, fit.rho,
+                           fit.lrt)

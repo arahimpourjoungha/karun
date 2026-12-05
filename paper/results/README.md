@@ -125,3 +125,32 @@ Script: `scripts/validation/e12_fnirs_physiology.py`
 - `e12_roc.csv`: Per method: pooled ROC curve (fpr, tpr) and power at matched 5% FPR.
 - `e12_granger.csv`: Per seed x Granger form x edge category: proportion of directed pairs with p < 0.05.
 - `e12_fingerprint.csv`: Per scenario x seed x method: identification accuracy, chance, permutation p.
+
+## E13: Serially correlated residuals with irregular spacing
+
+Script: `scripts/validation/e13_autocorrelation.py`
+
+- `e13_autocorrelation.pdf/.png`: Figure E13: an example person's irregular series, false-positive rates of the coupling and treatment effects by rho and residual model, CI coverage, rho recovery and power.
+- `e13_fits.csv`: Per replicate x analysis x scenario x model: planted rho and effect, estimate, SE, df, p, coverage flag, estimated rho, likelihood-ratio p of rho = 0.
+- `e13_summary.csv`: Per analysis x scenario x rho x model: rejection rate (Wilson CI), coverage, bias, mean estimated rho, LR-test rejection rate.
+
+## E14: Location-scale models (treatment and trait effects on within-person variability)
+
+Script: `scripts/validation/e14_location_scale.py`
+
+- `e14_location_scale.pdf/.png`: Figure E14: scale-effect recovery, CI coverage, false-positive rates, sd(omega) and corr(v, omega) recovery, SD ratio from MELS vs the iid LMM, heterogeneous scale effects (MELS vs two-stage), iSD vs empirical-Bayes scale.
+- `e14_fits.csv`: Per replicate: scenario, people, sessions, fit (mels / forced / per_person), estimates, SEs, df and p of a_T, a_x, b_T; sd(omega), corr(v, omega) with CIs; LMM b_T; two-stage a_T; LR test of sd(omega) = 0; correlations of log iSD and EB omega with the planted omega.
+- `e14_person_fits.csv`: Per replicate: per-person REML heteroscedastic a_T test, rejection rate and coverage over that study's people.
+- `e14_summary.csv`: Per scenario x people x sessions x fit: bias, coverage and rejection rates with Wilson intervals, sd(omega) and corr medians with 5-95% ranges.
+
+## E16: Simulation-based power and design planning
+
+Script: `scripts/validation/e16_design_planner.py`
+
+- `e16_design_planner.pdf/.png`: Figure E16: staggered power curves with the analytic approximation; bias and false positives of blocked vs staggered designs under drift; coupling power; simulation vs analytic power; the grant example's design grid.
+- `e16_staggered.csv`: (a) Per design cell: power, FPR, bias, coverage, refusal rate with Monte-Carlo SEs and the analytic power (phase_period, staggered).
+- `e16_blocked_vs_staggered.csv`: (b) Per schedule x people x estimator: power, FPR, bias, coverage, refusal and design-warning rates, verdict.
+- `e16_coupling.csv`: (c) Per people x sessions: coupling power, FPR, bias against the attenuated planted slope, coverage, analytic power.
+- `e16_analytic.csv`: (d) G-theory R_c and single-channel R_c: mean estimate with MC SE against Spearman-Brown, per error variance and design.
+- `e16_grant.csv`: (e) Every simulated cell of the grant search: power, FPR, bias, coverage, analytic power, cost, verdict, feasible.
+- `e16_grant_cheapest.csv`: (e) The cheapest feasible designs, cheapest first.

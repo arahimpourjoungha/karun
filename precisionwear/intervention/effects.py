@@ -32,6 +32,7 @@ from wnirs.analysis import fdr_bh
 
 from ..core import Study
 from ._common import FEATURE, Labels, TimeAxis, TimeConfoundWarning, feature_table
+from .clinical import _auc_rows, auc_to_srd, d_to_auc, srd_to_nnt
 from .confound import design_diagnostic
 
 
@@ -84,9 +85,13 @@ def _one_series(t: np.ndarray, b: np.ndarray, n_boot: int, n_perm: int, ci: floa
         p = (1 + np.sum(null >= abs(g) - 1e-12)) / (null.size + 1)
     else:
         null_abs = p = np.nan
+    auc = float(d_to_auc(g))
+    srd = float(auc_to_srd(auc))
     return dict(n_baseline=b.size, n_treatment=t.size, mean_baseline=b.mean(), mean_treatment=t.mean(),
                 difference=t.mean() - b.mean(), g=g, g_low=lo, g_high=hi, abs_g=abs(g),
-                null_abs_g=null_abs, excess_abs_g=abs(g) - null_abs, p_perm=p)
+                null_abs_g=null_abs, excess_abs_g=abs(g) - null_abs, p_perm=p,
+                auc=auc, auc_low=float(d_to_auc(lo)), auc_high=float(d_to_auc(hi)), srd=srd,
+                nnt=float(srd_to_nnt(srd)), auc_mw=float(_auc_rows(t[None], b[None])[0]))
 
 
 def phase_effects(study: Study, *, baseline: Labels = "baseline", treatment: Labels = "treatment",
@@ -111,6 +116,15 @@ def phase_effects(study: Study, *, baseline: Labels = "baseline", treatment: Lab
     q_perm          BH-FDR across features within each subject (correcting
                     across subjects would let one person's effects lower
                     another person's threshold)
+    auc, auc_low/high  Phi(g / sqrt 2): probability that a random treatment
+                    session exceeds a random baseline session, under
+                    normality, with the g interval carried through
+                    (Kraemer & Kupfer 2006; :mod:`.clinical`)
+    srd, nnt        success-rate difference ``2 auc - 1`` and its reciprocal,
+                    signed treated minus baseline (negative: lower under
+                    treatment; flip for measures where lower is better)
+    auc_mw          the same probability without the normal assumption
+                    (Mann-Whitney U / n_t n_b over this person's sessions)
 
     What it can conclude: whether this person's treatment sessions differ
     from their baseline sessions by more than random relabelling of the same

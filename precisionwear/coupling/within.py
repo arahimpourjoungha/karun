@@ -22,6 +22,12 @@ Two simpler within-person statistics complement the model: per-person rank
 correlations with Benjamini-Hochberg control across people (no claim beyond
 the people measured), and the repeated-measures correlation (one slope shared
 by everybody, person intercepts free).
+
+Serial correlation. The model takes a person's session residuals as
+independent by default. ``residual="car1"`` (or ``"ar1"``) lets them carry
+over from one session to the next (:mod:`precisionwear.longitudinal.mixed_ar`);
+the table then reports the estimated ``rho`` and the likelihood-ratio p of
+the correlated against the independent model.
 """
 from __future__ import annotations
 
@@ -35,11 +41,15 @@ from wnirs.analysis import RMCorr, fdr_bh, rmcorr
 
 from ..core import Study
 from ..design import DataShape, check, require
+from ..conventions import TimeAxis
+from ..longitudinal.data import time_axis
 from ..longitudinal.mixed import fit_named
+from ..longitudinal.mixed_ar import Residual
 from ._pairs import centre, paired
 
 TABLE_COLUMNS = ["y", "x", "beta_within", "se_within", "p_within", "q_within", "beta_between", "se_between",
-                 "p_between", "slope_sd", "random_slope", "model", "n_subjects", "n_obs"]
+                 "p_between", "slope_sd", "random_slope", "model", "n_subjects", "n_obs", "residual", "rho",
+                 "p_lrt_residual"]
 
 
 @dataclass
@@ -56,7 +66,8 @@ class Coupling:
 
 
 def coupling(study: Study, y: str | Sequence[str], x: str | Sequence[str], *, covariates: Sequence[str] = (),
-             task: str | None = None, random_slope: bool | None = None, override: bool = False) -> Coupling:
+             task: str | None = None, random_slope: bool | None = None, residual: Residual = "iid",
+             time: TimeAxis = "order", override: bool = False) -> Coupling:
     """Person-mean-centred multilevel coupling of each ``y`` on each ``x``.
 
     Parameters
@@ -69,6 +80,13 @@ def coupling(study: Study, y: str | Sequence[str], x: str | Sequence[str], *, co
         masquerade as coupling.
     random_slope : bool, optional
         Random within-person slope by subject. Default: when 3+ people.
+    residual : {'iid', 'ar1', 'car1'}
+        Residual correlation between a person's sessions (module docstring).
+        Serial correlation matters most when ``x`` itself changes slowly
+        within a person; with ``x`` independent from session to session it
+        changes the within-person standard error little.
+    time : {'order', 'start'}
+        Time axis of the serial correlation: sessions, or elapsed days.
 
     Returns
     -------
@@ -81,7 +99,7 @@ def coupling(study: Study, y: str | Sequence[str], x: str | Sequence[str], *, co
         for xx in xs:
             P, _ = paired(study, xx, yy, "coupling", covariates=covariates, task=task, override=override)
             shape = DataShape.from_table(P)
-            row, note = _fit_pair(study, P, shape, covariates, random_slope, override)
+            row, note = _fit_pair(study, P, shape, covariates, random_slope, override, residual, time)
             rows.append([P.attrs["y"], P.attrs["x"], *row])
             notes += [f"{P.attrs['y']} ~ {P.attrs['x']}: {n}" for n in note]
             per.append(_per_subject(P))
@@ -90,16 +108,19 @@ def coupling(study: Study, y: str | Sequence[str], x: str | Sequence[str], *, co
     return Coupling(table, pd.concat(per, ignore_index=True), notes)
 
 
-def _fit_pair(study, P, shape, covariates, random_slope, override):
+def _fit_pair(study, P, shape, covariates, random_slope, override, residual, time):
     notes = []
     n_subj = P["subject"].nunique()
     P = P.assign(**dict(zip(("x_within", "x_between"), centre(P, "x"))))
+    if residual != "iid":
+        P = P.assign(time_axis=time_axis(P, time))
     if random_slope is None:
         random_slope = bool(check(study, "coupling_random_slope", shape=shape))
     elif random_slope:
         require(study, "coupling_random_slope", shape=shape, override=override)
     fixed = ["x_within"] + (["x_between"] if n_subj >= 2 else []) + list(covariates)
-    fit = fit_named(P, "y", fixed, group="subject", slope="x_within" if random_slope and n_subj >= 2 else None)
+    fit = fit_named(P, "y", fixed, group="subject", slope="x_within" if random_slope and n_subj >= 2 else None,
+                    residual=residual, time="time_axis" if residual != "iid" else None)
     w = fit.coef("x_within")
     between = check(study, "coupling_between", shape=shape)
     if between and n_subj >= 2:
@@ -110,8 +131,9 @@ def _fit_pair(study, P, shape, covariates, random_slope, override):
         notes.append(f"between-person effect withheld ({between.reason})")
     notes += fit.notes
     slope_sd = np.sqrt(fit.variance("subject", "x_within"))
+    p_lrt = fit.lrt["p"] if fit.lrt else np.nan
     return [w["estimate"], w["se"], w["p"], np.nan, *bb, slope_sd, bool(random_slope and n_subj >= 2), fit.kind,
-            n_subj, fit.n_obs], notes
+            n_subj, fit.n_obs, fit.residual, fit.rho, p_lrt], notes
 
 
 def _per_subject(P: pd.DataFrame) -> pd.DataFrame:
