@@ -103,27 +103,32 @@ def main() -> None:
     ax.text(0.045, 0.395, "design gate", ha="left", va="center", fontsize=8.6, weight="bold",
             family="monospace", color=INK)
     ax.text(0.585, 0.395, "infer design (session, precision, precisiongroup, group, case-control);\n"
-            "allow, refuse with a reason, or skip ineligible people",
+            "allow, refuse with a reason, or skip ineligible people; study flow (CONSORT-style)",
             ha="center", va="center", fontsize=6.9, color=INK)
     arrow(ax, (0.6975, 0.455), (0.6975, 0.427))
 
     # ---- analyses ----------------------------------------------------------------------------------
-    an = [("longitudinal", "G-theory Rc / R1F,\nreliability curve,\nfingerprint, IIV,\nchange points, growth"),
+    an = [("longitudinal", "G-theory Rc / R1F,\nreliability, fingerprint,\nIIV, change points,\ngrowth curves,\nCAR(1) residuals,\nlocation-scale"),
           ("coupling", "within / between,\nlagged coupling,\nphase moderation"),
-          ("intervention", "phase effects, time\nconfound, stepped\nwedge, early response,\nselection, multiverse"),
+          ("intervention", "phase effects, time\nconfound, stepped\nwedge, ITS, AUC/NNT,\nearly response,\nselection, multiverse"),
           ("dynamics", "person VAR,\nmultilevel VAR,\nsurrogate tests,\nlagged chains"),
+          ("missing", "compliance,\nMCAR diagnostic,\ndelta-adjusted MI,\ntipping point"),
           ("ml", "daily panel,\nleak-free datasets,\nbaselines, ablation,\noracle ceiling")]
-    w = 0.177
+    gap = 0.0105
+    w = (0.945 - 5 * gap) / 6
     for i, (t, b) in enumerate(an):
-        x = 0.03 + i * (w + 0.0122)
-        box(ax, x, 0.15, w, 0.18, t, b, fc=C_AN)
-        arrow(ax, (x + w / 2, 0.365), (x + w / 2, 0.332))
+        x = 0.03 + i * (w + gap)
+        box(ax, x, 0.15, w, 0.195, t, b, fc=C_AN, body_size=6.3)
+        arrow(ax, (x + w / 2, 0.365), (x + w / 2, 0.347))
 
     # ---- simulator ---------------------------------------------------------------------------------
-    box(ax, 0.03, 0.02, 0.945, 0.1, "simulate", "", fc=C_SIM)
-    ax.text(0.5, 0.048, "latent daily states (person VAR(1)) -> wristband, EMA, behaviour, fNIRS / EEG maps;  "
-            "returns Study + GroundTruth,\nand writes the same study as raw device files for an end-to-end "
-            "rebuild", ha="center", va="center", fontsize=6.9, color=INK, linespacing=1.3)
+    box(ax, 0.03, 0.015, 0.69, 0.11, "simulate", "", fc=C_SIM)
+    ax.text(0.375, 0.05, "latent daily states (person VAR(1)) -> wristband, EMA, behaviour, fNIRS / EEG maps;\n"
+            "returns Study + GroundTruth; writes the same study as raw device files for an end-to-end rebuild",
+            ha="center", va="center", fontsize=6.4, color=INK, linespacing=1.3)
+    box(ax, 0.735, 0.015, 0.24, 0.11, "planning", "scenario x design grid\n-> power, FPR, bias,\ncoverage, refusals",
+        fc=C_SIM, body_size=6.3)
+    arrow(ax, (0.72, 0.07), (0.735, 0.07), color=MUTED)
     arrow(ax, (0.985, 0.08), (0.985, 0.92), color=MUTED, ls="--", rad=0.0)
 
     OUT.mkdir(parents=True, exist_ok=True)

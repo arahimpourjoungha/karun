@@ -143,6 +143,18 @@ Script: `scripts/validation/e14_location_scale.py`
 - `e14_person_fits.csv`: Per replicate: per-person REML heteroscedastic a_T test, rejection rate and coverage over that study's people.
 - `e14_summary.csv`: Per scenario x people x sessions x fit: bias, coverage and rejection rates with Wilson intervals, sd(omega) and corr medians with 5-95% ranges.
 
+## E15: Interrupted time series, effect-size translation and missing data
+
+Script: `scripts/validation/e15_its_missing.py`
+
+- `e15_its_missing.pdf/.png`: Figure E15: ITS false positives and coverage by SE method and autocorrelation, multilevel ITS with iid vs AR(1) residuals, AUC translation, MNAR diagnostic power, delta-adjusted MI against the truth.
+- `e15_its.csv`: Per replicate x scenario x SE method: n, rho, planted level/slope change, estimates, SEs, df, p, CI coverage flags.
+- `e15_its_summary.csv`: Per n x rho x scenario x SE method x term: rejection rate (Wilson CI), bias, coverage.
+- `e15_its_multilevel.csv`: Per replicate x residual model x term: estimate, se, df, p, coverage flag.
+- `e15_effect_translation.csv`: Per d x distribution: Mann-Whitney AUC, Phi(d/sqrt2), SRD, NNT; and bootstrap AUC interval coverage by sample size.
+- `e15_mnar_diagnostic.csv`: Per replicate x mnar strength: joint F test p, previous-value log-odds and p.
+- `e15_tipping.csv`: Per replicate x person: truth, estimate/CI at delta 0 and at the oracle delta, oracle delta, tipping points, bracketing flag.
+
 ## E16: Simulation-based power and design planning
 
 Script: `scripts/validation/e16_design_planner.py`

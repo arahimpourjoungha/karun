@@ -4,17 +4,17 @@
     "jobs": 7,
     "python": "3.12.15",
     "machine": "arm64",
-    "total_runtime_s": 796.2
+    "total_runtime_s": 87.0
   },
   "e01_design": {
-    "n_analyses": 19,
+    "n_analyses": 23,
     "available_per_design": {
       "session": 0,
-      "precision": 10,
-      "precisiongroup": 18,
-      "precisiongroup, 4 people": 16,
+      "precision": 12,
+      "precisiongroup": 22,
+      "precisiongroup, 4 people": 19,
       "group": 2,
-      "casecontrol": 19
+      "casecontrol": 23
     },
     "chance_reported_equals_pool": true,
     "max_abs_null_accuracy_minus_pool_chance": 0.0206,
@@ -25,7 +25,7 @@
     },
     "fingerprint_perm_fpr_mean": 0.0451,
     "fingerprint_perm_fpr_max": 0.0733,
-    "runtime_s": 111.2
+    "runtime_s": 87.0
   },
   "e02_reliability": {
     "dissociation": {

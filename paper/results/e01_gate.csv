@@ -18,6 +18,10 @@ session,person_correlation,False,undefined,"person_correlation is not defined fo
 session,rm_correlation,False,undefined,"rm_correlation is not defined for a 'session' design (one subject, too few sessions to be dense). Repeated-measures correlation: one within-person slope shared by everybody. It needs one of: casecontrol, precision, precisiongroup."
 session,lagged_coupling,False,undefined,"lagged_coupling is not defined for a 'session' design (one subject, too few sessions to be dense). Coupling of one feature at session t with another at t + k. It needs one of: casecontrol, precision, precisiongroup."
 session,phase_moderation,False,undefined,"phase_moderation is not defined for a 'session' design (one subject, too few sessions to be dense). Whether within-person coupling differs between two phases. It needs one of: casecontrol, precision, precisiongroup."
+session,interrupted_time_series,False,undefined,"interrupted_time_series is not defined for a 'session' design (one subject, too few sessions to be dense). Per-person segmented regression: change in level and in slope at the treatment switch, with autocorrelation-corrected standard errors. It needs one of: casecontrol, precision, precisiongroup."
+session,multilevel_its,False,undefined,"multilevel_its is not defined for a 'session' design (one subject, too few sessions to be dense). Average change in level and slope at the switch across people (mixed model). It needs one of: casecontrol, precisiongroup."
+session,location_scale,False,undefined,"location_scale is not defined for a 'session' design (one subject, too few sessions to be dense). Heteroscedastic model of one feature: covariates on its mean and on its log within-person variance (does treatment change how much a person fluctuates?). It needs one of: casecontrol, precision, precisiongroup."
+session,location_scale_random_scale,False,undefined,"location_scale_random_scale is not defined for a 'session' design (one subject, too few sessions to be dense). Mixed-effects location-scale model: between-person variance of volatility and its correlation with the person's level. It needs one of: casecontrol, precisiongroup."
 precision,reliability_curve,True,available,1 eligible subject(s) under the 'precision' design
 precision,reliability_null,False,undefined,"reliability_null is not defined for a 'precision' design (one subject with 20 sessions). Between-person permutation null for the reliability curve: do a person's own sessions reproduce their map better than other people's sessions do? It needs one of: casecontrol, precisiongroup."
 precision,fingerprint,False,undefined,"fingerprint is not defined for a 'precision' design (one subject with 20 sessions). Identification of a person from one session among everybody's sessions. It needs one of: casecontrol, group, precisiongroup."
@@ -37,6 +41,10 @@ precision,person_correlation,True,available,1 eligible subject(s) under the 'pre
 precision,rm_correlation,True,available,1 eligible subject(s) under the 'precision' design
 precision,lagged_coupling,True,available,1 eligible subject(s) under the 'precision' design
 precision,phase_moderation,True,available,1 eligible subject(s) under the 'precision' design
+precision,interrupted_time_series,True,available,1 eligible subject(s) under the 'precision' design
+precision,multilevel_its,False,undefined,"multilevel_its is not defined for a 'precision' design (one subject with 20 sessions). Average change in level and slope at the switch across people (mixed model). It needs one of: casecontrol, precisiongroup."
+precision,location_scale,True,available,1 eligible subject(s) under the 'precision' design
+precision,location_scale_random_scale,False,undefined,"location_scale_random_scale is not defined for a 'precision' design (one subject with 20 sessions). Mixed-effects location-scale model: between-person variance of volatility and its correlation with the person's level. It needs one of: casecontrol, precisiongroup."
 precisiongroup,reliability_curve,True,available,10 eligible subject(s) under the 'precisiongroup' design
 precisiongroup,reliability_null,True,available,10 eligible subject(s) under the 'precisiongroup' design
 precisiongroup,fingerprint,True,available,10 eligible subject(s) under the 'precisiongroup' design
@@ -56,6 +64,10 @@ precisiongroup,person_correlation,True,available,10 eligible subject(s) under th
 precisiongroup,rm_correlation,True,available,10 eligible subject(s) under the 'precisiongroup' design
 precisiongroup,lagged_coupling,True,available,10 eligible subject(s) under the 'precisiongroup' design
 precisiongroup,phase_moderation,True,available,10 eligible subject(s) under the 'precisiongroup' design
+precisiongroup,interrupted_time_series,True,available,10 eligible subject(s) under the 'precisiongroup' design
+precisiongroup,multilevel_its,True,available,10 eligible subject(s) under the 'precisiongroup' design
+precisiongroup,location_scale,True,available,10 eligible subject(s) under the 'precisiongroup' design
+precisiongroup,location_scale_random_scale,True,available,10 eligible subject(s) under the 'precisiongroup' design
 group,reliability_curve,False,undefined,"reliability_curve is not defined for a 'group' design (30 subjects with a median of 2 session(s) each). Split-half reliability of a person's map against the number of sessions averaged. It needs one of: casecontrol, precision, precisiongroup."
 group,reliability_null,False,undefined,"reliability_null is not defined for a 'group' design (30 subjects with a median of 2 session(s) each). Between-person permutation null for the reliability curve: do a person's own sessions reproduce their map better than other people's sessions do? It needs one of: casecontrol, precisiongroup."
 group,fingerprint,True,available,30 eligible subject(s) under the 'group' design
@@ -75,6 +87,10 @@ group,person_correlation,False,undefined,"person_correlation is not defined for 
 group,rm_correlation,False,undefined,"rm_correlation is not defined for a 'group' design (30 subjects with a median of 2 session(s) each). Repeated-measures correlation: one within-person slope shared by everybody. It needs one of: casecontrol, precision, precisiongroup."
 group,lagged_coupling,False,undefined,"lagged_coupling is not defined for a 'group' design (30 subjects with a median of 2 session(s) each). Coupling of one feature at session t with another at t + k. It needs one of: casecontrol, precision, precisiongroup."
 group,phase_moderation,False,undefined,"phase_moderation is not defined for a 'group' design (30 subjects with a median of 2 session(s) each). Whether within-person coupling differs between two phases. It needs one of: casecontrol, precision, precisiongroup."
+group,interrupted_time_series,False,undefined,"interrupted_time_series is not defined for a 'group' design (30 subjects with a median of 2 session(s) each). Per-person segmented regression: change in level and in slope at the treatment switch, with autocorrelation-corrected standard errors. It needs one of: casecontrol, precision, precisiongroup."
+group,multilevel_its,False,undefined,"multilevel_its is not defined for a 'group' design (30 subjects with a median of 2 session(s) each). Average change in level and slope at the switch across people (mixed model). It needs one of: casecontrol, precisiongroup."
+group,location_scale,False,undefined,"location_scale is not defined for a 'group' design (30 subjects with a median of 2 session(s) each). Heteroscedastic model of one feature: covariates on its mean and on its log within-person variance (does treatment change how much a person fluctuates?). It needs one of: casecontrol, precision, precisiongroup."
+group,location_scale_random_scale,False,undefined,"location_scale_random_scale is not defined for a 'group' design (30 subjects with a median of 2 session(s) each). Mixed-effects location-scale model: between-person variance of volatility and its correlation with the person's level. It needs one of: casecontrol, precisiongroup."
 casecontrol,reliability_curve,True,available,12 eligible subject(s) under the 'casecontrol' design
 casecontrol,reliability_null,True,available,12 eligible subject(s) under the 'casecontrol' design
 casecontrol,fingerprint,True,available,12 eligible subject(s) under the 'casecontrol' design
@@ -94,6 +110,10 @@ casecontrol,person_correlation,True,available,12 eligible subject(s) under the '
 casecontrol,rm_correlation,True,available,12 eligible subject(s) under the 'casecontrol' design
 casecontrol,lagged_coupling,True,available,12 eligible subject(s) under the 'casecontrol' design
 casecontrol,phase_moderation,True,available,12 eligible subject(s) under the 'casecontrol' design
+casecontrol,interrupted_time_series,True,available,12 eligible subject(s) under the 'casecontrol' design
+casecontrol,multilevel_its,True,available,12 eligible subject(s) under the 'casecontrol' design
+casecontrol,location_scale,True,available,12 eligible subject(s) under the 'casecontrol' design
+casecontrol,location_scale_random_scale,True,available,12 eligible subject(s) under the 'casecontrol' design
 "precisiongroup, 4 people",reliability_curve,True,available,4 eligible subject(s) under the 'precisiongroup' design
 "precisiongroup, 4 people",reliability_null,True,available,4 eligible subject(s) under the 'precisiongroup' design
 "precisiongroup, 4 people",fingerprint,True,available,4 eligible subject(s) under the 'precisiongroup' design
@@ -113,3 +133,7 @@ casecontrol,phase_moderation,True,available,12 eligible subject(s) under the 'ca
 "precisiongroup, 4 people",rm_correlation,True,available,4 eligible subject(s) under the 'precisiongroup' design
 "precisiongroup, 4 people",lagged_coupling,True,available,4 eligible subject(s) under the 'precisiongroup' design
 "precisiongroup, 4 people",phase_moderation,True,available,4 eligible subject(s) under the 'precisiongroup' design
+"precisiongroup, 4 people",interrupted_time_series,True,available,4 eligible subject(s) under the 'precisiongroup' design
+"precisiongroup, 4 people",multilevel_its,True,available,4 eligible subject(s) under the 'precisiongroup' design
+"precisiongroup, 4 people",location_scale,True,available,4 eligible subject(s) under the 'precisiongroup' design
+"precisiongroup, 4 people",location_scale_random_scale,False,too few data,location_scale_random_scale needs 8 subject(s) with at least 10 sessions; 4 of 4 qualify.
