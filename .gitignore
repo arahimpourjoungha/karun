@@ -14,3 +14,4 @@ paper/*.bbl
 paper/*.blg
 longitudinal analysis course/
 build/
+dist/

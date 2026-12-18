@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,11 +7,31 @@ name = "precisionwear"
 version = "0.3.0"
 description = "Dense-sampled multimodal longitudinal analysis of wearable data: wristband, EMA, fNIRS and EEG"
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
+readme = "README.md"
+authors = [{ name = "Ali Rahimpour Jounghani" }]
+keywords = ["wearables", "EMA", "fNIRS", "EEG", "intensive longitudinal data", "dense sampling", "reliability", "generalizability theory"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
 dependencies = [
     "wnirs @ git+https://github.com/arahimpourjoungha/wnirs",
     "numpy", "scipy", "pandas", "matplotlib", "statsmodels",
 ]
+
+[project.urls]
+Homepage = "https://github.com/arahimpourjoungha/precisionwear"
+Source = "https://github.com/arahimpourjoungha/precisionwear"
+Issues = "https://github.com/arahimpourjoungha/precisionwear/issues"
+Changelog = "https://github.com/arahimpourjoungha/precisionwear/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 ml = ["torch>=2.2", "scikit-learn"]
