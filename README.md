@@ -98,9 +98,17 @@ headroom for forecasting above a person's own AR(1).
 ## Install
 
 ```bash
+pip install precisionwear            # core (brings wnirs from PyPI)
+pip install "precisionwear[ml,gui]"  # plus forecasting models and the browser GUI
+```
+
+For development:
+
+```bash
+git clone https://github.com/arahimpourjoungha/precisionwear.git && cd precisionwear
 python -m venv .venv && source .venv/bin/activate
-pip install -e ".[ml,dev,gui]"  # installs wnirs from GitHub as a dependency
-pytest                          # 452 tests
+pip install -e ".[ml,dev,gui]"
+pytest                               # 452 tests
 ```
 
 Python ≥ 3.10.

@@ -6,8 +6,16 @@ All notable changes to `precisionwear` are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-18
+
 ### Added
 - Continuous integration on Python 3.10–3.12 (tests and pyflakes).
+- Citation metadata, contributing guide, code of conduct and this changelog.
+- Releases are published to PyPI and archived on Zenodo.
+
+### Changed
+- Depends on `wnirs>=0.2` from PyPI instead of a git URL, so
+  `pip install precisionwear` works.
 
 ### Removed
 - Stale build artefacts that had been committed under `build/`.
@@ -56,7 +64,8 @@ All notable changes to `precisionwear` are listed here. The format follows
   multilevel VAR, leakage-safe multimodal forecasting, and a generative
   simulator with planted ground truth.
 
-[Unreleased]: https://github.com/arahimpourjoungha/precisionwear/compare/a1374a0...HEAD
+[Unreleased]: https://github.com/arahimpourjoungha/precisionwear/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/arahimpourjoungha/precisionwear/compare/a1374a0...v0.3.1
 [0.3.0]: https://github.com/arahimpourjoungha/precisionwear/commit/43f9f27
 [0.2.0]: https://github.com/arahimpourjoungha/precisionwear/commit/8ecdd79
 [0.1.0]: https://github.com/arahimpourjoungha/precisionwear/commit/a8b721e

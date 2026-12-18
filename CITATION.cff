@@ -9,8 +9,8 @@ authors:
     affiliation: "Stanford University"
 repository-code: "https://github.com/arahimpourjoungha/precisionwear"
 license: MIT
-version: 0.3.0
-date-released: 2026-12-04
+version: 0.3.1
+date-released: 2026-12-18
 keywords:
   - wearables
   - ecological momentary assessment
