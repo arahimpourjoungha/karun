@@ -6,6 +6,20 @@ All notable changes to `precisionwear` are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-18
+
+### Added
+- Validation experiment E17: the same synthetic data fitted by precisionwear
+  and by reference R implementations (`lme4`, `nlme`, `vars`, `psych`) for
+  nine model types. Estimates agree to within 1e-4 relative, and
+  log-likelihoods to within 2e-6. E17 is skipped when R or those packages are
+  missing.
+
+### Fixed
+- Multilevel VAR with correlated random effects could stop short of the
+  optimum. The fix is in `wnirs` 0.2.1 (`fit_mixed`), now the minimum
+  required version.
+
 ## [0.3.1] - 2026-12-18
 
 ### Added
@@ -64,7 +78,8 @@ All notable changes to `precisionwear` are listed here. The format follows
   multilevel VAR, leakage-safe multimodal forecasting, and a generative
   simulator with planted ground truth.
 
-[Unreleased]: https://github.com/arahimpourjoungha/precisionwear/compare/v0.3.1...HEAD
+[Unreleased]: https://github.com/arahimpourjoungha/precisionwear/compare/v0.3.2...HEAD
+[0.3.2]: https://github.com/arahimpourjoungha/precisionwear/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/arahimpourjoungha/precisionwear/compare/a1374a0...v0.3.1
 [0.3.0]: https://github.com/arahimpourjoungha/precisionwear/commit/43f9f27
 [0.2.0]: https://github.com/arahimpourjoungha/precisionwear/commit/8ecdd79

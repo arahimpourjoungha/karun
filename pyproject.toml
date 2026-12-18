@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "precisionwear"
-version = "0.3.1"
+version = "0.3.2"
 description = "Dense-sampled multimodal longitudinal analysis of wearable data: wristband, EMA, fNIRS and EEG"
 requires-python = ">=3.10"
 license = "MIT"
@@ -23,7 +23,7 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Medical Science Apps.",
 ]
 dependencies = [
-    "wnirs>=0.2",
+    "wnirs>=0.2.1",
     "numpy", "scipy", "pandas", "matplotlib", "statsmodels",
 ]
 

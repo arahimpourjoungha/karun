@@ -1,10 +1,10 @@
 {
   "settings": {
     "quick": false,
-    "jobs": 7,
+    "jobs": 6,
     "python": "3.12.15",
     "machine": "arm64",
-    "total_runtime_s": 87.0
+    "total_runtime_s": 36.5
   },
   "e01_design": {
     "n_analyses": 23,
@@ -1973,5 +1973,26 @@
     "e_cells_simulated": 21,
     "b_blocked_period_refusal_rate": 1.0,
     "runtime_s": 2721.9
+  },
+  "e17_r_agreement": {
+    "n_replicates": 20,
+    "n_quantities": 88,
+    "all_agree": false,
+    "max_rel_by_case": {
+      "gls_hetero": 5.791698092511626e-06,
+      "gtheory": 1.8562280846061193e-05,
+      "icc": 1.2273801652863865e-15,
+      "lmm_ar1": 9.77539534936841e-06,
+      "lmm_car1": 1.4733420934482922e-05,
+      "lmm_hetero": 0.008357425622609783,
+      "lmm_slope": 1.4204917000717716e-05,
+      "mlvar": 3.6277888260291044e-05,
+      "var1": 2.2249502526990018e-13
+    },
+    "disagreeing": {
+      "lmm_hetero:se_x": "12/20: SE convention: precisionwear uses the observed information of all parameters, nlme conditions on the variance parameters"
+    },
+    "py_lower_likelihood": 0,
+    "runtime_s": 36.5
   }
 }

@@ -32,6 +32,8 @@ def test_quick_run_produces_every_file(tmp_path):
     assert summary["settings"]["quick"] is True
     for m in modules:
         assert m.NAME in summary, m.NAME
+        if "skipped" in summary[m.NAME]:      # E17 needs R with its reference packages
+            continue
         for name in m.OUTPUTS:
             if name.endswith(".pdf/.png"):
                 stem = name.removesuffix(".pdf/.png")
