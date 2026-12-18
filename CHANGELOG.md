@@ -1,0 +1,62 @@
+# Changelog
+
+All notable changes to `precisionwear` are listed here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
+[semantic versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+- Continuous integration on Python 3.10–3.12 (tests and pyflakes).
+
+### Removed
+- Stale build artefacts that had been committed under `build/`.
+
+## [0.3.0] - 2026-12-04
+
+### Added
+- Mixed models accept continuous-time AR(1) / AR(1) residuals
+  (`residual="car1"|"ar1"`), wired into coupling, phase moderation, growth
+  curves and the intervention estimators (validation E13).
+- Mixed-effects location-scale models and single-person heteroscedastic models
+  for treatment effects on within-person variability (E14).
+- Interrupted time series (level and slope change) per person and multilevel;
+  AUC / SRD / NNT effect sizes; missingness diagnostics and delta-adjusted
+  multiple imputation; CONSORT-style study flow (E15).
+- Simulation-based power and design planner with refusal, bias, coverage and
+  false-positive reporting (E16).
+- Resting-state fNIRS simulator with planted zero-lag and lagged connectivity,
+  shared systemic physiology and motion, and validation E12.
+
+### Changed
+- A concurrent untreated control arm now identifies the time course, so
+  blocked switches with controls are no longer refused.
+- GUI tables are sized to their rows.
+
+## [0.2.0] - 2026-10-23
+
+### Added
+- Browser GUI (`precisionwear gui`): staged import, column mapping, alignment,
+  design, analyses and report; optional dependency group `gui`.
+
+### Changed
+- Readers take a subject id from a folder only when the whole folder name is
+  an id (`1001`, `sub-1001`, `P1001`).
+- Fingerprinting and the ICC curve are offered for two-session test-retest
+  studies under the group design.
+
+## [0.1.0] - 2026-10-23
+
+### Added
+- First release: wristband and EMA readers with per-measure alignment, fNIRS
+  via `wnirs`, EEG with volume-conduction-robust connectivity, design gating,
+  reliability of change versus differences, change detection, growth curves,
+  within/between and lagged coupling, intervention effects with a
+  time-confound diagnostic and a stepped-wedge estimator, person-specific and
+  multilevel VAR, leakage-safe multimodal forecasting, and a generative
+  simulator with planted ground truth.
+
+[Unreleased]: https://github.com/arahimpourjoungha/precisionwear/compare/a1374a0...HEAD
+[0.3.0]: https://github.com/arahimpourjoungha/precisionwear/commit/43f9f27
+[0.2.0]: https://github.com/arahimpourjoungha/precisionwear/commit/8ecdd79
+[0.1.0]: https://github.com/arahimpourjoungha/precisionwear/commit/a8b721e

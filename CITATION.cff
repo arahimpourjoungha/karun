@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+message: "If you use precisionwear, please cite the software. A toolbox paper is in preparation; until it appears, please also cite the npj Digital Medicine paper behind the fNIRS methods."
+type: software
+title: "precisionwear: dense-sampled, multimodal, longitudinal analysis of wearable data"
+abstract: "Python toolbox for studies that measure the same people many times with several wearables (wristband biosensors, EMA, wearable fNIRS, EEG): per-measure alignment to sessions, design gating, reliability of change versus differences, change detection, within/between and lagged coupling, intervention effects with time-confound diagnostics, dynamic models, simulation-based design planning, and a simulator with planted ground truth."
+authors:
+  - family-names: Rahimpour Jounghani
+    given-names: Ali
+    affiliation: "Stanford University"
+repository-code: "https://github.com/arahimpourjoungha/precisionwear"
+license: MIT
+version: 0.3.0
+date-released: 2026-12-04
+keywords:
+  - wearables
+  - ecological momentary assessment
+  - fNIRS
+  - EEG
+  - intensive longitudinal data
+  - dense sampling
+  - reliability
+  - generalizability theory
+references:
+  - type: article
+    title: "Wearable fNIRS platform for dense sampling and precision functional neuroimaging"
+    authors:
+      - family-names: Rahimpour Jounghani
+        given-names: Ali
+      - family-names: Kumar
+        given-names: Anupam
+      - family-names: Moreno Carbonell
+        given-names: Laura
+      - family-names: Lopez Aguilar
+        given-names: Ester Patrize
+      - family-names: Picardi
+        given-names: Tulla Bee
+      - family-names: Crawford
+        given-names: Seth
+      - family-names: Bowden
+        given-names: Audrey K.
+      - family-names: Hosseini
+        given-names: S. M. Hadi
+    journal: "npj Digital Medicine"
+    volume: 8
+    start: 271
+    year: 2025
+    doi: 10.1038/s41746-025-01690-3

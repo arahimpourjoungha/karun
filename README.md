@@ -1,5 +1,7 @@
 # precisionwear
 
+[![tests](https://github.com/arahimpourjoungha/precisionwear/actions/workflows/tests.yml/badge.svg)](https://github.com/arahimpourjoungha/precisionwear/actions/workflows/tests.yml)
+
 **Dense-sampled, multimodal, longitudinal analysis of wearable data.**
 
 `precisionwear` is a Python toolbox for studies that measure the *same people
@@ -198,6 +200,14 @@ platform paper behind the fNIRS methods:
 
 > Rahimpour Jounghani A. *et al.* **Wearable fNIRS platform for dense sampling
 > and precision functional neuroimaging.** *npj Digital Medicine* 8, 271 (2025).
+
+Citation metadata are in `CITATION.cff` (GitHub's "Cite this repository"
+button reads it).
+
+## Contributing
+
+Bug reports and contributions are welcome; see `CONTRIBUTING.md` and the
+`CODE_OF_CONDUCT.md`. Changes are listed in `CHANGELOG.md`.
 
 ## License
 
