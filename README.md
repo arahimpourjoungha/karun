@@ -209,6 +209,8 @@ platform paper behind the fNIRS methods:
 > Rahimpour Jounghani A. *et al.* **Wearable fNIRS platform for dense sampling
 > and precision functional neuroimaging.** *npj Digital Medicine* 8, 271 (2025).
 
+To cite the software itself, use the Zenodo DOI
+[10.5281/zenodo.25369996](https://doi.org/10.5281/zenodo.25369996) (all versions).
 Citation metadata are in `CITATION.cff` (GitHub's "Cite this repository"
 button reads it).
 
