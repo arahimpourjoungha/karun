@@ -43,7 +43,7 @@ def main() -> None:
     a.out.mkdir(parents=True, exist_ok=True)
     port = free_port()
     url = f"http://127.0.0.1:{port}"
-    app = Path(__file__).resolve().parents[1] / "precisionwear" / "gui" / "app.py"
+    app = Path(__file__).resolve().parents[1] / "karun" / "gui" / "app.py"
     proc = subprocess.Popen([sys.executable, "-m", "streamlit", "run", str(app), "--server.headless", "true",
                              "--server.port", str(port), "--browser.gatherUsageStats", "false",
                              "--theme.base", "light", "--client.toolbarMode", "minimal"],

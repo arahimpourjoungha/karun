@@ -6,11 +6,11 @@ import pandas as pd
 import pytest
 
 from helpers_intervention import make_study
-from precisionwear import Study
-from precisionwear.design import DesignError
-from precisionwear.intervention import (TimeConfoundWarning, interrupted_time_series, multilevel_its,
+from karun import Study
+from karun.design import DesignError
+from karun.intervention import (TimeConfoundWarning, interrupted_time_series, multilevel_its,
                                         segmented_regression)
-from precisionwear.intervention.its import ar1_gls, segment_design
+from karun.intervention.its import ar1_gls, segment_design
 
 
 def ar_series(n, rho, rng):

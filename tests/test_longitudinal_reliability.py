@@ -2,8 +2,8 @@ import numpy as np
 import pytest
 
 from helpers_longitudinal import MAP_KEY, feature_study, map_study
-from precisionwear.design import DesignError, DesignOverrideWarning
-from precisionwear.longitudinal import (fingerprint, icc_curve, plan_sessions, reliability_curve, sessions_for,
+from karun.design import DesignError, DesignOverrideWarning
+from karun.longitudinal import (fingerprint, icc_curve, plan_sessions, reliability_curve, sessions_for,
                                         spearman_brown)
 
 

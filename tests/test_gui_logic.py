@@ -9,18 +9,18 @@ import zipfile
 import pandas as pd
 import pytest
 
-import precisionwear as pw
-from precisionwear.design import DesignError
-from precisionwear.gui import analyses as A
-from precisionwear.gui import editing as E
-from precisionwear.gui import report as R
-from precisionwear.gui import sources as S
-from precisionwear.gui.session import Session, capture
-from precisionwear.io.wristband import get_preset, propose_mapping, read_wristband, save_preset
+import karun as kr
+from karun.design import DesignError
+from karun.gui import analyses as A
+from karun.gui import editing as E
+from karun.gui import report as R
+from karun.gui import sources as S
+from karun.gui.session import Session, capture
+from karun.io.wristband import get_preset, propose_mapping, read_wristband, save_preset
 
 
 @pytest.fixture(scope="module")
-def demo() -> pw.Study:
+def demo() -> kr.Study:
     return S.simulate_demo(S.DemoOptions(n_subjects=4, n_sessions=8, staggered=True, seed=3))
 
 
@@ -38,15 +38,15 @@ def test_capture_keeps_warnings_and_classifies_refusals():
     import warnings
 
     def warns_then_refuses():
-        warnings.warn("first", pw.PrecisionwearWarning)
-        warnings.warn("first", pw.PrecisionwearWarning)
+        warnings.warn("first", kr.KarunWarning)
+        warnings.warn("first", kr.KarunWarning)
         raise DesignError("not for this design")
 
     out = capture(warns_then_refuses)
     assert not out.ok and out.value is None
     assert [m.text for m in out.messages] == ["first"]          # duplicates collapse
     assert out.error.kind == "refused" and out.error.text == "not for this design"
-    assert capture(lambda: (_ for _ in ()).throw(pw.InsufficientDataError("few"))).error.kind == "insufficient data"
+    assert capture(lambda: (_ for _ in ()).throw(kr.InsufficientDataError("few"))).error.kind == "insufficient data"
     assert capture(int, "x").error.kind == "error"
 
 
@@ -293,19 +293,19 @@ def test_report_of_an_empty_session_still_builds():
 # ---- command and imports ------------------------------------------------------------------------------------
 
 def test_cli_version_help_and_gui(monkeypatch, capsys):
-    from precisionwear import cli
+    from karun import cli
     with pytest.raises(SystemExit) as e:
         cli.main(["--version"])
-    assert e.value.code == 0 and pw.__version__ in capsys.readouterr().out
+    assert e.value.code == 0 and kr.__version__ in capsys.readouterr().out
     assert cli.main([]) == 0 and "gui" in capsys.readouterr().out
     seen = {}
-    monkeypatch.setattr("precisionwear.gui.launch", lambda args: seen.setdefault("args", list(args)) and 0)
+    monkeypatch.setattr("karun.gui.launch", lambda args: seen.setdefault("args", list(args)) and 0)
     cli.main(["gui", "--port", "8765", "--headless", "--theme.base", "dark"])
     assert seen["args"] == ["--theme.base", "dark", "--server.port", "8765", "--server.headless", "true"]
 
 
 def test_importing_the_package_and_gui_logic_does_not_import_streamlit():
-    code = ("import sys, precisionwear, precisionwear.cli, precisionwear.gui, precisionwear.gui.analyses, "
-            "precisionwear.gui.report, precisionwear.gui.sources; print('streamlit' in sys.modules)")
+    code = ("import sys, karun, karun.cli, karun.gui, karun.gui.analyses, "
+            "karun.gui.report, karun.gui.sources; print('streamlit' in sys.modules)")
     assert subprocess.run([sys.executable, "-c", code], capture_output=True, text=True,
                           check=True).stdout.strip() == "False"

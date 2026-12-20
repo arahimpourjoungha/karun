@@ -9,9 +9,9 @@ import statsmodels.api as sm
 import statsmodels.formula.api as smf
 from wnirs.analysis import ezddm, gtheory
 
-from precisionwear.simulate import (DesignConfig, StudyConfig, WristbandConfig, confounded_study,
+from karun.simulate import (DesignConfig, StudyConfig, WristbandConfig, confounded_study,
                                     demo_study, null_config, null_study, simulate_study, staggered_study)
-from precisionwear.simulate.behaviour import simulate_diffusion
+from karun.simulate.behaviour import simulate_diffusion
 
 ACT = ("fnirs", "NBack", "hbo_beta/task")
 

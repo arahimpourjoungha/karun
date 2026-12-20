@@ -4,8 +4,8 @@ import pytest
 from scipy.signal import welch
 from wnirs.types import Hb
 
-from precisionwear.simulate import physiology_weights, rest_cohort, resting_state
-from precisionwear.simulate.fnirs_rest import random_edges, rest_layout, systemic_signal
+from karun.simulate import physiology_weights, rest_cohort, resting_state
+from karun.simulate.fnirs_rest import random_edges, rest_layout, systemic_signal
 
 SMALL = dict(n_long=8, n_short=3, duration=200.0)
 

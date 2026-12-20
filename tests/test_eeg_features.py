@@ -3,8 +3,8 @@ import warnings
 import numpy as np
 import pytest
 
-from precisionwear.eeg import EEGRecording, InsufficientDataError, get_montage, preprocess, spectral_features
-from precisionwear.eeg.synthetic import oscillation, pink_noise
+from karun.eeg import EEGRecording, InsufficientDataError, get_montage, preprocess, spectral_features
+from karun.eeg.synthetic import oscillation, pink_noise
 from helpers_eeg import single_channel
 
 FS = 250.0

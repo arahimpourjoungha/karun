@@ -3,7 +3,7 @@
 Design
 ------
 All maps are the 31-channel fNIRS activation family of the simulator
-(:func:`precisionwear.simulate.simulate_study`, null preset otherwise), whose
+(:func:`karun.simulate.simulate_study`, null preset otherwise), whose
 generating model is ``y = c + p + pc + ps + e`` with known variance components.
 Planted coefficients are the closed-form *population* values
 (``MapTruth.reliability``); R values are for one element unless stated.
@@ -11,8 +11,8 @@ Planted coefficients are the closed-form *population* values
 (a) Double dissociation. A *state* measure (person x session variance 1.0,
 person and person x channel 0.05) and a *trait* measure (person and person x
 channel 1.0, person x session 0.02), error 1 and channel 1 in both; 10 people
-x 12 sessions, ``n_dissoc`` studies each. :func:`~precisionwear.longitudinal.gtheory`
-gives R_c and R_1F; :func:`~precisionwear.longitudinal.fingerprint` the
+x 12 sessions, ``n_dissoc`` studies each. :func:`~karun.longitudinal.gtheory`
+gives R_c and R_1F; :func:`~karun.longitudinal.fingerprint` the
 identification accuracy that rewards the trait measure.
 
 (b) Recovery across designs. Variance components drawn log-uniformly
@@ -31,7 +31,7 @@ x 30 sessions per study, error variance drawn uniformly in 0.5-6 per study so
 single-session map reliability spans a wide range. A person's planted
 single-session reliability is ``rho_i = s2_i / (s2_i + var_e)`` with ``s2_i``
 the across-channel variance of their noise-free stable map (channel pattern
-plus person x channel). :func:`~precisionwear.longitudinal.plan_sessions`
+plus person x channel). :func:`~karun.longitudinal.plan_sessions`
 fits rho from the observed curve; the curve is compared with
 ``sqrt(R(n_ref) R(k))`` at the planted rho, and the planner's rho and k*
 (sessions for reliability 0.8) with the planted ones.
@@ -62,7 +62,7 @@ OUTPUTS = {
 
 
 def effects(var_p, var_ps, var_pc, var_e=1.0, var_c=1.0):
-    from precisionwear.simulate import MapEffects
+    from karun.simulate import MapEffects
     return MapEffects(var_person=var_p, var_person_session=var_ps, var_channel=var_c, var_person_channel=var_pc,
                       var_error=var_e, responsive=("dlPFC",))
 
@@ -76,7 +76,7 @@ def planted(sim, which="population"):
 
 
 def dissociation(arg) -> dict:
-    from precisionwear.longitudinal import fingerprint, gtheory
+    from karun.longitudinal import fingerprint, gtheory
     measure, seed = arg
     sim = C.brain_study(10, 12, seed, effects(**MEASURES[measure]))
     g = gtheory(sim.study, ACTIVATION, rng=seed)
@@ -87,7 +87,7 @@ def dissociation(arg) -> dict:
 
 
 def recovery(seed: int) -> dict:
-    from precisionwear.longitudinal import gtheory
+    from karun.longitudinal import gtheory
     rng = np.random.default_rng(seed)
     v = np.exp(rng.uniform(np.log(0.05), np.log(1.5), 3))
     sim = C.brain_study(8, 10, seed, effects(*v))
@@ -98,7 +98,7 @@ def recovery(seed: int) -> dict:
 
 
 def precision(arg) -> dict:
-    from precisionwear.longitudinal import gtheory
+    from karun.longitudinal import gtheory
     factor, value, seed = arg
     sessions, k = (value, 31) if factor == "sessions" else (12, value)
     sim = C.brain_study(10, sessions, seed, effects(**BALANCED))
@@ -112,7 +112,7 @@ def precision(arg) -> dict:
 
 
 def planner(seed: int) -> tuple[list[dict], pd.DataFrame]:
-    from precisionwear.longitudinal import plan_sessions, sessions_for, spearman_brown
+    from karun.longitudinal import plan_sessions, sessions_for, spearman_brown
     rng = np.random.default_rng(seed)
     var_e = float(rng.uniform(0.5, 6.0))
     sim = C.brain_study(3, 30, seed, effects(0.3, 0.3, 0.5, var_e=var_e))

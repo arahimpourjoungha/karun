@@ -1,4 +1,4 @@
-# Contributing to precisionwear
+# Contributing to karun
 
 Thank you for considering a contribution. Bug reports, questions, documentation
 fixes and new methods are all welcome.
@@ -9,7 +9,7 @@ Open an issue on GitHub with:
 
 - what you ran (a minimal code snippet),
 - what you expected and what happened (the full error or output),
-- your Python version, operating system and `precisionwear` version.
+- your Python version, operating system and `karun` version.
 
 **Never attach participant data** to an issue or pull request, even
 de-identified. If a bug needs data to reproduce, build a small synthetic
@@ -18,8 +18,8 @@ example instead (the test suite shows how).
 ## Setting up a development copy
 
 ```bash
-git clone https://github.com/arahimpourjoungha/precisionwear.git
-cd precisionwear
+git clone https://github.com/arahimpourjoungha/karun.git
+cd karun
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev,ml]"
 pytest -q
@@ -33,7 +33,7 @@ The forecasting and importance tests need the `ml` extras (`torch`, `scikit-lear
   against analytically known or planted ground truth over snapshot values.
 - **Synthetic data only.** Tests, examples and figures in this repository use
   simulated data.
-- **Lint.** Run `pyflakes precisionwear` before opening a pull request; CI runs it too.
+- **Lint.** Run `pyflakes karun` before opening a pull request; CI runs it too.
 - **Validation experiments.** A new method should come with a validation against planted ground truth in the simulator (see `scripts/validation/`), not only unit tests.
 - **Changelog.** Add a line under `[Unreleased]` in `CHANGELOG.md`.
 - **Style.** Follow the surrounding code: NumPy-style docstrings, plain

@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 from wnirs.analysis import SessionMeasure
 
-from precisionwear import Study
+from karun import Study
 
 MAP_KEY = ("fnirs", "nback", "hbo_beta")
 

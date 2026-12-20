@@ -7,8 +7,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from precisionwear.ml import LeakageError, LeakageWarning, audit_leakage, daily_panel, make_dataset
-from precisionwear.ml.dataset import _baselines
+from karun.ml import LeakageError, LeakageWarning, audit_leakage, daily_panel, make_dataset
+from karun.ml.dataset import _baselines
 
 from helpers_ml import MOOD, ar1_study, simulated
 

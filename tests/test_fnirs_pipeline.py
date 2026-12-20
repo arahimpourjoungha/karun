@@ -10,7 +10,7 @@ import numpy as np
 import pytest
 import wnirs
 
-from precisionwear.fnirs import ProcessingWarning, process_recordings
+from karun.fnirs import ProcessingWarning, process_recordings
 
 _WNIRS_TESTS = Path(wnirs.__file__).resolve().parents[1] / "tests"
 if not (_WNIRS_TESTS / "synthetic.py").is_file():

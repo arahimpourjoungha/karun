@@ -35,7 +35,7 @@ lmm_hetero,nlme::lme + varExp,beta_x,20,1.60973e-06,3.0282e-06,True,0,
 lmm_hetero,nlme::lme + varExp,loglik,20,2.97842e-09,6.80084e-12,True,0,
 lmm_hetero,nlme::lme + varExp,scale_intercept,20,1.34316e-06,9.12748e-05,True,0,
 lmm_hetero,nlme::lme + varExp,scale_z,20,7.69723e-06,1.86581e-05,True,0,
-lmm_hetero,nlme::lme + varExp,se_x,20,0.000499797,0.00835743,False,12,"SE convention: precisionwear uses the observed information of all parameters, nlme conditions on the variance parameters"
+lmm_hetero,nlme::lme + varExp,se_x,20,0.000499797,0.00835743,False,12,"SE convention: karun uses the observed information of all parameters, nlme conditions on the variance parameters"
 lmm_hetero,nlme::lme + varExp,var_intercept,20,1.76339e-05,1.14686e-05,True,0,
 lmm_slope,lme4::lmer,beta_intercept,20,9.72647e-09,1.12442e-07,True,0,
 lmm_slope,lme4::lmer,beta_x,20,1.73421e-08,3.67191e-08,True,0,

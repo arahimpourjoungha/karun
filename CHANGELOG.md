@@ -1,10 +1,20 @@
 # Changelog
 
-All notable changes to `precisionwear` are listed here. The format follows
+All notable changes to `karun` (called `precisionwear` up to 0.3.2) are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [semantic versioning](https://semver.org/).
 
 ## [Unreleased]
+
+## [0.4.0] - 2026-12-20
+
+### Changed
+- Renamed from `precisionwear` to `karun`, after the Karun river, which rises
+  in the Bakhtiari Zagros. Install with `pip install karun` and import with
+  `import karun as kr`; the command-line entry point is `karun`, the
+  exceptions are `KarunError` and `KarunWarning`, and the environment
+  variables start with `KARUN_`. The code is otherwise unchanged from 0.3.2.
+  The `precisionwear` releases stay on PyPI.
 
 ## [0.3.2] - 2026-12-18
 
@@ -78,9 +88,10 @@ All notable changes to `precisionwear` are listed here. The format follows
   multilevel VAR, leakage-safe multimodal forecasting, and a generative
   simulator with planted ground truth.
 
-[Unreleased]: https://github.com/arahimpourjoungha/precisionwear/compare/v0.3.2...HEAD
-[0.3.2]: https://github.com/arahimpourjoungha/precisionwear/compare/v0.3.1...v0.3.2
-[0.3.1]: https://github.com/arahimpourjoungha/precisionwear/compare/a1374a0...v0.3.1
-[0.3.0]: https://github.com/arahimpourjoungha/precisionwear/commit/43f9f27
-[0.2.0]: https://github.com/arahimpourjoungha/precisionwear/commit/8ecdd79
-[0.1.0]: https://github.com/arahimpourjoungha/precisionwear/commit/a8b721e
+[Unreleased]: https://github.com/arahimpourjoungha/karun/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/arahimpourjoungha/karun/compare/v0.3.2...v0.4.0
+[0.3.2]: https://github.com/arahimpourjoungha/karun/compare/v0.3.1...v0.3.2
+[0.3.1]: https://github.com/arahimpourjoungha/karun/compare/a1374a0...v0.3.1
+[0.3.0]: https://github.com/arahimpourjoungha/karun/commit/43f9f27
+[0.2.0]: https://github.com/arahimpourjoungha/karun/commit/8ecdd79
+[0.1.0]: https://github.com/arahimpourjoungha/karun/commit/a8b721e

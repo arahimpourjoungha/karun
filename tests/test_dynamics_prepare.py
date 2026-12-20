@@ -5,8 +5,8 @@ import pandas as pd
 import pytest
 from helpers_dynamics import A3, NAMES, simulate_var, study_from_arrays
 
-from precisionwear import Study
-from precisionwear.dynamics import DataWarning, daily_table, lagged_design, make_panel
+from karun import Study
+from karun.dynamics import DataWarning, daily_table, lagged_design, make_panel
 
 
 def test_lagged_design_keeps_only_pairs_that_are_one_step_apart():

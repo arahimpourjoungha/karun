@@ -6,7 +6,7 @@ Simulated studies (null preset otherwise) whose fNIRS activation grows by
 ``gamma_i`` map units per week, ``gamma_i ~ N(0.3, 0.15^2)``, 12 sessions per
 person about 3 days apart. The outcome is the dlPFC region feature
 (``fnirs:hbo_beta/task/dlPFC``) analysed with
-:func:`~precisionwear.longitudinal.growth_curve` on the calendar axis
+:func:`~karun.longitudinal.growth_curve` on the calendar axis
 (``time='start'``, slope per day, reported per week), for 3-32 people.
 
 * Default call (``random_slope=None``): from 8 people on the model has a
@@ -17,7 +17,7 @@ person about 3 days apart. The outcome is the dlPFC region feature
 * Forced fit below the threshold (``random_slope=True, override=True``):
   what the slope SD would have been, to show why it is withheld.
 
-The refusal map asks :func:`precisionwear.design.check` for ``growth_curve`` and
+The refusal map asks :func:`karun.design.check` for ``growth_curve`` and
 ``growth_random_slope`` on every combination of 1-12 people and 1-8
 sessions.
 """
@@ -50,8 +50,8 @@ PEOPLE = (3, 4, 6, 8, 12, 16, 24, 32)
 
 
 def one(arg) -> list[dict]:
-    from precisionwear.longitudinal import growth_curve
-    from precisionwear.simulate import MapEffects
+    from karun.longitudinal import growth_curve
+    from karun.simulate import MapEffects
     n, seed = arg
     sim = C.brain_study(n, 12, seed, MapEffects(growth=GAMMA, growth_sd=GAMMA_SD, responsive=("dlPFC",)))
     rows = []
@@ -69,7 +69,7 @@ def one(arg) -> list[dict]:
 
 def refusal_map() -> pd.DataFrame:
     from helpers_longitudinal import feature_study
-    from precisionwear.design import check
+    from karun.design import check
     rows = []
     for n in range(1, 13):
         for k in range(1, 9):

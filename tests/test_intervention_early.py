@@ -8,7 +8,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).parent))
 from helpers_intervention import make_study  # noqa: E402
 
-from precisionwear.intervention import early_response  # noqa: E402
+from karun.intervention import early_response  # noqa: E402
 
 
 def test_planted_early_rise_exceeds_pseudo_switches():

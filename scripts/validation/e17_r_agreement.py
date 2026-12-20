@@ -5,7 +5,7 @@ Design
 E1-E16 test estimators against planted truth, which shows they are calibrated
 but cannot separate a correct implementation of the stated model from a
 slightly different model that happens to recover the same truth. E17 fits the
-same synthetic data sets with precisionwear and with the reference R
+same synthetic data sets with karun and with the reference R
 implementation of the same model, and reports how far the two answers are
 apart. Agreement to optimiser tolerance means the package fits the model it
 says it fits.
@@ -27,7 +27,7 @@ Cases (one data set per replicate, fixed seeds):
 * ``var1``: person-specific VAR(1), 3 variables, 60 steps; :func:`fit_var`
   vs ``vars::VAR``.
 * ``mlvar``: multilevel VAR(1), 20 people x 40 steps, 2 variables, correlated
-  and independent random effects, on the design precisionwear builds (lagged
+  and independent random effects, on the design karun builds (lagged
   predictors centred on the person mean); :func:`fit_mlvar` vs ``lme4::lmer``.
 * ``gtheory``: persons x sessions x elements, 8 x 10 x 30, REML variance
   components; ``wnirs.analysis.gtheory`` vs ``lme4::lmer`` with crossed
@@ -61,7 +61,7 @@ TITLE = "Agreement with reference R implementations"
 OUTPUTS = {
     "e17_r_agreement.pdf/.png": "Figure E17: per model, the largest relative difference from the R fit "
                                 "for estimates, standard errors and log-likelihood, on a log scale.",
-    "e17_values.csv": "Per case x replicate x quantity: precisionwear value, R value, absolute and relative "
+    "e17_values.csv": "Per case x replicate x quantity: karun value, R value, absolute and relative "
                       "difference.",
     "e17_summary.csv": "Per case x quantity: R function, replicates, largest absolute and relative difference, "
                        "agreement flag.",
@@ -72,7 +72,7 @@ REFERENCE = {"lmm_slope": "lme4::lmer", "lmm_car1": "nlme::lme + corCAR1", "lmm_
              "mlvar": "lme4::lmer", "gtheory": "lme4::lmer (crossed)", "icc": "psych::ICC"}
 REL_TOL, ABS_TOL = 1e-3, 1e-4
 LL_TOL = 1e-4
-CONVENTION = {("lmm_hetero", "se_x"): "SE convention: precisionwear uses the observed information of all "
+CONVENTION = {("lmm_hetero", "se_x"): "SE convention: karun uses the observed information of all "
                                       "parameters, nlme conditions on the variance parameters"}
 
 
@@ -173,8 +173,8 @@ def gen_icc(rng, n=30, k=4):
 
 # ------------------------------------------------------------- python fits
 def py_case(case: str, rep: int, seed: int, data_dir: Path) -> list[dict]:
-    from precisionwear.dynamics import fit_mlvar, fit_var, make_panel
-    from precisionwear.longitudinal import fit_heteroscedastic, fit_mels, fit_named
+    from karun.dynamics import fit_mlvar, fit_var, make_panel
+    from karun.longitudinal import fit_heteroscedastic, fit_mels, fit_named
 
     rng = np.random.default_rng(seed)
     out: list[dict] = []
@@ -329,7 +329,7 @@ def run(ctx: C.Context) -> dict:
         if (g > LL_TOL).any():
             parts.append(f"R at a lower likelihood in {int((g > LL_TOL).sum())} data set(s)")
         if (g < -LL_TOL).any():
-            parts.append(f"precisionwear at a lower likelihood in {int((g < -LL_TOL).sum())} data set(s)")
+            parts.append(f"karun at a lower likelihood in {int((g < -LL_TOL).sum())} data set(s)")
         if (g.abs() <= LL_TOL).any():
             parts.append(f"same likelihood (flat surface) in {int((g.abs() <= LL_TOL).sum())} data set(s)")
         return "; ".join(parts)

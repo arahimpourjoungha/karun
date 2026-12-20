@@ -4,7 +4,7 @@ import pandas as pd
 import pytest
 from scipy import stats
 
-from precisionwear.intervention import multiverse, options
+from karun.intervention import multiverse, options
 
 
 def _data(effect, drift, rng=0):

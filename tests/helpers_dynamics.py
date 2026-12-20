@@ -4,8 +4,8 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from precisionwear import Study
-from precisionwear.dynamics import Panel, PersonSeries
+from karun import Study
+from karun.dynamics import Panel, PersonSeries
 
 A3 = np.array([[0.40, 0.00, 0.00],
                [0.30, 0.30, 0.00],

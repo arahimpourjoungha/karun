@@ -1990,7 +1990,7 @@
       "var1": 2.2249502526990018e-13
     },
     "disagreeing": {
-      "lmm_hetero:se_x": "12/20: SE convention: precisionwear uses the observed information of all parameters, nlme conditions on the variance parameters"
+      "lmm_hetero:se_x": "12/20: SE convention: karun uses the observed information of all parameters, nlme conditions on the variance parameters"
     },
     "py_lower_likelihood": 0,
     "runtime_s": 36.5

@@ -9,7 +9,7 @@ import pytest
 pytest.importorskip("streamlit")
 from streamlit.testing.v1 import AppTest  # noqa: E402
 
-from precisionwear.gui import APP  # noqa: E402
+from karun.gui import APP  # noqa: E402
 
 TIMEOUT = 60
 

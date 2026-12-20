@@ -6,7 +6,7 @@ from typing import Sequence
 import numpy as np
 import pandas as pd
 
-from precisionwear import Study
+from karun import Study
 
 
 def schedule(n_sessions: int, switch: int) -> np.ndarray:

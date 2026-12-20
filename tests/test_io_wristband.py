@@ -9,10 +9,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
-import precisionwear
-from precisionwear.core import STREAM_COLUMNS
-from precisionwear.io import ReaderWarning, TimeZoneWarning
-from precisionwear.io import wristband as wb
+import karun
+from karun.core import STREAM_COLUMNS
+from karun.io import ReaderWarning, TimeZoneWarning
+from karun.io import wristband as wb
 
 T0 = pd.Timestamp("2026-01-05 08:00:00")
 
@@ -66,7 +66,7 @@ def test_generic_wide_file_recovers_planted_values(tmp_path):
 
 
 def test_edited_mapping_is_used_and_round_trips_as_a_preset(tmp_path, monkeypatch):
-    monkeypatch.setenv("PRECISIONWEAR_PRESET_DIR", str(tmp_path / "presets"))
+    monkeypatch.setenv("KARUN_PRESET_DIR", str(tmp_path / "presets"))
     df = pd.DataFrame({"recorded": _minutes(30).astype(str), "pid": "90007", "pulse_ox": 97.0, "xyz": 0.4})
     f = tmp_path / "vendor.csv"
     df.to_csv(f, index=False)
@@ -83,7 +83,7 @@ def test_edited_mapping_is_used_and_round_trips_as_a_preset(tmp_path, monkeypatc
 
     path = wb.save_preset(m.to_preset("lab_band", "Lab band", verified=True))
     assert path.parent == tmp_path / "presets"
-    assert Path(precisionwear.__file__).parent not in path.parents
+    assert Path(karun.__file__).parent not in path.parents
     p = wb.get_preset("lab_band")
     assert p.verified and p.layout == "wide" and p.target("pulse_ox").measure == "SpO2"
     again = wb.read_wristband(f, "lab_band")              # the preset alone now reads the file
@@ -205,7 +205,7 @@ def test_folder_reader_skips_unreadable_files_with_a_warning(tmp_path):
 def test_subject_id_needs_a_whole_folder_name():
     """A number inside a longer folder name (a temp dir, a year, an E4 epoch folder) is not a subject."""
     from pathlib import Path
-    from precisionwear.io._common import subject_from_path
+    from karun.io._common import subject_from_path
     assert subject_from_path(Path("/x/pytest-102/test_a0/hr.csv")) is None
     assert subject_from_path(Path("/x/study_2026/run/hr.csv")) is None
     assert subject_from_path(Path("/d/1001/wristband/hr.csv")) == "1001"

@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 from scipy import signal
 
-from precisionwear.eeg import (ArtefactWarning, EEGRecording, MainsWarning, ReferenceWarning, bandpass,
+from karun.eeg import (ArtefactWarning, EEGRecording, MainsWarning, ReferenceWarning, bandpass,
                                detect_bad_channels, detect_mains, flag_artefacts, get_montage, notch, preprocess,
                                rereference)
 from helpers_eeg import cohort

@@ -11,8 +11,8 @@ from wnirs.analysis.sessions import stack
 from wnirs.io import load_layout
 from wnirs.types import Conditions, Hb
 
-from precisionwear import Study
-from precisionwear.fnirs import (RecordingResult, add_recordings, assign_regions, contrast_vector, feature_name,
+from karun import Study
+from karun.fnirs import (RecordingResult, add_recordings, assign_regions, contrast_vector, feature_name,
                                  recording_features, region_summary, region_table)
 
 with warnings.catch_warnings():

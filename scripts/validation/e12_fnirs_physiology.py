@@ -1,7 +1,7 @@
 """E12. fNIRS scalp physiology: false positives, power, direction, and fingerprinting from physiology.
 
 Every recording is channel-level resting state from
-:func:`precisionwear.simulate.resting_state` on the full headband (31 long
+:func:`karun.simulate.resting_state` on the full headband (31 long
 and 6 short channels), 300 s at 4 Hz: AR(5) brain noise per channel, a
 systemic signal (slow drift, Mayer waves, respiration, cardiac pulse) that
 every channel sees through its own spatial weight, optional motion (spikes
@@ -97,7 +97,7 @@ def _upper(M: np.ndarray) -> np.ndarray:
 
 def fpr_task(arg) -> list[dict]:
     from wnirs.analysis import connectivity
-    from precisionwear.simulate import resting_state
+    from karun.simulate import resting_state
     scenario, seed, methods, quick = arg
     hb, _ = resting_state(fs=FS, duration=DURATION, rng=seed, **layout(quick), **SCENARIOS[scenario])
     return [dict(scenario=scenario, seed=seed, method=m, fpr=float(np.mean(_upper(connectivity(hb, **METHODS[m]).P)
@@ -109,8 +109,8 @@ def fpr_task(arg) -> list[dict]:
 
 def power_task(arg) -> pd.DataFrame:
     from wnirs.analysis import connectivity
-    from precisionwear.simulate import resting_state
-    from precisionwear.simulate.fnirs_rest import random_edges
+    from karun.simulate import resting_state
+    from karun.simulate.fnirs_rest import random_edges
     seed, quick = arg
     lay = layout(quick)
     edges = random_edges(lay.get("n_long", 31), 6 if quick else 12, seed)
@@ -148,8 +148,8 @@ def matched_power(score: np.ndarray, planted: np.ndarray, level: float = ALPHA) 
 
 def granger_task(arg) -> list[dict]:
     from wnirs.analysis import granger
-    from precisionwear.simulate import resting_state
-    from precisionwear.simulate.fnirs_rest import random_edges
+    from karun.simulate import resting_state
+    from karun.simulate.fnirs_rest import random_edges
     seed, quick = arg
     lay = layout(quick)
     L = lay.get("n_long", 31)
@@ -183,7 +183,7 @@ def granger_task(arg) -> list[dict]:
 def fingerprint_task(arg) -> list[dict]:
     from wnirs.analysis import connectivity
     from wnirs.analysis.reliability import fingerprint
-    from precisionwear.simulate import rest_cohort
+    from karun.simulate import rest_cohort
     scenario, seed, quick = arg
     lay = layout(quick)
     L = lay.get("n_long", 31)

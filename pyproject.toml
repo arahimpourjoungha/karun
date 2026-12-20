@@ -3,8 +3,8 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "precisionwear"
-version = "0.3.2"
+name = "karun"
+version = "0.4.0"
 description = "Dense-sampled multimodal longitudinal analysis of wearable data: wristband, EMA, fNIRS and EEG"
 requires-python = ">=3.10"
 license = "MIT"
@@ -28,10 +28,10 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/arahimpourjoungha/precisionwear"
-Source = "https://github.com/arahimpourjoungha/precisionwear"
-Issues = "https://github.com/arahimpourjoungha/precisionwear/issues"
-Changelog = "https://github.com/arahimpourjoungha/precisionwear/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/arahimpourjoungha/karun"
+Source = "https://github.com/arahimpourjoungha/karun"
+Issues = "https://github.com/arahimpourjoungha/karun/issues"
+Changelog = "https://github.com/arahimpourjoungha/karun/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 ml = ["torch>=2.2", "scikit-learn"]
@@ -39,13 +39,13 @@ dev = ["pytest", "pyflakes"]
 gui = ["streamlit>=1.30"]
 
 [project.scripts]
-precisionwear = "precisionwear.cli:main"
+karun = "karun.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["precisionwear*"]
+include = ["karun*"]
 
 [tool.setuptools.package-data]
-precisionwear = ["data/*.csv", "data/*.json"]
+karun = ["data/*.csv", "data/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

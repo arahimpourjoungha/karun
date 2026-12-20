@@ -4,8 +4,8 @@ import pandas as pd
 import pytest
 from wnirs.analysis import SessionMeasure
 
-from precisionwear import Study
-from precisionwear.intervention import phase_maps
+from karun import Study
+from karun.intervention import phase_maps
 
 
 def _study(rng=0):

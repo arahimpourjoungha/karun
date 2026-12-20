@@ -7,10 +7,10 @@ from helpers_longitudinal import feature_study
 from wnirs.analysis import fit_mixed
 from wnirs.analysis.mixed import random_intercept
 
-from precisionwear.coupling import coupling, phase_moderation
-from precisionwear.intervention import multilevel_phase_effect, order_adjusted_effects
-from precisionwear.longitudinal import fit_mixed_ar, fit_named, growth_curve, lr_test
-from precisionwear.longitudinal.mixed_ar import correlation, lag_matrix
+from karun.coupling import coupling, phase_moderation
+from karun.intervention import multilevel_phase_effect, order_adjusted_effects
+from karun.longitudinal import fit_mixed_ar, fit_named, growth_curve, lr_test
+from karun.longitudinal.mixed_ar import correlation, lag_matrix
 
 
 def car1_noise(rng, times, rho):
@@ -165,7 +165,7 @@ def test_public_analyses_accept_residual():
 def test_intervention_models_accept_residual():
     st = make_study(n_subjects=4, n_sessions=16, switch=[5, 7, 9, 11], n_features=2, effect=0.5, rng=8)
     ml = multilevel_phase_effect(st, time_model="linear", residual="car1")
-    assert (ml["residual"] == "car1").all() and ml["engine"].eq("precisionwear").all()
+    assert (ml["residual"] == "car1").all() and ml["engine"].eq("karun").all()
     assert multilevel_phase_effect(st, time_model="linear")["rho"].eq(0).all()
     oa = order_adjusted_effects(st, residual="ar1")
     assert (oa["residual"] == "ar1").all() and oa["df"].eq(13).all()

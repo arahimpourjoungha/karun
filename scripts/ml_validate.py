@@ -24,10 +24,10 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from precisionwear.ml import (IdiographicLinear, LeakageError, LeakageWarning, PooledBoosting, PooledLinear,
+from karun.ml import (IdiographicLinear, LeakageError, LeakageWarning, PooledBoosting, PooledLinear,
                               SequenceModel, audit_leakage, benchmark, daily_panel, make_dataset,
                               modality_ablation, oracle_dataset, permutation_importance, evaluate)
-from precisionwear.simulate import demo_study, null_study
+from karun.simulate import demo_study, null_study
 
 TARGETS = {"mood": ("ema:mood", {"ema:happy": 1, "ema:sad": -1}),
            "stress": ("ema:stress", {"ema:stressed": 1, "ema:relaxed": -1})}

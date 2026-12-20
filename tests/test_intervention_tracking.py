@@ -8,7 +8,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).parent))
 from helpers_intervention import add_step_series, make_study  # noqa: E402
 
-from precisionwear.intervention import response_lags, responsive_features, track_features  # noqa: E402
+from karun.intervention import response_lags, responsive_features, track_features  # noqa: E402
 
 EFFECT = np.r_[np.full(6, 1.5), np.zeros(24)]
 

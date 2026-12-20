@@ -3,9 +3,9 @@ import warnings
 import numpy as np
 import pytest
 
-from precisionwear.eeg import (MEASURES, InsufficientDataError, connectivity, connectivity_set, measure_catalogue,
+from karun.eeg import (MEASURES, InsufficientDataError, connectivity, connectivity_set, measure_catalogue,
                                preprocess, robust_measures, volume_conduction_check)
-from precisionwear.eeg.synthetic import simulate_recording, simulate_sources
+from karun.eeg.synthetic import simulate_recording, simulate_sources
 
 FS = 250.0
 

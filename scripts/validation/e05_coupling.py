@@ -15,7 +15,7 @@ bB, while a pooled regression of y on x estimates the variance-weighted mix
 
 (a, b) Ecological fallacy: bW = -0.5, bB = +0.8, var_mu = 2, tau = 0; 20
 people x 15 sessions. Pooled OLS (computed directly), and bW, bB from
-:func:`~precisionwear.coupling.coupling`, against the planted values, with the
+:func:`~karun.coupling.coupling`, against the planted values, with the
 coverage of their 95% Wald intervals. The between slope is estimated from
 observed person means, whose sampling error attenuates it and mixes in bW:
 it converges to ``(bB var_mu + bW / k) / (var_mu + 1 / k)`` (0.758 here), not
@@ -29,7 +29,7 @@ regression's p.
 
 (d) Lagged coupling: x i.i.d. per session, ``y_t = 0.5 x_(t-L) + e``, L = 2,
 8 people x 20 sessions with 10% of sessions missing at random (pairs must be
-exactly L sessions apart). :func:`~precisionwear.coupling.lagged_coupling`
+exactly L sessions apart). :func:`~karun.coupling.lagged_coupling`
 for lags -3..3; planted r is 0.5 / sqrt(1.25) = 0.447 at lag 2 and 0
 elsewhere.
 
@@ -37,7 +37,7 @@ elsewhere.
 within slope is 0.2 at baseline and 0.6 in treatment (interaction 0.4), or
 0.4 in both (null), and treatment also shifts both features' levels by 1 (a
 shift that would pose as coupling if phases were not centred separately).
-:func:`~precisionwear.coupling.phase_moderation` interaction against planted.
+:func:`~karun.coupling.phase_moderation` interaction against planted.
 """
 from __future__ import annotations
 
@@ -90,7 +90,7 @@ def pooled(x, y):
 
 
 def fallacy(seed: int) -> dict:
-    from precisionwear.coupling import coupling
+    from karun.coupling import coupling
     rng = np.random.default_rng(seed)
     x, y = coupled(rng, 20, K_FALLACY, BW, BB, VAR_MU)
     t = coupling(study(x, y), "fnirs:y", "ema:x").table.iloc[0]
@@ -104,7 +104,7 @@ def fallacy(seed: int) -> dict:
 
 
 def fpr(arg) -> dict:
-    from precisionwear.coupling import coupling
+    from karun.coupling import coupling
     tau, seed = arg
     rng = np.random.default_rng(seed)
     x, y = coupled(rng, 10, 15, 0.0, BB, 1.0, tau)
@@ -115,7 +115,7 @@ def fpr(arg) -> dict:
 
 
 def lagged(seed: int) -> pd.DataFrame:
-    from precisionwear.coupling import lagged_coupling
+    from karun.coupling import lagged_coupling
     rng = np.random.default_rng(seed)
     n, k, L, b = 8, 20, 2, 0.5
     xs = rng.normal(size=(n, k + L))
@@ -126,7 +126,7 @@ def lagged(seed: int) -> pd.DataFrame:
 
 
 def phase(arg) -> dict:
-    from precisionwear.coupling import phase_moderation
+    from karun.coupling import phase_moderation
     scenario, seed = arg
     rng = np.random.default_rng(seed)
     n, k = 8, 20

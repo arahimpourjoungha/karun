@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from precisionwear.eeg import (MONTAGES, EEGFormatError, EEGRecording, MontageWarning, TimingWarning,
+from karun.eeg import (MONTAGES, EEGFormatError, EEGRecording, MontageWarning, TimingWarning,
                                get_montage, match_montage, read_eeg_csv, read_openbci)
 
 FS = 250.0

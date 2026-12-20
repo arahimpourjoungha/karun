@@ -23,7 +23,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from precisionwear.ml import (IdiographicLinear, PooledLinear, evaluate, expected_states, modality_ablation,
+from karun.ml import (IdiographicLinear, PooledLinear, evaluate, expected_states, modality_ablation,
                               permutation_importance)
 
 from helpers_ml import mood_dataset, simulated
@@ -128,7 +128,7 @@ def test_a_leak_beats_the_oracle():
 
 def test_session_target_runs_and_respects_baselines():
     """Next-session brain feature: rows are session days; lags never reach the session day itself."""
-    from precisionwear.ml import daily_panel, make_dataset
+    from karun.ml import daily_panel, make_dataset
     sim = simulated("demo")
     panel = daily_panel(sim.study)
     target = panel.columns.query("modality == 'fnirs'")["column"].iloc[0]

@@ -2,8 +2,8 @@
 
 Design
 ------
-Every number comes from :func:`precisionwear.planning.power_analysis`, which
-simulates studies with :mod:`precisionwear.simulate` (fNIRS activation maps,
+Every number comes from :func:`karun.planning.power_analysis`, which
+simulates studies with :mod:`karun.simulate` (fNIRS activation maps,
 one task; effects in within-person SD units of the dlPFC region mean, the
 session-to-session SD with no planted effect), runs the package's estimators
 on them and scores each design cell by power, the false-positive rate (FPR)
@@ -12,10 +12,10 @@ interval coverage and design-gate refusals, each with its Monte-Carlo SE.
 
 (a) Staggered intervention. Treatment step 0.4 SD, linear drift 0.05 SD per
 week; switch sessions spread over the middle 30-70 % of the series;
-:func:`~precisionwear.intervention.multilevel_phase_effect` with a free time
+:func:`~karun.intervention.multilevel_phase_effect` with a free time
 course (``phase_period``). Grid: 6-48 people x 10-40 sessions. Power and FPR
 against the stepped-wedge design-effect approximation
-(:func:`~precisionwear.planning.phase_power`).
+(:func:`~karun.planning.phase_power`).
 
 (b) Blocked versus staggered under drift. Practice-like saturating drift
 ``1.5 (1 - exp(-weeks / 1))`` SD; treatment 0.5 SD (bias, coverage, power)
@@ -28,7 +28,7 @@ unadjusted pre/post difference (``prepost``).
 (c) Coupling. No intervention; region-mood coupling 0.25 SD per SD of mood
 (within-person r = 0.24), predictor = session-day mean of 5 EMA prompts
 (loading 0.8, compliance 0.8);
-:func:`~precisionwear.coupling.coupling` within effect against 5-40 people x
+:func:`~karun.coupling.coupling` within effect against 5-40 people x
 10-40 sessions. The planted value is the slope on the observed EMA mean
 (latent coupling x EMA attenuation).
 
@@ -42,7 +42,7 @@ treatment effect with 80 % power?" Effect heterogeneous between people (SD
 0.5), person-specific linear drift (0.05 +- 0.03 SD/week), 20 % of sessions
 missing at random, staggered switches, period model. Grid: 20-150 people x
 10-40 sessions; cost = people x (sessions + 4 enrolment-session equivalents).
-:func:`~precisionwear.planning.minimum_design` screens the grid with the
+:func:`~karun.planning.minimum_design` screens the grid with the
 analytic approximation (simulating at most three cells per session count, the
 smallest that come within 0.2 of the target) and reports the cheapest cells
 whose simulated power reaches 0.8 and whose FPR and bias pass.
@@ -134,7 +134,7 @@ def part_e(ctx, pl, jobs):
 
 
 def run(ctx: C.Context) -> dict:
-    from precisionwear import planning as pl
+    from karun import planning as pl
     jobs = 1 if ctx.quick else ctx.jobs
     A, B, Cp, D = part_a(ctx, pl, jobs), part_b(ctx, pl, jobs), part_c(ctx, pl, jobs), part_d(ctx, pl, jobs)
     best, G = part_e(ctx, pl, jobs)
@@ -192,7 +192,7 @@ def headline(A, B, Cp, D, G, best) -> dict:
 
 def plot(ctx, A, B, Cp, G, best) -> None:
     from matplotlib.lines import Line2D
-    from precisionwear.planning import plot_power
+    from karun.planning import plot_power
     fig, axes = style.figure(2, 3, height=5.0)
 
     ax = axes[0]

@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from precisionwear.ml import (IdiographicLinear, PooledBoosting, PooledLinear, benchmark, compare, daily_panel,
+from karun.ml import (IdiographicLinear, PooledBoosting, PooledLinear, benchmark, compare, daily_panel,
                               evaluate, make_dataset, summarise_skill)
 
 from helpers_ml import ar1_study

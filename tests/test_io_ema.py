@@ -7,9 +7,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from precisionwear.io import AmbiguousDateWarning, ReaderWarning, parse_timestamps
-from precisionwear.io import ema
-from precisionwear.io.ema import UnknownDirectionError
+from karun.io import AmbiguousDateWarning, ReaderWarning, parse_timestamps
+from karun.io import ema
+from karun.io.ema import UnknownDirectionError
 
 HASHED = {"date": "experiment_date_v2_1aed9b", "time": "experiment_time_v2_f9c327",
           "current_mood": "ema_current_mood_v2_8c1d2e", "stress": "ema_stress_v2_a93f01",

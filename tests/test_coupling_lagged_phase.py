@@ -2,8 +2,8 @@ import numpy as np
 import pytest
 
 from helpers_longitudinal import feature_study
-from precisionwear.coupling import lagged_coupling, phase_moderation
-from precisionwear.design import DesignError
+from karun.coupling import lagged_coupling, phase_moderation
+from karun.design import DesignError
 
 
 def _lead_study(rng, n_subj=4, n_sess=40, lead=2, drop=None):

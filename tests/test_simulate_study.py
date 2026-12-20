@@ -6,9 +6,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from precisionwear import Study
-from precisionwear.core import FEATURE_COLUMNS, SESSION_COLUMNS, STREAM_COLUMNS
-from precisionwear.simulate import (DesignConfig, EMAConfig, EMAItem, MapEffects, StudyConfig, confounded_config,
+from karun import Study
+from karun.core import FEATURE_COLUMNS, SESSION_COLUMNS, STREAM_COLUMNS
+from karun.simulate import (DesignConfig, EMAConfig, EMAItem, MapEffects, StudyConfig, confounded_config,
                                     demo_config, demo_study, null_config, simulate_study, staggered_config)
 
 

@@ -6,9 +6,9 @@ from functools import lru_cache
 import numpy as np
 import pandas as pd
 
-from precisionwear import Study
-from precisionwear.ml import daily_panel, make_dataset, oracle_dataset
-from precisionwear.simulate import demo_study, null_study
+from karun import Study
+from karun.ml import daily_panel, make_dataset, oracle_dataset
+from karun.simulate import demo_study, null_study
 
 MOOD = {"ema:happy": 1, "ema:sad": -1}
 

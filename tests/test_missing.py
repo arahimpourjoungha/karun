@@ -4,10 +4,10 @@ import pandas as pd
 import pytest
 
 from helpers_intervention import make_study
-from precisionwear.missing import (attach_phase, compliance_summary, delta_adjusted_mi, impute_mar,
+from karun.missing import (attach_phase, compliance_summary, delta_adjusted_mi, impute_mar,
                                    missingness_diagnostics, prompt_occasions, rubin_pool, session_occasions,
                                    tipping_points)
-from precisionwear.simulate import null_config, simulate_study
+from karun.simulate import null_config, simulate_study
 
 
 def ema(mnar, seed, compliance=0.75, n_subjects=10):

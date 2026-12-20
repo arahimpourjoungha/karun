@@ -10,8 +10,8 @@ import pytest
 sys.path.insert(0, str(Path(__file__).parent))
 from helpers_intervention import make_study  # noqa: E402
 
-from precisionwear import Study  # noqa: E402
-from precisionwear.intervention import clinical_change, domain_comparison, phase_effects  # noqa: E402
+from karun import Study  # noqa: E402
+from karun.intervention import clinical_change, domain_comparison, phase_effects  # noqa: E402
 
 
 @pytest.fixture(scope="module")

@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SUITE = ROOT / "scripts" / "validation"
 
 
-@pytest.mark.skipif(os.environ.get("PRECISIONWEAR_SKIP_SLOW") == "1", reason="slow smoke run disabled")
+@pytest.mark.skipif(os.environ.get("KARUN_SKIP_SLOW") == "1", reason="slow smoke run disabled")
 def test_quick_run_produces_every_file(tmp_path):
     sys.path.insert(0, str(SUITE))
     try:

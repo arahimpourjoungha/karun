@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 from helpers_dynamics import A3, NAMES, simulate_panel, simulate_var, study_from_arrays
 
-from precisionwear.dynamics import Panel, PersonSeries, SmallSampleWarning, lagged_chain, make_panel
+from karun.dynamics import Panel, PersonSeries, SmallSampleWarning, lagged_chain, make_panel
 
 
 @pytest.fixture(autouse=True)

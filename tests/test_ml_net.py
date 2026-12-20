@@ -6,7 +6,7 @@ import pytest
 
 torch = pytest.importorskip("torch")
 
-from precisionwear.ml import SequenceModel, daily_panel, evaluate, make_dataset  # noqa: E402
+from karun.ml import SequenceModel, daily_panel, evaluate, make_dataset  # noqa: E402
 
 from helpers_ml import ar1_study  # noqa: E402
 

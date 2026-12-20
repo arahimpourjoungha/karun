@@ -6,17 +6,17 @@ import numpy as np
 import pandas as pd
 import pytest
 
-import precisionwear as pw
-from precisionwear import align, coupling, design, dynamics, eeg, fnirs, intervention, io, longitudinal
-from precisionwear.conventions import check_time_axis, resolve_feature
-from precisionwear.errors import InsufficientDataError, PrecisionwearError, PrecisionwearWarning
+import karun as kr
+from karun import align, coupling, design, dynamics, eeg, fnirs, intervention, io, longitudinal
+from karun.conventions import check_time_axis, resolve_feature
+from karun.errors import InsufficientDataError, KarunError, KarunWarning
 
 
 @pytest.mark.parametrize("cls", [design.DesignError, intervention.UnidentifiedEffectError, dynamics.DynamicsError,
                                  dynamics.InsufficientDataError, eeg.InsufficientDataError, eeg.EEGFormatError,
-                                 io.ema.UnknownDirectionError, pw.core.SchemaError])
+                                 io.ema.UnknownDirectionError, kr.core.SchemaError])
 def test_errors_share_a_base_and_stay_value_errors(cls):
-    assert issubclass(cls, PrecisionwearError) and issubclass(cls, ValueError)
+    assert issubclass(cls, KarunError) and issubclass(cls, ValueError)
 
 
 @pytest.mark.parametrize("cls", [design.DesignOverrideWarning, intervention.TimeConfoundWarning,
@@ -26,7 +26,7 @@ def test_errors_share_a_base_and_stay_value_errors(cls):
                                  eeg.VolumeConductionWarning, eeg.ArtefactWarning, eeg.MainsWarning,
                                  eeg.SkippedRecordingWarning, eeg.TimingWarning, eeg.MontageWarning])
 def test_warnings_share_a_base(cls):
-    assert issubclass(cls, PrecisionwearWarning) and issubclass(cls, UserWarning)
+    assert issubclass(cls, KarunWarning) and issubclass(cls, UserWarning)
 
 
 def test_refusals_and_data_shortages_are_one_family_each():
@@ -37,24 +37,24 @@ def test_refusals_and_data_shortages_are_one_family_each():
 
 
 def test_import_is_light_and_subpackages_load_on_demand():
-    code = ("import sys, precisionwear as pw; heavy = [m for m in ('torch', 'precisionwear.ml', "
-            "'precisionwear.simulate', 'precisionwear.eeg') if m in sys.modules]; print(heavy); "
-            "pw.coupling; pw.simulate_study; print('precisionwear.simulate' in sys.modules, 'torch' in sys.modules)")
+    code = ("import sys, karun as kr; heavy = [m for m in ('torch', 'karun.ml', "
+            "'karun.simulate', 'karun.eeg') if m in sys.modules]; print(heavy); "
+            "kr.coupling; kr.simulate_study; print('karun.simulate' in sys.modules, 'torch' in sys.modules)")
     out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True).stdout.split("\n")
     assert out[0] == "[]" and out[1] == "True False"
-    assert {"Study", "simulate_study", "demo_study", "available_analyses", "ml", "coupling"} <= set(dir(pw))
+    assert {"Study", "simulate_study", "demo_study", "available_analyses", "ml", "coupling"} <= set(dir(kr))
     with pytest.raises(AttributeError):
-        pw.no_such_thing
+        kr.no_such_thing
 
 
 def test_available_analyses_is_the_design_catalogue():
-    sim = pw.demo_study(n_subjects=3, n_sessions=4)
-    a = pw.available_analyses(sim.study)
+    sim = kr.demo_study(n_subjects=3, n_sessions=4)
+    a = kr.available_analyses(sim.study)
     assert a.equals(design.available(sim.study)) and {"analysis", "ok"} <= set(a.columns)
 
 
 def test_time_axis_is_checked_the_same_way_everywhere():
-    study = pw.demo_study(n_subjects=4, n_sessions=8).study
+    study = kr.demo_study(n_subjects=4, n_sessions=8).study
     msg = "time must be 'order' or 'start'"
     with pytest.raises(ValueError, match=msg):
         check_time_axis("days")
@@ -82,7 +82,7 @@ def test_one_feature_must_resolve_uniquely_filters_take_all():
     rng = np.random.default_rng(0)
     feats = pd.DataFrame([{"subject": "a", "session": str(k), "modality": m, "measure": "stress",
                            "value": rng.normal()} for k in range(1, 7) for m in ("ema", "wristband")])
-    st = pw.Study(sessions=sessions, features=feats)
+    st = kr.Study(sessions=sessions, features=feats)
     assert {"ema:stress", "wristband:stress"} <= set(st.wide(measures=["stress"]))          # a filter keeps both
     with pytest.raises(ValueError, match="ambiguous"):
         longitudinal.feature_wide(st, "stress")                                             # one feature: say which

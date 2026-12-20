@@ -8,7 +8,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).parent))
 from helpers_intervention import make_study  # noqa: E402
 
-from precisionwear.intervention import TimeConfoundWarning, hedges_g, phase_effects  # noqa: E402
+from karun.intervention import TimeConfoundWarning, hedges_g, phase_effects  # noqa: E402
 
 
 def test_hedges_g_matches_formula():

@@ -1,4 +1,4 @@
-# E17 reference fits: the same synthetic data sets as precisionwear, fitted by
+# E17 reference fits: the same synthetic data sets as karun, fitted by
 # established R implementations. Called by e17_r_agreement.py as
 #   Rscript e17_reference.R <data_dir> <out_csv>
 # Every data set is <case>_<rep>.csv in <data_dir>; the output is a long table
@@ -100,7 +100,7 @@ for (f in sort(list.files(data_dir, pattern = "\\.csv$", full.names = TRUE))) {
     }
 
   } else if (case == "mlvar") {
-    # the design precisionwear builds: lagged predictors centred on the person mean
+    # the design karun builds: lagged predictors centred on the person mean
     for (i in 1:2) {
       d$yy <- d[[paste0("y", i)]]
       for (cor in c("correlated", "independent")) {

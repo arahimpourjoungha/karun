@@ -2,8 +2,8 @@ import numpy as np
 import pytest
 
 from helpers_longitudinal import MAP_KEY, feature_study, map_study
-from precisionwear.design import DesignError
-from precisionwear.longitudinal import gtheory
+from karun.design import DesignError
+from karun.longitudinal import gtheory
 
 N_SUBJ, N_SESS, N_EL = 6, 10, 20
 

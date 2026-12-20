@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-import precisionwear as pw
+import karun as kr
 
 _EXAMPLE = Path(__file__).resolve().parents[1] / "examples" / "end_to_end.py"
 
@@ -27,11 +27,11 @@ def _load():
 def e2e(tmp_path_factory):
     ex = _load()
     cfg = ex.config(4, 10, tasks=("NBack",), seed=7)
-    sim = pw.simulate_study(cfg)
+    sim = kr.simulate_study(cfg)
     root = tmp_path_factory.mktemp("raw")
     ex.write(sim, root, eeg_seconds=30.0)
     with warnings.catch_warnings():
-        warnings.simplefilter("ignore", pw.PrecisionwearWarning)
+        warnings.simplefilter("ignore", kr.KarunWarning)
         rebuilt = ex.rebuild(root, fnirs_options={"qc": False, "glm_options": {"method": "ar"}})
         res = ex.analyse(rebuilt.study, n_perm=200)
     return ex, sim, rebuilt, res, ex.compare(res, rebuilt.study, sim)
@@ -68,7 +68,7 @@ def test_design_gate_follows_the_design(e2e):
     assert ok["coupling"] and ok["fingerprint"] and ok["change_detection"]
     assert not ok["coupling_between"]                                       # 4 people cannot give it
     assert np.isnan(res["coupling"].table["beta_between"]).all()
-    assert pw.available_analyses(rebuilt.study).equals(res["available"])
+    assert kr.available_analyses(rebuilt.study).equals(res["available"])
 
 
 def test_recovered_quantities_match_truth(e2e):

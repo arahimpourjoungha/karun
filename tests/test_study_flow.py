@@ -4,7 +4,7 @@ import pandas as pd
 import pytest
 
 from helpers_intervention import make_study
-from precisionwear.design import study_flow
+from karun.design import study_flow
 
 
 @pytest.fixture

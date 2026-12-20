@@ -2,9 +2,9 @@
 
 Design
 ------
-Demo-preset studies (:func:`precisionwear.simulate.demo_config`, 8 people x 12
+Demo-preset studies (:func:`karun.simulate.demo_config`, 8 people x 12
 sessions, wristband minute data on session days) are aligned with
-:func:`precisionwear.align.align` under each measure's correct rule and under
+:func:`karun.align.align` under each measure's correct rule and under
 the plausible wrong ones, chiefly *one window for everything* (the two-hour
 pre-session window) and *one statistic for everything* (a mean):
 
@@ -63,8 +63,8 @@ RULES = {
 
 
 def one(seed: int) -> tuple[list[dict], pd.DataFrame]:
-    from precisionwear.align import align
-    from precisionwear.simulate import demo_config, simulate_study
+    from karun.align import align
+    from karun.simulate import demo_config, simulate_study
     cfg = demo_config(n_subjects=8, n_sessions=12, tasks=("NBack",), seed=seed)
     cfg.brain.eeg = False
     sim = simulate_study(cfg)

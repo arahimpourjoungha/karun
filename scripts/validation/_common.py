@@ -37,7 +37,7 @@ for _p in (ROOT / "tests", ROOT / "examples", ROOT / "scripts", Path(__file__).r
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
-from precisionwear.viz import style  # noqa: E402
+from karun.viz import style  # noqa: E402
 
 
 @dataclass
@@ -174,7 +174,7 @@ def summarise(df: pd.DataFrame, by: Sequence[str], value: str, kind: str = "mean
 
 def subset_sessions(study, keep: pd.DataFrame):
     """A copy of ``study`` restricted to the (subject, session) pairs in ``keep``."""
-    from precisionwear import Study
+    from karun import Study
     key = set(zip(keep["subject"].astype(str), keep["session"].astype(str)))
 
     def sel(df):
@@ -196,11 +196,11 @@ def brain_study(n_subjects: int, n_sessions: int, seed: int, activation=None, *,
                 groups: dict | None = None, **design):
     """A null-preset simulated study with one task, no minute-level wristband data and the given activation maps.
 
-    ``activation`` is a :class:`~precisionwear.simulate.MapEffects` for
+    ``activation`` is a :class:`~karun.simulate.MapEffects` for
     :data:`ACTIVATION` (default: the null preset's). Other keywords are
-    :class:`~precisionwear.simulate.DesignConfig` fields.
+    :class:`~karun.simulate.DesignConfig` fields.
     """
-    from precisionwear.simulate import null_config, simulate_study
+    from karun.simulate import null_config, simulate_study
     cfg = null_config(n_subjects=n_subjects, n_sessions=n_sessions, tasks=("NBack",), minute_coverage="none",
                       groups=groups or {"control": 1.0}, seed=seed, **design)
     cfg.brain.eeg = eeg

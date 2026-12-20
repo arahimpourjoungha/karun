@@ -6,8 +6,8 @@ import pandas as pd
 import pytest
 from wnirs.analysis import SessionMeasure, gtheory, reliability
 
-from precisionwear import Study
-from precisionwear.eeg import (BANDS, MEASURES, SkippedRecordingWarning, VolumeConductionWarning, connectivity_maps,
+from karun import Study
+from karun.eeg import (BANDS, MEASURES, SkippedRecordingWarning, VolumeConductionWarning, connectivity_maps,
                                eeg_study)
 from helpers_eeg import CAP12, cohort
 

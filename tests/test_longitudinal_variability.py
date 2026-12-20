@@ -2,8 +2,8 @@ import numpy as np
 import pytest
 
 from helpers_longitudinal import feature_study, two_level
-from precisionwear.design import DesignError
-from precisionwear.longitudinal import ORDER_BEARING, ORDER_FREE, SessionGapWarning, iv_metrics, state_trait
+from karun.design import DesignError
+from karun.longitudinal import ORDER_BEARING, ORDER_FREE, SessionGapWarning, iv_metrics, state_trait
 
 
 def test_order_free_metrics_ignore_order_and_order_bearing_ones_do_not():

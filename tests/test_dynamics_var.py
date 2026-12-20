@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 from helpers_dynamics import A3, mask, simulate_var
 
-from precisionwear.dynamics import (DynamicsError, InsufficientDataError, SmallSampleWarning, UnstableVARWarning,
+from karun.dynamics import (DynamicsError, InsufficientDataError, SmallSampleWarning, UnstableVARWarning,
                                     bootstrap_var, fit_var, granger_tests, impulse_response, select_order)
 
 NULL = np.diag([0.5, 0.3, 0.4])

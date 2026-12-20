@@ -1,11 +1,11 @@
-"""Simulation-based power and design planning (precisionwear.planning)."""
+"""Simulation-based power and design planning (karun.planning)."""
 import numpy as np
 import pandas as pd
 import pytest
 
-from precisionwear import planning as pl
-from precisionwear.planning.adapters import Adapter, Estimate, summary_statistics
-from precisionwear.simulate.study import FNIRS_ACTIVATION
+from karun import planning as pl
+from karun.planning.adapters import Adapter, Estimate, summary_statistics
+from karun.simulate.study import FNIRS_ACTIVATION
 
 KEY = ("fnirs", "NBack", FNIRS_ACTIVATION)
 

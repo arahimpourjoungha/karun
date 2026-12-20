@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 from helpers_dynamics import A3, simulate_panel
 
-from precisionwear.dynamics import DataWarning, InsufficientDataError, SmallSampleWarning, fit_mlvar, fit_var
+from karun.dynamics import DataWarning, InsufficientDataError, SmallSampleWarning, fit_mlvar, fit_var
 
 
 @pytest.fixture(scope="module")

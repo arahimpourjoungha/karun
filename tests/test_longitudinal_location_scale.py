@@ -7,9 +7,9 @@ import pytest
 from scipy import integrate, stats
 
 from helpers_longitudinal import feature_study
-from precisionwear.design import DesignError, DesignOverrideWarning, check
-from precisionwear.longitudinal import fit_heteroscedastic, fit_mels, location_scale
-from precisionwear.longitudinal.location_scale import _MELS, _Panel, chi_bar_square_p, scale_lr_test
+from karun.design import DesignError, DesignOverrideWarning, check
+from karun.longitudinal import fit_heteroscedastic, fit_mels, location_scale
+from karun.longitudinal.location_scale import _MELS, _Panel, chi_bar_square_p, scale_lr_test
 
 
 def mels_data(G: int, S: int, seed: int, *, a_t: float = -0.6, b_t: float = 0.5, a_x: float = 0.0,

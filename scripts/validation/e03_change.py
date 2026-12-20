@@ -5,7 +5,7 @@ Design
 Simulated studies of 12 people (the simulator's fNIRS activation maps, 31
 channels; null preset variance components, so one channel's within-person
 session-to-session SD is sqrt(0.25 + 1) = 1.12) analysed with
-:func:`~precisionwear.longitudinal.change_detection` (``n_perm`` label
+:func:`~karun.longitudinal.change_detection` (``n_perm`` label
 permutations, ``min_shift = 3``, order axis). The unit is a person x channel
 series; rates are averaged within person first and their 95% intervals are
 t intervals over people, because the channels of one person share the
@@ -50,8 +50,8 @@ N_PERM = 500
 
 
 def one(arg) -> tuple[pd.DataFrame, pd.DataFrame]:
-    from precisionwear.longitudinal import change_detection
-    from precisionwear.simulate import MapEffects
+    from karun.longitudinal import change_detection
+    from karun.simulate import MapEffects
     scenario, n_sessions, size, seed = arg
     fx = MapEffects(responsive=("dlPFC",))
     if scenario == "step":

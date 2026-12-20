@@ -1,15 +1,20 @@
-# precisionwear
+# karun
 
-[![tests](https://github.com/arahimpourjoungha/precisionwear/actions/workflows/tests.yml/badge.svg)](https://github.com/arahimpourjoungha/precisionwear/actions/workflows/tests.yml)
+[![tests](https://github.com/arahimpourjoungha/karun/actions/workflows/tests.yml/badge.svg)](https://github.com/arahimpourjoungha/karun/actions/workflows/tests.yml)
 
 **Dense-sampled, multimodal, longitudinal analysis of wearable data.**
 
-`precisionwear` is a Python toolbox for studies that measure the *same people
+`karun` is a Python toolbox for studies that measure the *same people
 many times* with several wearables at once: wristband biosensors, ecological
 momentary assessment (EMA), wearable fNIRS and EEG. It brings every stream onto
 one per-session time base, then analyses it with methods built for
 many-session, single-person data. Every method is validated against planted
 ground truth in a built-in simulator.
+
+The name comes from the Karun river, which rises in the Bakhtiari Zagros of
+Iran and gathers many streams into one; it also reads as a *kit for analysing
+repeated multimodal N-of-1 data*. Up to version 0.3.2 the package was called
+`precisionwear`.
 
 ```
  wristband CSV ─┐              ┌─ features: one value per person × session × measure
@@ -38,7 +43,7 @@ standard tools give misleading answers when applied to it:
 
 - **Reliability statistics treat change as error.** A measure that tracks real
   week-to-week change looks *unreliable* by test–retest standards.
-  `precisionwear` uses generalizability theory to estimate the reliability of
+  `karun` uses generalizability theory to estimate the reliability of
   within-person change (R_c) and of between-person differences (R_1F)
   separately.
 - **Within- and between-person effects can have opposite signs.** A pooled
@@ -68,24 +73,24 @@ standard tools give misleading answers when applied to it:
 `python scripts/validation/run_all.py` reproduces every figure and table in
 `paper/figures/` and `paper/results/` (about 45 min on a laptop; `--quick` takes about 3 min). Selected results:
 
-![reliability](https://raw.githubusercontent.com/arahimpourjoungha/precisionwear/main/paper/figures/e02_reliability.png)
+![reliability](https://raw.githubusercontent.com/arahimpourjoungha/karun/main/paper/figures/e02_reliability.png)
 *G-theory separates a measure that tracks change from a stable trait measure
 (a), recovers planted R_c and R_1F across random designs (b–c), and the session
 planner predicts how many sessions a target reliability needs (h).*
 
-![coupling](https://raw.githubusercontent.com/arahimpourjoungha/precisionwear/main/paper/figures/e05_coupling.png)
+![coupling](https://raw.githubusercontent.com/arahimpourjoungha/karun/main/paper/figures/e05_coupling.png)
 *The pooled slope has the wrong sign in every one of 300 simulated studies.
 Separating within- and between-person effects recovers both correctly (a–b).
 Lagged and phase-moderated coupling are recovered at the right lag and
 strength, at nominal error rates (d–f).*
 
-![intervention](https://raw.githubusercontent.com/arahimpourjoungha/precisionwear/main/paper/figures/e06_intervention.png)
+![intervention](https://raw.githubusercontent.com/arahimpourjoungha/karun/main/paper/figures/e06_intervention.png)
 *Under drift, a naive treatment-vs-baseline test is significant about half the
 time with no effect. Only the stepped-wedge model in a staggered design stays
 valid under curved drift (a–c). Choosing "responsive" features on the same data
 that test them inflates the effect; held-out selection does not (e–f).*
 
-![eeg](https://raw.githubusercontent.com/arahimpourjoungha/precisionwear/main/paper/figures/e08_eeg.png)
+![eeg](https://raw.githubusercontent.com/arahimpourjoungha/karun/main/paper/figures/e08_eeg.png)
 *People whose brains are identical but whose heads differ are "identified" by
 zero-lag EEG connectivity (aec, coh, plv) and not by volume-conduction-robust
 measures (b). With real individual coupling, the robust measures identify
@@ -98,14 +103,14 @@ headroom for forecasting above a person's own AR(1).
 ## Install
 
 ```bash
-pip install precisionwear            # core (brings wnirs from PyPI)
-pip install "precisionwear[ml,gui]"  # plus forecasting models and the browser GUI
+pip install karun            # core (brings wnirs from PyPI)
+pip install "karun[ml,gui]"  # plus forecasting models and the browser GUI
 ```
 
 For development:
 
 ```bash
-git clone https://github.com/arahimpourjoungha/precisionwear.git && cd precisionwear
+git clone https://github.com/arahimpourjoungha/karun.git && cd karun
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[ml,dev,gui]"
 pytest                               # 452 tests
@@ -116,17 +121,17 @@ Python ≥ 3.10.
 ## Quick start
 
 ```python
-import precisionwear as pw
+import karun as kr
 
-sim = pw.simulate_study(pw.simulate.demo_config(n_subjects=8))   # Study + planted truth
+sim = kr.simulate_study(kr.simulate.demo_config(n_subjects=8))   # Study + planted truth
 study = sim.study
 
-from precisionwear import align, longitudinal, coupling, intervention
+from karun import align, longitudinal, coupling, intervention
 
 # streams (wristband, EMA) -> one value per session, with a rule per measure
 align.align(study, rules={"HRV_RMSSD": "previous_night"}, add=True)
 
-pw.available_analyses(study)            # what this design supports, and why not
+kr.available_analyses(study)            # what this design supports, and why not
 
 g = longitudinal.gtheory(study, ("fnirs", "NBack", "hbo_beta/task"))
 g.Rc, g.R1F                             # reliability of change vs of differences
@@ -146,11 +151,11 @@ fNIRS headband recordings and OpenBCI EEG, aligns them, and runs the analyses.
 A browser front end is an optional extra:
 
 ```bash
-pip install "precisionwear[gui]"
-precisionwear gui                 # or: python -m precisionwear.gui
+pip install "karun[gui]"
+karun gui                 # or: python -m karun.gui
 ```
 
-![GUI](https://raw.githubusercontent.com/arahimpourjoungha/precisionwear/main/docs/figures/gui/3_align.png)
+![GUI](https://raw.githubusercontent.com/arahimpourjoungha/karun/main/docs/figures/gui/3_align.png)
 *The Align stage on the simulator demo: a rule per measure, the coverage summary, and a warning that a nightly HRV summary is being read with an hour-scale window. Screenshots are regenerated by `scripts/gui_screenshots.py`.*
 
 It walks a study through six stages in a left rail, each marked done, ready,
@@ -194,7 +199,7 @@ See [docs/gui.md](docs/gui.md).
 | `simulate` | generative multimodal study with planted ground truth, presets (null, demo, confounded, staggered), raw-file writers |
 | `missing` | missingness diagnostics (does missingness depend on time, phase or the previous state?), compliance, delta-adjusted multiple imputation for MNAR sensitivity analysis |
 | `planning` | simulation-based power, false-positive rate, bias, coverage and refusal rate per design; minimum-design search; power curves |
-| `gui` | the optional browser front end (`precisionwear gui`); its pipeline logic is importable without streamlit |
+| `gui` | the optional browser front end (`karun gui`); its pipeline logic is importable without streamlit |
 
 **A note on wristband presets:** the brand presets map vendor column names to
 canonical measures. None has been verified against a real export from that

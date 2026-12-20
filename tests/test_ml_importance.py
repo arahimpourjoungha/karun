@@ -4,7 +4,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from precisionwear.ml import (PooledLinear, daily_panel, evaluate, make_dataset, modality_ablation,
+from karun.ml import (PooledLinear, daily_panel, evaluate, make_dataset, modality_ablation,
                               permutation_importance)
 
 from helpers_ml import ar1_study

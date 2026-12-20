@@ -5,8 +5,8 @@ import pandas as pd
 import pytest
 
 from helpers_longitudinal import feature_study, map_study, sessions_table
-from precisionwear import Study
-from precisionwear.design import (CATALOGUE, DataShape, DesignError, DesignOverrideWarning, Requirement,
+from karun import Study
+from karun.design import (CATALOGUE, DataShape, DesignError, DesignOverrideWarning, Requirement,
                                   available, check, infer_design, register, require, shape_of)
 
 
@@ -135,7 +135,7 @@ def test_shape_from_table_is_what_the_gate_counts():
 
 def test_two_session_test_retest_supports_fingerprint_and_icc():
     """A conventional test-retest study (classed `group`) gets the analyses that need only repetition."""
-    from precisionwear.design import check
+    from karun.design import check
     two = _study(6, 2)
     assert infer_design(two).id == "group"
     assert check(two, "fingerprint") and check(two, "icc_curve")

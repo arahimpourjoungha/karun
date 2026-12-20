@@ -3,8 +3,8 @@ import pytest
 from wnirs.analysis import rmcorr
 
 from helpers_longitudinal import feature_study
-from precisionwear.coupling import coupling, person_correlations, rm_correlation
-from precisionwear.design import DesignError
+from karun.coupling import coupling, person_correlations, rm_correlation
+from karun.design import DesignError
 
 
 def simpson(rng, n_subj=12, n_sess=15, within=0.5, between=-1.0, slope_sd=0.0):

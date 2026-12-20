@@ -20,7 +20,7 @@ session drawn uniformly from 8..22; ``y = u + d treated + e``, d = 0 (null) or
 0.5 (effect); no drift, so the model ``y ~ treated + (1 | subject)`` is
 correctly specified for the mean.
 
-Every data set is fitted by :func:`~precisionwear.longitudinal.fit_named` three
+Every data set is fitted by :func:`~karun.longitudinal.fit_named` three
 ways: independent residuals (``iid``, the package default), discrete AR(1) on
 the session position (``ar1``, ignores the gaps) and continuous-time AR(1) on
 elapsed days (``car1``, the true structure), all by REML with the package's
@@ -88,7 +88,7 @@ def panel(rng: np.random.Generator, rho: float, analysis: str, effect: float) ->
 
 
 def one(arg) -> list[dict]:
-    from precisionwear.longitudinal import fit_named
+    from karun.longitudinal import fit_named
     analysis, scenario, rho, seed = arg
     rng = np.random.default_rng(seed)
     effect = EFFECTS[analysis] if scenario == "effect" else 0.0

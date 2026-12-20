@@ -2,8 +2,8 @@ import numpy as np
 import pytest
 
 from helpers_longitudinal import feature_study
-from precisionwear.design import DesignError, DesignOverrideWarning
-from precisionwear.longitudinal import growth_curve
+from karun.design import DesignError, DesignOverrideWarning
+from karun.longitudinal import growth_curve
 
 
 def _growth(rng, n_subj, n_sess, slope, slope_sd, *, arm_shift=None, curve=0.0):

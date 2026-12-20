@@ -3,8 +3,8 @@ from __future__ import annotations
 
 import numpy as np
 
-from precisionwear.eeg import EEGRecording, get_montage
-from precisionwear.eeg.synthetic import (pink_noise, random_head, simulate_recording, simulate_sources,
+from karun.eeg import EEGRecording, get_montage
+from karun.eeg.synthetic import (pink_noise, random_head, simulate_recording, simulate_sources,
                                          template_sources)
 
 CAP12 = ["Fp1", "Fp2", "F3", "F4", "C3", "C4", "P3", "P4", "O1", "O2", "T7", "T8"]
@@ -13,7 +13,7 @@ CAP12 = ["Fp1", "Fp2", "F3", "F4", "C3", "C4", "P3", "P4", "O1", "O2", "T7", "T8
 def single_channel(fs: float = 250.0, duration: float = 120.0, *, exponent: float = 1.5, alpha_hz: float | None = 10.0,
                    alpha_amp: float = 1.5, rng: int = 0) -> EEGRecording:
     """One channel of 1/f activity, optionally with an alpha oscillator, in microvolts."""
-    from precisionwear.eeg.synthetic import oscillation
+    from karun.eeg.synthetic import oscillation
     g = np.random.default_rng(rng)
     n = int(fs * duration)
     x = pink_noise(n, exponent, g)[:, 0]

@@ -3,8 +3,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from precisionwear import Study
-from precisionwear.intervention import CeilingWarning, ddm_features
+from karun import Study
+from karun.intervention import CeilingWarning, ddm_features
 
 
 def _diffusion_trials(v, a, ter, n, rng, s=0.1, dt=1e-3):

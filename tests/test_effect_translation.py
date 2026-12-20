@@ -4,7 +4,7 @@ import pytest
 from scipy import stats
 
 from helpers_intervention import make_study
-from precisionwear.intervention import (auc_mann_whitney, auc_to_d, auc_to_srd, d_to_auc, d_to_nnt,
+from karun.intervention import (auc_mann_whitney, auc_to_d, auc_to_srd, d_to_auc, d_to_nnt,
                                         effect_translation, interpret_effect, phase_effects, srd_to_nnt)
 
 

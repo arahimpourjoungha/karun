@@ -3,7 +3,7 @@
 Design
 ------
 (a-b) Per-person segmented regression
-(:func:`~precisionwear.intervention.segmented_regression`). Series of
+(:func:`~karun.intervention.segmented_regression`). Series of
 ``n`` = 16 or 32 sessions, switch at the midpoint, AR(1) errors with unit
 marginal variance and ``rho`` in {0, 0.3, 0.6}. Null scenario: no level or
 slope change (false-positive rate of each, two-sided alpha = .05). Effect
@@ -12,29 +12,29 @@ CI coverage). Standard errors: naive OLS, Newey-West HAC and AR(1) GLS
 integrated over rho (weights from its restricted likelihood). Each replicate
 fits all three to the same series.
 
-(c) Multilevel ITS (:func:`~precisionwear.intervention.multilevel_its`):
+(c) Multilevel ITS (:func:`~karun.intervention.multilevel_its`):
 8 people x 20 sessions, staggered switches (sessions 7-13), per-person
 level change 0.5 (SD 0.2 between people), no slope change, AR(1) errors
 with rho = 0.5. Residuals modelled as independent ("iid") or AR(1) through
-:func:`~precisionwear.longitudinal.fit_named`; FPR of the slope change and
+:func:`~karun.longitudinal.fit_named`; FPR of the slope change and
 coverage of the level change.
 
-(d) Effect-size translation (:mod:`precisionwear.intervention.clinical`).
+(d) Effect-size translation (:mod:`karun.intervention.clinical`).
 For d in 0..2, 20 000 draws per group: Mann-Whitney AUC of normal data
 against ``Phi(d / sqrt 2)`` (Kraemer & Kupfer 2006), and of log-normal
 data with the same d (where the formula need not hold). Coverage of the
 percentile-bootstrap Mann-Whitney AUC interval
-(:func:`~precisionwear.intervention.effect_translation`) for the true AUC
+(:func:`~karun.intervention.effect_translation`) for the true AUC
 at 10 vs 10 and 20 vs 20 observations.
 
-(e) MNAR diagnostic (:func:`~precisionwear.missing.missingness_diagnostics`).
+(e) MNAR diagnostic (:func:`~karun.missing.missingness_diagnostics`).
 Simulator null preset, 12 people x 12 sessions, EMA compliance 0.75, the
 ``stressed`` item; ``EMAConfig.mnar`` in {0, -0.5, -1.0} (log-odds of
 answering per within-person SD of the day's stress). Rejection rate of the
 joint MCAR test and of the previous-value term: the FPR at mnar = 0, the
 power otherwise.
 
-(f) Tipping point (:func:`~precisionwear.missing.delta_adjusted_mi`).
+(f) Tipping point (:func:`~karun.missing.delta_adjusted_mi`).
 The same study with mnar = -1.0, simulated twice with the same seed: once
 with missing prompts, once with every prompt answered (the latent states
 and item responses are identical, so the second is the complete data).
@@ -90,7 +90,7 @@ def ar_noise(n: int, rho: float, rng: np.random.Generator) -> np.ndarray:
 
 
 def its_rep(arg) -> list[dict]:
-    from precisionwear.intervention import segmented_regression
+    from karun.intervention import segmented_regression
     n, rho, scenario, seed = arg
     rng = np.random.default_rng(seed)
     t = np.arange(n, dtype=float)
@@ -123,7 +123,7 @@ def its_summary(T: pd.DataFrame) -> pd.DataFrame:
 
 
 def its_study(seed: int, n_subjects: int = 8, n_sessions: int = 20, rho: float = 0.5):
-    from precisionwear import Study
+    from karun import Study
     rng = np.random.default_rng(seed)
     switches = np.round(np.linspace(6, 12, n_subjects)).astype(int)
     sess, feats = [], []
@@ -142,7 +142,7 @@ def its_study(seed: int, n_subjects: int = 8, n_sessions: int = 20, rho: float =
 
 
 def multilevel_rep(seed: int) -> list[dict]:
-    from precisionwear.intervention import multilevel_its
+    from karun.intervention import multilevel_its
     st = its_study(seed)
     rows = []
     for res in ("iid", "ar1"):
@@ -157,7 +157,7 @@ def multilevel_rep(seed: int) -> list[dict]:
 
 
 def translation(arg) -> tuple[pd.DataFrame, pd.DataFrame]:
-    from precisionwear.intervention import auc_mann_whitney, d_to_auc, d_to_nnt, effect_translation
+    from karun.intervention import auc_mann_whitney, d_to_auc, d_to_nnt, effect_translation
     seed, reps = arg
     rng = np.random.default_rng(seed)
     rows = []
@@ -185,7 +185,7 @@ def translation(arg) -> tuple[pd.DataFrame, pd.DataFrame]:
 
 
 def ema_sim(mnar: float, seed: int, compliance: float = 0.75):
-    from precisionwear.simulate import null_config, simulate_study
+    from karun.simulate import null_config, simulate_study
     cfg = null_config(n_subjects=12, n_sessions=12, minute_coverage="none", tasks=("NBack",), seed=seed)
     cfg.brain.fnirs = cfg.brain.eeg = False
     cfg.ema.mnar, cfg.ema.compliance, cfg.ema.item_skip = mnar, compliance, 0.0
@@ -193,12 +193,12 @@ def ema_sim(mnar: float, seed: int, compliance: float = 0.75):
 
 
 def ema_occasions(sim):
-    from precisionwear.missing import attach_phase, prompt_occasions
+    from karun.missing import attach_phase, prompt_occasions
     return attach_phase(prompt_occasions(sim.truth.ema_prompts, ["stressed"]), sim.study)
 
 
 def diagnostic_rep(arg) -> dict:
-    from precisionwear.missing import missingness_diagnostics
+    from karun.missing import missingness_diagnostics
     mnar, seed = arg
     D = missingness_diagnostics(ema_occasions(ema_sim(mnar, seed)))
     pv = D.pooled.set_index("term").loc["previous_value"]
@@ -216,7 +216,7 @@ DELTAS = tuple(np.round(np.arange(0, 2.51, 0.25), 2))
 
 
 def tipping_rep(arg) -> tuple[list[dict], dict | None]:
-    from precisionwear.missing import delta_adjusted_mi, impute_mar
+    from karun.missing import delta_adjusted_mi, impute_mar
     seed, max_persons = arg
     obs = ema_occasions(ema_sim(-1.0, seed))
     obs["day"] = pd.to_datetime(obs["time"]).dt.normalize()
@@ -358,7 +358,7 @@ def plot(ctx, S, ML, TR, DG, example) -> None:
     ax.set(ylim=(0, 1), title="Multilevel ITS, rho = 0.5")
     ax.legend()
     ax = axes[3]
-    from precisionwear.intervention import d_to_auc
+    from karun.intervention import d_to_auc
     dd = np.linspace(0, 2, 100)
     ax.plot(dd, d_to_auc(dd), color=style.TRUTH, ls="--", lw=0.8, label="Phi(d / sqrt 2)")
     for k, dist in enumerate(("normal", "lognormal")):

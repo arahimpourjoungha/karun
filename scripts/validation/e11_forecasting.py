@@ -4,13 +4,13 @@ Design
 ------
 The forecasting validation of ``scripts/ml_validate.py`` (its ``run`` and
 ``leakage_demo``), repeated over seeds in parallel. Each study is simulated
-with :func:`~precisionwear.simulate.demo_study` (VAR state dynamics with
+with :func:`~karun.simulate.demo_study` (VAR state dynamics with
 cross-lags, wristband couplings, treatment) or
-:func:`~precisionwear.simulate.null_study` (only each state's own
+:func:`~karun.simulate.null_study` (only each state's own
 autoregression), 16 people x 30 sessions with minute-level wristband data on
 every day. The target is tomorrow's EMA mood composite (happy - sad) built
-by :func:`precisionwear.ml.daily_panel`; predictors are lags 1-2 of every
-modality (:func:`precisionwear.ml.make_dataset`).
+by :func:`karun.ml.daily_panel`; predictors are lags 1-2 of every
+modality (:func:`karun.ml.make_dataset`).
 
 Models: the *oracle* (person-specific linear model on the true conditional
 expectation of tomorrow's latent state, the planted ceiling), idiographic
@@ -18,14 +18,14 @@ history-only and elastic-net models (``within`` protocol), pooled ridge on
 all modalities and on daily modalities only, gradient boosting and the
 sequence network (``loso`` and ``hybrid``). Skill is ``1 - MSE / MSE_baseline``
 against persistence, the person's running mean and the person's running
-AR(1), averaged over subjects (:func:`precisionwear.ml.benchmark`); uncertainty
+AR(1), averaged over subjects (:func:`karun.ml.benchmark`); uncertainty
 is the t interval over seeds.
 
 Attribution: refit-based modality ablation (drop one modality; add one to
 history only) and within-person permutation importance of the pooled ridge
 model, demo versus null. Leakage: a same-day copy of the target must be
 refused; a noisy copy disguised as a lag-1 wristband feature must be flagged
-by :func:`precisionwear.ml.audit_leakage`, and it beats the oracle (which is
+by :func:`karun.ml.audit_leakage`, and it beats the oracle (which is
 impossible without leakage).
 """
 from __future__ import annotations

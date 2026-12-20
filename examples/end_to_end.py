@@ -28,9 +28,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-import precisionwear as pw
-from precisionwear import align, coupling, design, dynamics, eeg, fnirs, intervention, io, longitudinal
-from precisionwear.simulate import MapTruth, SimulatedStudy, StudyConfig, demo_config, fnirs_channels, simulate_study
+import karun as kr
+from karun import align, coupling, design, dynamics, eeg, fnirs, intervention, io, longitudinal
+from karun.simulate import MapTruth, SimulatedStudy, StudyConfig, demo_config, fnirs_channels, simulate_study
 
 # ---- what the study team knows besides the files ------------------------------------------------------------
 
@@ -80,7 +80,7 @@ def write(sim: SimulatedStudy, folder: Path, *, eeg_seconds: float = 30.0) -> pd
 
 @dataclass
 class Rebuilt:
-    study: pw.Study
+    study: kr.Study
     fnirs_log: pd.DataFrame
     alignment: align.Alignment
     eeg_files: pd.DataFrame = field(default_factory=pd.DataFrame)
@@ -89,12 +89,12 @@ class Rebuilt:
 def rebuild(folder: Path, *, fnirs_options: dict | None = None) -> Rebuilt:
     """A Study from the files under ``folder`` and nothing else.
 
-    ``fnirs_options`` go to :func:`precisionwear.fnirs.process_recordings`
+    ``fnirs_options`` go to :func:`karun.fnirs.process_recordings`
     (e.g. ``{"qc": False, "glm_options": {"method": "ar"}}`` for a quick run).
     """
     folder = Path(folder)
     with warnings.catch_warnings():
-        warnings.simplefilter("ignore", pw.PrecisionwearWarning)
+        warnings.simplefilter("ignore", kr.KarunWarning)
         # fNIRS first: its recordings carry subject, session label, task and clock time, so they define the
         # sessions table every other stream is aligned to
         sensors = sorted(folder.glob("*/Tablet_backup/*_SensorData_*.csv"))
@@ -150,10 +150,10 @@ def read_eeg(folder: Path, sessions: pd.DataFrame, *, tolerance: str = "1min"
 
 # ---- 3. analyses -------------------------------------------------------------------------------------------
 
-def analyse(study: pw.Study, *, task: str = "NBack", region: str = "vlPFC", n_perm: int = 500,
+def analyse(study: kr.Study, *, task: str = "NBack", region: str = "vlPFC", n_perm: int = 500,
             rng: int = 0) -> dict:
     """Every analysis the study supports, gated by its design; refusals are recorded, not raised."""
-    out: dict = {"design": design.infer_design(study), "available": pw.available_analyses(study)}
+    out: dict = {"design": design.infer_design(study), "available": kr.available_analyses(study)}
     y = f"fnirs:{ACTIVATION}/{region}"
     maps = {"fnirs": ("fnirs", task, ACTIVATION), "eeg": ("eeg", task, eeg.power_map_name("alpha"))}
 
@@ -176,7 +176,7 @@ def analyse(study: pw.Study, *, task: str = "NBack", region: str = "vlPFC", n_pe
 
     daily = dynamics.daily_table(study, measures=list(DAILY), include_features=False)
     with warnings.catch_warnings():
-        warnings.simplefilter("ignore", pw.PrecisionwearWarning)
+        warnings.simplefilter("ignore", kr.KarunWarning)
         panel = dynamics.make_panel(daily, list(DAILY), time="day", standardise=True, min_pairs=15)
         out["var"] = {p.subject: dynamics.fit_var(p) for p in panel}
     return out
@@ -192,7 +192,7 @@ def _gated(fn, *args, **kwargs):
 
 # ---- 4. recovered versus planted ---------------------------------------------------------------------------
 
-def calibration(study: pw.Study, sim: SimulatedStudy, key: tuple[str, str, str]) -> tuple[float, float]:
+def calibration(study: kr.Study, sim: SimulatedStudy, key: tuple[str, str, str]) -> tuple[float, float]:
     """Slope and correlation of the maps rebuilt from raw files on the planted maps they encode."""
     planted = {(m.subject, m.session): m.measure for m in sim.study.maps[key]}
     pairs = [(planted[(m.subject, m.session)], m.measure) for m in study.maps[key] if (m.subject, m.session) in planted]
@@ -219,7 +219,7 @@ def realised_treatment(mt: MapTruth, visits: pd.DataFrame) -> float:
     return float(s[s["phase"] == "treatment"].groupby("subject")["intervention"].mean().mean())
 
 
-def compare(res: dict, study: pw.Study, sim: SimulatedStudy, *, task: str = "NBack") -> pd.DataFrame:
+def compare(res: dict, study: kr.Study, sim: SimulatedStudy, *, task: str = "NBack") -> pd.DataFrame:
     """One row per checked quantity: what was recovered, what was planted, and whether they agree."""
     truth, rows = sim.truth, []
 

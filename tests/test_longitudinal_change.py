@@ -3,10 +3,10 @@ import pandas as pd
 import pytest
 
 from helpers_longitudinal import MAP_KEY, feature_study, map_study
-from precisionwear import Study
-from precisionwear.design import DesignError
-from precisionwear.longitudinal import change_detection
-from precisionwear.longitudinal.change import bic_models
+from karun import Study
+from karun.design import DesignError
+from karun.longitudinal import change_detection
+from karun.longitudinal.change import bic_models
 
 
 def test_false_positive_rate_is_nominal_on_noise():

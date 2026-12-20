@@ -48,7 +48,7 @@ def map_pairs(study, sim, key, n: int = 4000, seed: int = 0) -> pd.DataFrame:
 
 def run(ctx: C.Context) -> dict:
     import end_to_end as e2e
-    from precisionwear.simulate import simulate_study
+    from karun.simulate import simulate_study
     n_sub, n_ses = (4, 8) if ctx.quick else (10, 12)
     cfg = e2e.config(n_sub, n_ses)
     opts = {"qc": False, "glm_options": {"method": "ar"}} if ctx.quick else None
@@ -59,7 +59,7 @@ def run(ctx: C.Context) -> dict:
               "e10_checks")
     ctx.table(rebuilt.alignment.summary(), "e10_alignment")
     fkey = ("fnirs", "NBack", e2e.ACTIVATION)
-    from precisionwear.eeg import power_map_name
+    from karun.eeg import power_map_name
     ekey = ("eeg", "NBack", power_map_name("alpha"))
     pairs = {"fNIRS activation (HbO beta)": map_pairs(rebuilt.study, sim, fkey),
              "EEG log10 alpha power": map_pairs(rebuilt.study, sim, ekey)}

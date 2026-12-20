@@ -2,7 +2,7 @@
 
 Design
 ------
-(a) :func:`precisionwear.eeg.volume_conduction_check` over many seeds: each
+(a) :func:`karun.eeg.volume_conduction_check` over many seeds: each
 measure on *pure instantaneous mixing* (one alpha source seen by six
 electrodes, nothing coupled) and on *genuine lagged coupling* (two sources,
 the second receiving the first's alpha 25 ms later). Planted truth:
@@ -13,8 +13,8 @@ connectivity is zero in the first scenario and non-zero in the second.
 (no coupling anywhere); people differ only in their head (leadfield). The
 artefact amplitude threshold is raised to 400 uV for these synthetic data
 (see ``PP``). Alpha
-connectomes for every measure (:func:`precisionwear.eeg.eeg_study`) are
-fingerprinted (:func:`precisionwear.longitudinal.fingerprint`, 500
+connectomes for every measure (:func:`karun.eeg.eeg_study`) are
+fingerprinted (:func:`karun.longitudinal.fingerprint`, 500
 permutations). The planted truth is that there is no individual brain
 connectivity to identify, so accuracy should be at chance (3/31).
 
@@ -49,14 +49,14 @@ for both scenarios alike so that every simulated session is analysed."""
 
 
 def catalogue(seed: int) -> pd.DataFrame:
-    from precisionwear.eeg import volume_conduction_check
+    from karun.eeg import volume_conduction_check
     return volume_conduction_check(rng=seed).assign(seed=seed)
 
 
 def fingerprints(arg) -> list[dict]:
     from helpers_eeg import cohort
-    from precisionwear.eeg import MEASURES, eeg_study
-    from precisionwear.longitudinal import fingerprint
+    from karun.eeg import MEASURES, eeg_study
+    from karun.longitudinal import fingerprint
     scenario, seed = arg
     kw = dict(same_head=True, coupling_per_subject=True) if scenario == "individual coupling" else {}
     with warnings.catch_warnings():
@@ -90,7 +90,7 @@ def run(ctx: C.Context) -> dict:
 
 
 def plot(ctx, K, F) -> None:
-    from precisionwear.eeg import MEASURES
+    from karun.eeg import MEASURES
     order = sorted(MEASURES, key=lambda m: (MEASURES[m].robust, m))
     fig, axes = style.figure(1, 3, height=2.4)
     ax = axes[0]

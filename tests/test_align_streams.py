@@ -7,8 +7,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from precisionwear import Study
-from precisionwear.align import AlignmentWarning, align, default_rule, rule, rule_table
+from karun import Study
+from karun.align import AlignmentWarning, align, default_rule, rule, rule_table
 
 N_SES = 6
 DAY0 = pd.Timestamp("2026-03-02")

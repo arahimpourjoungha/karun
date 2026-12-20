@@ -11,11 +11,11 @@ shape spanning 2.5 units with its minimum at session 11, so that it is not
 symmetric about the switch). Effect 0 (false-positive rate) or 0.5 (bias, coverage, power).
 Estimators:
 
-* naive per person: :func:`~precisionwear.intervention.phase_effects`
+* naive per person: :func:`~karun.intervention.phase_effects`
   (label permutation, ``p_perm``), the treatment - baseline difference;
-* order-adjusted per person: :func:`~precisionwear.intervention.order_adjusted_effects`
+* order-adjusted per person: :func:`~karun.intervention.order_adjusted_effects`
   (linear time covariate);
-* multilevel, linear time: :func:`~precisionwear.intervention.multilevel_phase_effect`
+* multilevel, linear time: :func:`~karun.intervention.multilevel_phase_effect`
   ``time_model='linear'``;
 * multilevel, free time course (stepped-wedge): ``time_model='period'``,
   refused (``UnidentifiedEffectError``) for the blocked design.
@@ -33,13 +33,13 @@ studies give the calibration curve; studies with a planted dlPFC step of 1.0
 
 (e-f) Responsive-feature selection. ``make_study`` with 10 people x 24
 sessions (switch after 12) and 60 features, of which 10 respond by 0.8 (or
-none respond). :func:`~precisionwear.intervention.responsive_features`
+none respond). :func:`~karun.intervention.responsive_features`
 (threshold 0.5 on the difference): per subject and fold the selection-half
 estimate (circular) and the held-out estimate of the chosen set, each against
 the planted mean effect of the features actually chosen (the fold's
 selection is reconstructed with the module's own half-split). The circular
 p value of the set chosen on all sessions (from
-:func:`~precisionwear.intervention.track_features`) is set against the held-out
+:func:`~karun.intervention.track_features`) is set against the held-out
 ``p_heldout`` under the null.
 """
 from __future__ import annotations
@@ -76,7 +76,7 @@ ESTIMATORS = ("naive", "order_adjusted", "multilevel_linear", "multilevel_period
 
 def confound(arg) -> list[dict]:
     from helpers_intervention import make_study
-    from precisionwear.intervention import (UnidentifiedEffectError, multilevel_phase_effect,
+    from karun.intervention import (UnidentifiedEffectError, multilevel_phase_effect,
                                             order_adjusted_effects, phase_effects)
     design, drift, effect, seed = arg
     st = make_study(n_subjects=8, n_sessions=20, switch=DESIGNS[design], n_features=4, effect=effect,
@@ -103,8 +103,8 @@ def confound(arg) -> list[dict]:
 
 
 def early(arg) -> pd.DataFrame:
-    from precisionwear.intervention import early_response
-    from precisionwear.simulate import MapEffects
+    from karun.intervention import early_response
+    from karun.simulate import MapEffects
     scenario, seed = arg
     fx = MapEffects(responsive=("dlPFC",))
     if scenario == "effect":
@@ -119,8 +119,8 @@ def early(arg) -> pd.DataFrame:
 
 def selection(arg) -> tuple[list[dict], list[dict]]:
     from helpers_intervention import make_study
-    from precisionwear.intervention import responsive_features, track_features
-    from precisionwear.intervention.tracking import _halves
+    from karun.intervention import responsive_features, track_features
+    from karun.intervention.tracking import _halves
     scenario, seed = arg
     eff = np.zeros(60)
     if scenario == "effect":

@@ -17,7 +17,7 @@ person, zero on average; G = 8, 20, 50, S = 30) and ``no_scale_re``
 (sd(omega) = 0; G = 8, 20, S = 30, for the random-scale LR test).
 
 Every study is analysed with
-:func:`~precisionwear.longitudinal.location_scale` (mean: treated; scale:
+:func:`~karun.longitudinal.location_scale` (mean: treated; scale:
 treated + trait). With 3 people the gate refuses the random scale; the MELS
 is then forced (``override=True``) to show why, and the default per-person
 fallback is recorded too. Reported against the planted values: a_T, a_x,
@@ -27,11 +27,11 @@ the G - 2 df buys), sd(omega) and corr(v, omega) (median and 5-95% range,
 CI coverage), the per-person REML heteroscedastic test of a_T (single-person
 false-positive rate and coverage), the two-stage summary-statistics test,
 and the LR test of sd(omega) = 0 (chi-bar-square). A standard linear mixed
-model with iid residuals (:func:`~precisionwear.longitudinal.fit_named`) is
+model with iid residuals (:func:`~karun.longitudinal.fit_named`) is
 fitted to the same data: it has one residual variance, so the SD ratio it
 implies between phases is 1 whatever was planted, and its CI for b_T is
 recorded. Finally each person's iSD from
-:func:`~precisionwear.longitudinal.iv_metrics` is correlated with the
+:func:`~karun.longitudinal.iv_metrics` is correlated with the
 empirical-Bayes omega_i, and both with the planted omega_i.
 """
 from __future__ import annotations
@@ -71,7 +71,7 @@ FEATURE = "ema:mood"
 def simulate(G: int, S: int, seed: int, scenario: str):
     """A Study with one feature from the planted MELS, and the planted person effects."""
     from helpers_longitudinal import sessions_table, subject_ids
-    from precisionwear import Study
+    from karun import Study
     rng = np.random.default_rng(seed)
     planted = scenario == "planted"
     s_om = 0.0 if scenario == "no_scale_re" else SD_OM
@@ -99,7 +99,7 @@ def _ci_hit(est, se, df, true) -> bool:
 
 
 def one(arg) -> tuple[list[dict], list[dict]]:
-    from precisionwear.longitudinal import fit_named, iv_metrics, location_scale
+    from karun.longitudinal import fit_named, iv_metrics, location_scale
     scenario, G, S, seed = arg
     study, truth = simulate(G, S, seed, scenario)
     planted = scenario == "planted"
@@ -159,7 +159,7 @@ def _corr(a, b) -> float:
 
 
 def _table(study) -> pd.DataFrame:
-    from precisionwear.longitudinal import long_table
+    from karun.longitudinal import long_table
     T = long_table(study, FEATURE)
     return T.assign(treated=(T["phase"] == "treatment").astype(float))
 

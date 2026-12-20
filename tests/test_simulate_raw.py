@@ -6,9 +6,9 @@ import pandas as pd
 import pytest
 from scipy.signal import welch
 
-from precisionwear.simulate import DesignConfig, StudyConfig, simulate_study
-from precisionwear.simulate.fnirs_raw import DARK, task_regressor
-from precisionwear.simulate.raw import BAND_EDGES
+from karun.simulate import DesignConfig, StudyConfig, simulate_study
+from karun.simulate.fnirs_raw import DARK, task_regressor
+from karun.simulate.raw import BAND_EDGES
 
 
 @pytest.fixture(scope="module")
@@ -140,9 +140,9 @@ def test_openbci_text_parses_with_pandas(written):
 
 
 def test_openbci_roundtrip_through_eeg_reader(written):
-    eeg = pytest.importorskip("precisionwear.eeg")
+    eeg = pytest.importorskip("karun.eeg")
     if not hasattr(eeg, "read_openbci"):
-        pytest.skip("precisionwear.eeg.read_openbci not available")
+        pytest.skip("karun.eeg.read_openbci not available")
     sim, _, man = written
     for r in man[man["modality"] == "eeg"].itertuples():
         rec = eeg.read_openbci(r.path)
@@ -155,9 +155,9 @@ def test_openbci_roundtrip_through_eeg_reader(written):
 
 
 def test_wristband_roundtrip_through_io_reader(written):
-    io = pytest.importorskip("precisionwear.io")
+    io = pytest.importorskip("karun.io")
     if not hasattr(io, "read_wristband"):
-        pytest.skip("precisionwear.io.read_wristband not available")
+        pytest.skip("karun.io.read_wristband not available")
     sim, root, _ = written
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
@@ -168,9 +168,9 @@ def test_wristband_roundtrip_through_io_reader(written):
 
 
 def test_ema_roundtrip_through_io_reader(written):
-    io = pytest.importorskip("precisionwear.io")
+    io = pytest.importorskip("karun.io")
     if not hasattr(io, "read_ema"):
-        pytest.skip("precisionwear.io.read_ema not available")
+        pytest.skip("karun.io.read_ema not available")
     sim, root, _ = written
     for sid in ("1001", "1002", "1003"):
         with warnings.catch_warnings():

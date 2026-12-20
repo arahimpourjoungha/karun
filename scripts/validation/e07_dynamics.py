@@ -7,20 +7,20 @@ Series come from :func:`helpers_dynamics.simulate_var` and
 
 (a, b) One person, the three-variable chain ``A3`` (autoregressions 0.4,
 0.3, 0.2; cross-lags 0.3 and -0.3; four zero edges), T = 20-200 steps.
-:func:`~precisionwear.dynamics.fit_var`: RMSE of the nine coefficients and
+:func:`~karun.dynamics.fit_var`: RMSE of the nine coefficients and
 the mean autoregressive bias against the Kendall approximation
 ``-(1 + 3a) / T``; coverage of the analytic 95% interval (coef +/- t SE) and
 of the residual-bootstrap percentile interval
-(:func:`~precisionwear.dynamics.bootstrap_var`, 300 draws), over all nine
+(:func:`~karun.dynamics.bootstrap_var`, 300 draws), over all nine
 coefficients.
 
 (c) Edge false positives. Two independent AR(1) series with autoregression
 0, 0.3, 0.6 or 0.9 (no cross edge), T = 30 and 60: share of the two
-cross edges with p < .05 from :func:`~precisionwear.dynamics.granger_tests`,
+cross edges with p < .05 from :func:`~karun.dynamics.granger_tests`,
 analytic F test versus the circular-shift surrogate null.
 
 (d) Multilevel VAR group recovery. 10, 20 or 40 people, T = 30, person
-matrices ``A3 + N(0, 0.1^2)``; :func:`~precisionwear.dynamics.fit_mlvar`
+matrices ``A3 + N(0, 0.1^2)``; :func:`~karun.dynamics.fit_mlvar`
 (independent random effects): RMSE of the fixed network against ``A3`` and
 coverage of fixed +/- 1.96 SE, separately for autoregressions (which carry
 the Nickell bias of panel e) and cross-lags.
@@ -55,7 +55,7 @@ OUTPUTS = {
 
 def var_one(arg) -> dict:
     from helpers_dynamics import A3, simulate_var
-    from precisionwear.dynamics import bootstrap_var, fit_var
+    from karun.dynamics import bootstrap_var, fit_var
     T, seed = arg
     rng = np.random.default_rng(seed)
     f = fit_var(simulate_var(A3, T, rng))
@@ -72,7 +72,7 @@ def var_one(arg) -> dict:
 
 def edge_one(arg) -> list[dict]:
     from helpers_dynamics import simulate_var
-    from precisionwear.dynamics import fit_var, granger_tests
+    from karun.dynamics import fit_var, granger_tests
     T, a, seed = arg
     rng = np.random.default_rng(seed)
     f = fit_var(simulate_var(np.diag([a, a]), T, rng))
@@ -86,7 +86,7 @@ def edge_one(arg) -> list[dict]:
 
 def mlvar_one(arg) -> dict:
     from helpers_dynamics import A3, simulate_panel
-    from precisionwear.dynamics import fit_mlvar
+    from karun.dynamics import fit_mlvar
     n, T, sd, seed = arg
     rng = np.random.default_rng(seed)
     panel, _, _ = simulate_panel(A3, n, T, rng, sd=sd, mean_sd=1.0)

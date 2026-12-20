@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from precisionwear.ml import daily_panel, evaluate_response, response_table
+from karun.ml import daily_panel, evaluate_response, response_table
 
 from helpers_ml import MOOD, simulated
 

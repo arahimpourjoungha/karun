@@ -1,4 +1,4 @@
-# The precisionwear GUI
+# The karun GUI
 
 A browser front end to the package, for working through a study without
 writing code. It is an optional extra: the analysis code is the same, and
@@ -8,19 +8,19 @@ API exposes.
 ## Install and launch
 
 ```bash
-pip install "precisionwear[gui]"      # adds streamlit
-precisionwear gui                     # opens the app in a browser
-python -m precisionwear.gui           # the same, without the console script
-precisionwear gui --port 8600 --headless   # serve on another port without opening a browser
+pip install "karun[gui]"      # adds streamlit
+karun gui                     # opens the app in a browser
+python -m karun.gui           # the same, without the console script
+karun gui --port 8600 --headless   # serve on another port without opening a browser
 ```
 
 Any further options are passed to `streamlit run` (for example
-`--theme.base dark`). `precisionwear --version` prints the version.
+`--theme.base dark`). `karun --version` prints the version.
 
-`import precisionwear` never imports streamlit. The GUI's logic lives in
-modules that do not use it either (`precisionwear.gui.session`, `sources`,
+`import karun` never imports streamlit. The GUI's logic lives in
+modules that do not use it either (`karun.gui.session`, `sources`,
 `editing`, `analyses`, `figures`, `report`), so it can be tested and reused
-without a browser. Only `precisionwear/gui/app.py` lays out widgets.
+without a browser. Only `karun/gui/app.py` lays out widgets.
 
 ## The pipeline
 

@@ -2,7 +2,7 @@
 
 Design
 ------
-(a) One simulated study per design, all from :func:`precisionwear.simulate.null_config`
+(a) One simulated study per design, all from :func:`karun.simulate.null_config`
 with one task and fNIRS only:
 
 =================  ==========================================================
@@ -13,7 +13,7 @@ group              30 people, 2 sessions each (median below 3)
 casecontrol        12 people in two arms of 6, 16 sessions
 =================  ==========================================================
 
-:func:`precisionwear.design.available` is asked about every catalogued
+:func:`karun.design.available` is asked about every catalogued
 analysis; each cell is available, refused because the design does not define
 the analysis, or refused because the design defines it but the data are too
 few (with the reason the gate gives).
@@ -48,7 +48,7 @@ DESIGNS = ("session", "precision", "precisiongroup", "precisiongroup, 4 people",
 
 
 def design_studies() -> dict:
-    from precisionwear.simulate import null_config, simulate_study
+    from karun.simulate import null_config, simulate_study
 
     def sim(n_subjects, n_sessions, groups, seed):
         cfg = null_config(n_subjects=n_subjects, n_sessions=n_sessions, tasks=("NBack",), groups=groups,
@@ -66,7 +66,7 @@ def design_studies() -> dict:
 
 
 def gate_table() -> pd.DataFrame:
-    from precisionwear.design import available, infer_design
+    from karun.design import available, infer_design
     rows = []
     for d, st in design_studies().items():
         inferred = infer_design(st).id
@@ -79,7 +79,7 @@ def gate_table() -> pd.DataFrame:
 
 def fingerprint_null(arg) -> dict:
     from helpers_longitudinal import MAP_KEY, map_study
-    from precisionwear.longitudinal import fingerprint
+    from karun.longitudinal import fingerprint
     n, k, seed = arg
     rng = np.random.default_rng(seed)
     st = map_study(rng, n, k, 30, var_p=0.0, var_pc=0.0, var_c=1.0, var_e=1.0)

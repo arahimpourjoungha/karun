@@ -27,6 +27,6 @@ jobs:
           pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install -e ".[dev,ml]"
       - name: Lint (pyflakes)
-        run: pyflakes precisionwear
+        run: pyflakes karun
       - name: Test
         run: pytest -q

@@ -9,7 +9,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).parent))
 from helpers_intervention import make_study  # noqa: E402
 
-from precisionwear.intervention import (TimeConfoundWarning, UnidentifiedEffectError, design_diagnostic,  # noqa: E402
+from karun.intervention import (TimeConfoundWarning, UnidentifiedEffectError, design_diagnostic,  # noqa: E402
                                         multilevel_phase_effect, order_adjusted_effects, within_phase_trends)
 
 STAGGER = [5, 7, 9, 11, 13, 6, 10, 12]
@@ -87,7 +87,7 @@ def test_concurrent_control_arm_identifies_the_time_course():
     sessions gives the time course: the free-time-course model must run and recover the effect."""
     import numpy as np
     from helpers_intervention import make_study
-    from precisionwear.intervention import design_diagnostic, multilevel_phase_effect
+    from karun.intervention import design_diagnostic, multilevel_phase_effect
     n_sess = 20
     masks = [np.arange(n_sess) >= 10] * 6 + [np.zeros(n_sess, bool)] * 6     # 6 treated together, 6 controls
     st = make_study(n_subjects=12, n_sessions=n_sess, schedules=masks, n_features=1, effect=1.0,
@@ -101,8 +101,8 @@ def test_concurrent_control_arm_identifies_the_time_course():
 def test_blocked_without_controls_is_still_refused():
     import pytest
     from helpers_intervention import make_study
-    from precisionwear.intervention import multilevel_phase_effect
-    from precisionwear.intervention._common import UnidentifiedEffectError
+    from karun.intervention import multilevel_phase_effect
+    from karun.intervention._common import UnidentifiedEffectError
     st = make_study(n_subjects=6, n_sessions=20, switch=10, n_features=1, effect=1.0, rng=5)
     with pytest.raises(UnidentifiedEffectError):
         multilevel_phase_effect(st, time_model="period")
