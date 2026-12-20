@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use karun, please cite the software. A toolbox paper is in preparation; until it appears, please also cite the npj Digital Medicine paper behind the fNIRS methods."
 type: software
-title: "karun: dense-sampled, multimodal, longitudinal analysis of wearable data"
+title: "karun: precision wearable neuroimaging: within-person analysis of densely sampled, multimodal fNIRS, EEG, physiology and EMA data"
 abstract: "Python toolbox for studies that measure the same people many times with several wearables (wristband biosensors, EMA, wearable fNIRS, EEG): per-measure alignment to sessions, design gating, reliability of change versus differences, change detection, within/between and lagged coupling, intervention effects with time-confound diagnostics, dynamic models, simulation-based design planning, and a simulator with planted ground truth."
 authors:
   - family-names: Rahimpour Jounghani
@@ -13,7 +13,10 @@ doi: 10.5281/zenodo.25369996
 version: 0.4.0
 date-released: 2026-12-20
 keywords:
+  - precision neuroimaging
   - wearables
+  - multimodal
+  - within-person
   - ecological momentary assessment
   - fNIRS
   - EEG

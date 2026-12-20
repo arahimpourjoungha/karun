@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/arahimpourjoungha/karun/actions/workflows/tests.yml/badge.svg)](https://github.com/arahimpourjoungha/karun/actions/workflows/tests.yml)
 
-**Dense-sampled, multimodal, longitudinal analysis of wearable data.**
+**Precision wearable neuroimaging: within-person analysis of densely sampled, multimodal fNIRS, EEG, physiology and EMA data.**
 
 `karun` is a Python toolbox for studies that measure the *same people
 many times* with several wearables at once: wristband biosensors, ecological

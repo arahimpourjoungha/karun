@@ -5,13 +5,13 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "karun"
 version = "0.4.0"
-description = "Dense-sampled multimodal longitudinal analysis of wearable data: wristband, EMA, fNIRS and EEG"
+description = "Precision wearable neuroimaging: within-person analysis of densely sampled, multimodal fNIRS, EEG, physiology and EMA data"
 requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE"]
 readme = "README.md"
 authors = [{ name = "Ali Rahimpour Jounghani" }]
-keywords = ["wearables", "EMA", "fNIRS", "EEG", "intensive longitudinal data", "dense sampling", "reliability", "generalizability theory"]
+keywords = ["precision neuroimaging", "wearables", "dense sampling", "multimodal", "within-person", "personalized", "fNIRS", "EEG", "EMA", "physiology", "intensive longitudinal data", "reliability", "generalizability theory"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Science/Research",
