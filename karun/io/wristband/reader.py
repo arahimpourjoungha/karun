@@ -39,7 +39,7 @@ def read_wristband(path: str | Path, preset: str | BrandPreset = "generic_wide",
         of such folders).
     preset
         Preset id or object (see :func:`preset_table`). Check its ``verified``
-        flag: none of the built-ins has been checked against a real export.
+        flag: of the built-ins only ``webe`` has been checked against a real export.
     mapping
         A mapping from :func:`propose_mapping`, corrected or not. When given it
         replaces the guess for every file read.
@@ -88,12 +88,18 @@ def read_wristband(path: str | Path, preset: str | BrandPreset = "generic_wide",
 def _read_table(path: Path, p: BrandPreset, mapping: ColumnMapping | None, subject: str | None,
                 tz: str | None, dayfirst: bool | None, subject_pattern: str,
                 root: Path | None = None) -> pd.DataFrame:
-    df = pd.read_csv(path)
+    df = pd.read_csv(path, skiprows=p.skip_rows, low_memory=False)
     m = mapping if mapping is not None else propose_mapping(df, p)
     time_col = m.column("time")
     if time_col is None or time_col not in df:
         raise ValueError(f"no timestamp column mapped in {path.name}; mark one with mapping.set(<column>, "
                          "role='time'). A reading that cannot be placed in time cannot be aligned.")
+    if p.untimed_rows_expected:
+        df = df[df[time_col].notna() & (df[time_col].astype(str).str.strip() != "")].reset_index(drop=True)
+    for col in p.zero_is_missing:
+        if col in df:
+            v = pd.to_numeric(df[col], errors="coerce")
+            df[col] = v.mask(v == 0)
     ts = parse_timestamps(df[time_col], tz=tz, dayfirst=dayfirst, label=f"{path.name}:{time_col}")
     sub_col = m.column("subject")
     subj = _subject(subject, df[sub_col] if sub_col in df else None, path, subject_pattern, root)

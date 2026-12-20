@@ -10,7 +10,7 @@ be saved back as a preset of the user's own with :func:`save_preset`.
 ``verified`` says whether to trust a preset. ``True`` means the column names were
 checked against a real export from that device; ``False`` means they are a
 reasonable reading of the vendor's documented format written without a sample
-file. **None of the built-in presets is verified.** An unverified preset that
+file. Of the built-in presets only ``webe`` is verified. An unverified preset that
 guesses wrong costs one pass over the mapping; refusing to offer the device at
 all would cost the import.
 
@@ -75,11 +75,23 @@ class BrandPreset:
     time_aliases: tuple[str, ...] = TIME_ALIASES
     subject_aliases: tuple[str, ...] = SUBJECT_ALIASES
     notes: str = ""
+    #: Lines above the header row (a title or report banner) to skip.
+    skip_rows: int = 0
+    #: Rows with an empty timestamp cell are dropped silently instead of being
+    #: reported; for exports that interleave untimed high-rate samples with
+    #: timed rows.
+    untimed_rows_expected: bool = False
+    #: Vendor columns in which 0 means "no reading" rather than a value.
+    zero_is_missing: tuple[str, ...] = ()
+    #: Vendor columns never mapped, even where a generic alias would match
+    #: (running totals, for instance, that are not per-reading values).
+    ignore: tuple[str, ...] = ()
 
     def to_dict(self) -> dict:
         d = asdict(self)
         d["columns"] = {k: asdict(v) for k, v in self.columns.items()}
         d["time_aliases"], d["subject_aliases"] = list(self.time_aliases), list(self.subject_aliases)
+        d["zero_is_missing"], d["ignore"] = list(self.zero_is_missing), list(self.ignore)
         return d
 
     @classmethod
@@ -92,7 +104,10 @@ class BrandPreset:
         cols = {k: Target(**v) if isinstance(v, dict) else Target(str(v)) for k, v in d.get("columns", {}).items()}
         return cls(id=str(d["id"]), name=str(d["name"]), layout=d["layout"], verified=bool(d.get("verified", False)),
                    columns=cols, time_aliases=tuple(d.get("time_aliases", TIME_ALIASES)),
-                   subject_aliases=tuple(d.get("subject_aliases", SUBJECT_ALIASES)), notes=str(d.get("notes", "")))
+                   subject_aliases=tuple(d.get("subject_aliases", SUBJECT_ALIASES)), notes=str(d.get("notes", "")),
+                   skip_rows=int(d.get("skip_rows", 0)),
+                   untimed_rows_expected=bool(d.get("untimed_rows_expected", False)),
+                   zero_is_missing=tuple(d.get("zero_is_missing", ())), ignore=tuple(d.get("ignore", ())))
 
     def target(self, key: str) -> Target | None:
         low = str(key).strip().lower()
@@ -148,6 +163,20 @@ BUILTIN_PRESETS: dict[str, BrandPreset] = {p.id: p for p in (
         time_aliases=("wake_onset", "cycle_end_time", "cycle_start_time", "timestamp"),
         subject_aliases=("subject", "participant"),
         notes="Per-cycle summaries; durations arrive in milliseconds and are converted to minutes."),
+    BrandPreset("webe", "WeBe (Healthetile) vital values report", "wide", True, _t({
+        "heart_rate_estim": "HeartRate", "temperature": "SkinTemp", "eda": ("EDA", 1000.0),
+        "rr_interbeat_interval": "IBI"}),
+        time_aliases=("timestamp",), subject_aliases=(), skip_rows=1, untimed_rows_expected=True,
+        zero_is_missing=("heart_rate_estim", "temperature", "rr_interbeat_interval"),
+        ignore=("kcal", "walk_steps", "run_steps", "cadence", "hr_confidence", "rr_confidence"),
+        notes="Checked against a real export. A one-line report banner precedes the header. Vitals are on "
+              "the rows stamped with a Unix epoch (about 1 Hz); the untimed rows between them carry the "
+              "raw optical samples and are dropped. A zero in heart rate, temperature or the inter-beat "
+              "interval means no reading. EDA arrives in mS, in steps of 0.01 mS, and is stored in uS: "
+              "at that resolution a session's EDA is mostly the share of readings at the first step above "
+              "zero, and a whole session of zeros means no skin contact. kcal and step columns are running "
+              "totals and are not imported. Pass the subject explicitly: the banner holds a patient name, "
+              "not a study id."),
 )}
 
 

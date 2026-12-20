@@ -30,10 +30,39 @@ def test_catalogue_kinds_fix_the_aggregation():
     assert wb.get_measure("NotAMeasure") is None
 
 
-def test_no_builtin_preset_claims_to_be_verified():
+def test_only_the_webe_preset_claims_to_be_verified():
     table = wb.preset_table(directory=Path("/nonexistent"))
-    assert {"generic_long", "generic_wide", "fitbit", "empatica_e4", "garmin", "oura", "whoop"} <= set(table.id)
-    assert not table.verified.any()
+    assert {"generic_long", "generic_wide", "fitbit", "empatica_e4", "garmin", "oura", "whoop", "webe"} <= set(table.id)
+    assert set(table.id[table.verified]) == {"webe"}
+
+
+def _write_webe(path: Path, start_epoch: int, n: int, *, eda_mS: float = 0.01) -> None:
+    """A WeBe-shaped report: banner line, header, timed vitals rows with untimed optical rows between."""
+    cols = ["timestamp", "temperature", "grn_count", "grn2Cnt", "irCnt", "redCnt", "accelx", "accely", "accelz",
+            "heart_rate_estim", "hr_confidence", "rr_interbeat_interval", "rr_confidence", "activity_class",
+            "skin_contact_state", "walk_steps", "run_steps", "kcal", "cadence", "event", "eda"]
+    lines = ["Vital Values Report, Patient Name : TEST , Device ID : We-Be 0000", ",".join(cols)]
+    for i in range(n):
+        hr = 0 if i == 1 else 70 + i               # one dropped heart-rate reading
+        lines.append(",".join(f'"{v}"' for v in [start_epoch + i, 33.0, 1, 1, 1, 1, 0, 0, 1, hr, 0, 0, 0, 0, 2,
+                                                  i, 0, 100 + i, 0, 0, eda_mS if i % 2 else 0.0]))
+        for _ in range(3):
+            lines.append(",".join(['""'] + ['"1"'] * 8 + ['"60"'] + ['""'] * 3 + ['"2"', '"0"', '"0"', '"0"',
+                                                                                   '"0"', '"0"', '"0"']))
+    path.write_text("\n".join(lines) + "\n")
+
+
+def test_webe_report_keeps_timed_vitals_and_converts_units(tmp_path):
+    f = tmp_path / "Session1.csv"
+    _write_webe(f, int(pd.Timestamp("2026-01-05 15:00:00", tz="UTC").timestamp()), 6)
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", ReaderWarning)
+        s = wb.read_wristband(f, "webe", subject="s1", tz="UTC")
+    by = s.groupby("measure").value
+    assert set(s.measure) == {"HeartRate", "SkinTemp", "EDA"}          # no kcal, steps or zero-only IBI
+    assert by.size()["HeartRate"] == 5 and by.size()["SkinTemp"] == 6   # untimed rows gone, zero HR dropped
+    assert sorted(s[s.measure == "EDA"].value.unique()) == [0.0, 10.0]  # mS -> uS; zero EDA is a reading
+    assert s.timestamp.min() == pd.Timestamp("2026-01-05 15:00:00")
 
 
 @pytest.mark.parametrize("header, expected, how", [

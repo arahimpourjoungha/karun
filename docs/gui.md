@@ -72,8 +72,8 @@ Wristband files are grouped by header, because an export is usually one file
 per measure. Each group gets the mapping `io.wristband.propose_mapping`
 proposes for the chosen brand preset, as an editable table: the role of each
 column (`time`, `subject`, `measure`, `ignore`, ...), the canonical measure
-and the unit scale, with how confident the guess was. None of the built-in
-presets has been verified against a real export of its device, and the stage
+and the unit scale, with how confident the guess was. Only the `webe` preset has
+been verified against a real export of its device; for the others the stage
 says so. A corrected mapping can be saved as a user preset (tick *verified*
 only after checking it against a real export); it then appears in the preset
 list.

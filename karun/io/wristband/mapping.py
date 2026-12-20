@@ -136,7 +136,8 @@ def propose_mapping(source: str | Path | pd.DataFrame, preset: str | BrandPreset
         cols = [_e4_entry(s, p) for s in stems]
         return ColumnMapping("e4", cols, [], p.id)
 
-    df = source if isinstance(source, pd.DataFrame) else pd.read_csv(source, nrows=None if p.layout == "long" else 5)
+    df = source if isinstance(source, pd.DataFrame) else pd.read_csv(source, nrows=None if p.layout == "long" else 5,
+                                                                            skiprows=p.skip_rows)
     cols = [_column_entry(str(c), p) for c in df.columns]
     _keep_best(cols, "time", [*p.time_aliases, *TIME_ALIASES])
     _keep_best(cols, "subject", [*p.subject_aliases, *SUBJECT_ALIASES])
@@ -149,6 +150,8 @@ def propose_mapping(source: str | Path | pd.DataFrame, preset: str | BrandPreset
 
 
 def _column_entry(col: str, p: BrandPreset) -> ColumnEntry:
+    if col.strip().lower() in {c.lower() for c in p.ignore}:
+        return ColumnEntry(col)
     low = col.strip().lower()
     t = p.target(col)
     if t is not None and p.layout != "long":
