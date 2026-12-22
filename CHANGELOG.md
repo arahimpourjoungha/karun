@@ -6,6 +6,22 @@ All notable changes to `karun` (called `precisionwear` up to 0.3.2) are listed h
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-21
+
+### Added
+- `scripts/realdata/lifesnaps.py`: the package on a public dense-sampling
+  dataset (LifeSnaps; 71 people, a smartwatch and daily mood over about four
+  months): design gate, ICC against days averaged per measure, within- and
+  between-person coupling with independent and CAR(1) residuals, and lagged
+  coupling, with one figure.
+- Wristband preset `webe` (WeBe vital values report), checked against a real
+  export. Presets can now skip banner lines, drop untimed rows, treat zeros as
+  missing in named columns and ignore columns.
+
+### Fixed
+- `icc_curve` on a single measure returned an empty table. The fix is in
+  `wnirs` 0.2.2, now the minimum version.
+
 ## [0.4.0] - 2026-12-20
 
 ### Changed
@@ -88,7 +104,8 @@ All notable changes to `karun` (called `precisionwear` up to 0.3.2) are listed h
   multilevel VAR, leakage-safe multimodal forecasting, and a generative
   simulator with planted ground truth.
 
-[Unreleased]: https://github.com/arahimpourjoungha/karun/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/arahimpourjoungha/karun/compare/v0.4.1...HEAD
+[0.4.1]: https://github.com/arahimpourjoungha/karun/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/arahimpourjoungha/karun/compare/v0.3.2...v0.4.0
 [0.3.2]: https://github.com/arahimpourjoungha/karun/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/arahimpourjoungha/karun/compare/a1374a0...v0.3.1

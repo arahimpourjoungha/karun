@@ -1,0 +1,212 @@
+"""karun on a public dense-sampling dataset: LifeSnaps (Yfantidou et al., 2022).
+
+71 people, a Fitbit Sense smartwatch and daily ecological momentary assessment
+for about four months. Data: Zenodo 10.5281/zenodo.7229547 (CC BY 4.0); this
+script reads ``csv_rais_anonymized/daily_fitbit_sema_df_unprocessed.csv``
+from that archive and writes nothing back to it.
+
+    python scripts/realdata/lifesnaps.py --csv <path to daily_fitbit_sema_df_unprocessed.csv> --out <folder>
+
+Each calendar day is one session of that person. Fitbit dates a night's sleep
+by the morning it ends, so sleep and mood on the same date mean last night's
+sleep and today's mood. The script writes, to ``--out``:
+
+* ``coverage.csv``: people, days and days per person for every measure;
+* ``gate.csv``: what the design gate allows for this design and why;
+* ``icc_curve.csv``: ICC of a k-day average, k = 1..14, per measure, among
+  people with at least 28 days of that measure;
+* ``coupling.csv``: within- and between-person coupling of each mood with
+  sleep, HRV, resting heart rate and steps (x standardised, so beta is the
+  change in the probability of reporting the mood per SD of x), with
+  independent and CAR(1) residuals;
+* ``lagged.csv``: last night's sleep and tiredness at lags -3..3 days;
+* ``lifesnaps.pdf``/``.png``: the figure.
+"""
+from __future__ import annotations
+
+import argparse
+import warnings
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+import karun as kr
+from karun.viz import style
+
+#: Fitbit day-level measures (LifeSnaps column -> karun measure name).
+FITBIT = {"resting_hr": "RestingHR", "rmssd": "HRV_RMSSD", "nightly_temperature": "SkinTemp",
+          "minutesAsleep": "SleepMinutes", "sleep_efficiency": "SleepEfficiency", "steps": "Steps",
+          "very_active_minutes": "VeryActiveMinutes", "sedentary_minutes": "SedentaryMinutes",
+          "stress_score": "StressScore"}
+#: Daily EMA: whether the mood was reported that day (0/1).
+EMA = {"HAPPY": "happy", "TENSE/ANXIOUS": "tense", "TIRED": "tired", "RESTED/RELAXED": "rested",
+       "SAD": "sad", "ALERT": "alert"}
+
+#: Reliability: measures, the days a person needs to enter, the longest average.
+ICC_MEASURES = ["wristband:RestingHR", "wristband:HRV_RMSSD", "wristband:SkinTemp", "wristband:Steps",
+                "wristband:SleepMinutes", "ema:tired", "ema:tense", "ema:happy"]
+MIN_DAYS, MAX_K = 28, 14
+#: Coupling: moods (y) and day-level physiology (x).
+MOODS = ["ema:tense", "ema:tired", "ema:rested", "ema:happy"]
+DRIVERS = ["wristband:SleepMinutes", "wristband:HRV_RMSSD", "wristband:RestingHR", "wristband:Steps"]
+
+
+def build_study(csv: Path) -> kr.Study:
+    d = pd.read_csv(csv)
+    d["subject"] = d["id"].astype(str)
+    d["start"] = pd.to_datetime(d["date"])
+    d["session"] = d["start"].dt.strftime("%Y-%m-%d")
+    d = d.drop_duplicates(["subject", "session"])
+    long = []
+    for src, (mod, table) in {**{k: ("wristband", v) for k, v in FITBIT.items()},
+                             **{k: ("ema", v) for k, v in EMA.items()}}.items():
+        v = pd.to_numeric(d[src], errors="coerce")
+        long.append(pd.DataFrame({"subject": d["subject"], "session": d["session"], "task": "all",
+                                  "modality": mod, "measure": table, "value": v}).dropna(subset=["value"]))
+    feats = pd.concat(long, ignore_index=True)
+    sessions = d[["subject", "session", "start"]].assign(task="all")
+    return kr.Study(sessions=sessions, features=feats)
+
+
+def restrict(study: kr.Study, feature: str, min_days: int) -> kr.Study:
+    """Only ``feature``, and only people with at least ``min_days`` days of it."""
+    mod, meas = feature.split(":")
+    f = study.features
+    f = f[(f["modality"] == mod) & (f["measure"] == meas)]
+    n = f.groupby("subject")["session"].nunique()
+    keep = n.index[n >= min_days]
+    f = f[f["subject"].isin(keep)]
+    s = study.sessions[study.sessions["subject"].isin(keep)]
+    return kr.Study(sessions=s, features=f)
+
+
+def days_needed(curve: pd.DataFrame, target: float = 0.8) -> tuple[float, bool]:
+    """Fewest days with ICC >= target; else Spearman-Brown from the longest average (extrapolated)."""
+    hit = curve.loc[curve["icc"] >= target, "k"]
+    if len(hit):
+        return float(hit.min()), False
+    last = curve.sort_values("k").iloc[-1]
+    k, r = float(last["k"]), float(last["icc"])
+    if r <= 0:
+        return float("inf"), True
+    r1 = r / (k - (k - 1) * r)
+    return float(np.ceil(target * (1 - r1) / ((1 - target) * r1))), True
+
+
+def reliability(study: kr.Study) -> pd.DataFrame:
+    rows = []
+    for feat in ICC_MEASURES:
+        sub = restrict(study, feat, MIN_DAYS)
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            c = kr.longitudinal.icc_curve(sub, [feat], common_only=False, max_sessions=MAX_K, rng=0)
+        c = c.assign(feature=feat, people=sub.features["subject"].nunique())
+        need, extrap = days_needed(c)
+        rows.append(c.assign(days_for_0_8=need, extrapolated=extrap))
+    return pd.concat(rows, ignore_index=True)
+
+
+def standardise(study: kr.Study, features: list[str]) -> kr.Study:
+    """z-score the given features across all person-days (the moods stay 0/1)."""
+    f = study.features.copy()
+    key = f["modality"] + ":" + f["measure"]
+    for feat in features:
+        m = key == feat
+        v = f.loc[m, "value"]
+        f.loc[m, "value"] = (v - v.mean()) / v.std()
+    return kr.Study(sessions=study.sessions, features=f)
+
+
+def couple(study: kr.Study) -> pd.DataFrame:
+    z = standardise(study, DRIVERS)
+    out = []
+    for res in ("iid", "car1"):
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            t = kr.coupling.coupling(z, MOODS, DRIVERS, covariates=["order"], residual=res, time="start").table
+        out.append(t)
+    return pd.concat(out, ignore_index=True)
+
+
+LABEL = {"wristband:RestingHR": "Resting HR", "wristband:HRV_RMSSD": "HRV (RMSSD)",
+         "wristband:SkinTemp": "Skin temperature", "wristband:Steps": "Steps",
+         "wristband:SleepMinutes": "Sleep minutes", "ema:tired": "Mood: tired", "ema:tense": "Mood: tense",
+         "ema:happy": "Mood: happy", "ema:rested": "Mood: rested"}
+
+
+def figure(icc: pd.DataFrame, cpl: pd.DataFrame, lag: pd.DataFrame, out: Path) -> None:
+    style.use()
+    fig, ax = style.figure(1, 3, height=2.6)
+    # a: reliability against days averaged
+    phys = [f for f in ICC_MEASURES if f.startswith("wristband")]
+    for i, feat in enumerate(ICC_MEASURES):
+        c = icc[icc["feature"] == feat].sort_values("k")
+        col = style.SERIES[i] if feat in phys else style.INK_MUTED
+        ls = "-" if feat in phys else "--"
+        name = LABEL[feat] if feat in phys else ("Mood (tired, tense, happy)" if feat == "ema:tired" else None)
+        ax[0].plot(c["k"], c["icc"], ls, color=col, lw=1.5, label=name)
+    style.nominal(ax[0], 0.8)
+    ax[0].set(xlabel="Days averaged", ylabel="ICC of the k-day average", ylim=(-0.1, 1.02), xlim=(1, MAX_K),
+              xticks=[1, 7, 14])
+    ax[0].legend(fontsize=6, loc="lower right", frameon=False, ncol=1)
+    # b: within vs between, CAR(1) model
+    t = cpl[cpl["residual"] == "car1"].reset_index(drop=True)
+    ypos = np.arange(len(t))[::-1]
+    for b, s, col, off, name in [("beta_within", "se_within", style.SERIES[0], 0.15, "Within person"),
+                                                ("beta_between", "se_between", style.SERIES[1], -0.15, "Between people")]:
+        ax[1].errorbar(t[b], ypos + off, xerr=1.96 * t[s], fmt="o", ms=3, color=col, lw=1, label=name)
+    ax[1].axvline(0, color=style.INK_MUTED, lw=0.6)
+    names = [f"{LABEL[y].split(': ')[1]} ~ {LABEL[x]}" + (" *" if q < 0.05 else "")
+             for y, x, q in zip(t["y"], t["x"], t["q_within"])]
+    ax[1].set_yticks(ypos, names, fontsize=6)
+    ax[1].set(xlabel="Change in P(mood) per SD of x")
+    ax[1].legend(fontsize=6, loc="lower center", bbox_to_anchor=(0.6, 1.0), ncol=2, frameon=False)
+    # c: lagged coupling
+    ax[2].bar(lag["lag"], lag["r"], color=[style.SERIES[0] if q < 0.05 else style.INK_MUTED for q in lag["q"]],
+              width=0.6)
+    ax[2].axhline(0, color=style.INK_MUTED, lw=0.6)
+    ax[2].set(xlabel="Lag (days; sleep leads at > 0)", ylabel="Within-person r (sleep, tired)",
+              xticks=lag["lag"])
+    style.label_panels(ax)
+    style.save(fig, "lifesnaps", out)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--csv", type=Path, required=True)
+    ap.add_argument("--out", type=Path, required=True)
+    a = ap.parse_args()
+    a.out.mkdir(parents=True, exist_ok=True)
+    study = build_study(a.csv)
+    print(study.summary())
+    cover = study.features.groupby(["modality", "measure"]).agg(
+        people=("subject", "nunique"), days=("session", "size"),
+        median_days_per_person=("subject", lambda s: s.value_counts().median())).reset_index()
+    cover.to_csv(a.out / "coverage.csv", index=False)
+    print(cover.to_string(index=False))
+    gate = kr.available_analyses(study)
+    gate.to_csv(a.out / "gate.csv", index=False)
+    print(gate[["analysis", "ok", "reason"]].to_string(index=False))
+
+    icc = reliability(study)
+    icc.to_csv(a.out / "icc_curve.csv", index=False)
+    print(icc[icc["k"].isin([1, 7, 14])].pivot(index="feature", columns="k", values="icc").round(2).to_string())
+    print(icc.groupby("feature")[["people", "days_for_0_8", "extrapolated"]].first().to_string())
+
+    cpl = couple(study)
+    cpl.to_csv(a.out / "coupling.csv", index=False)
+    cols = ["y", "x", "residual", "beta_within", "se_within", "q_within", "beta_between", "p_between", "rho",
+            "p_lrt_residual", "n_subjects", "n_obs"]
+    print(cpl[cols].round(4).to_string(index=False))
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        lag = kr.coupling.lagged_coupling(study, "wristband:SleepMinutes", "ema:tired", max_lag=3, time="start")
+    lag.to_csv(a.out / "lagged.csv", index=False)
+    print(lag.round(4).to_string(index=False))
+    figure(icc, cpl, lag, a.out)
+
+
+if __name__ == "__main__":
+    main()

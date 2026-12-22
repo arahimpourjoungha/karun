@@ -100,6 +100,16 @@ The validation results (`paper/results/`) also record where methods fall short,
 for example multilevel VAR autoregression under Nickell bias, and the small
 headroom for forecasting above a person's own AR(1).
 
+## Real data
+
+`scripts/realdata/lifesnaps.py` runs karun on
+[LifeSnaps](https://doi.org/10.5281/zenodo.7229547) (CC BY 4.0), 71 people
+with a smartwatch and daily mood reports over about four months. It reports
+how many days each measure needs before people can be told apart (one for
+resting heart rate, several weeks for sleep and mood) and which day-level
+measures track mood within people but not between them. Download the archive,
+then pass the path of `daily_fitbit_sema_df_unprocessed.csv` with `--csv`.
+
 ## Install
 
 ```bash
