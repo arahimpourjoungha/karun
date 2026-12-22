@@ -58,8 +58,8 @@
   "e05_n_phase_per_scenario": 300,
   "e06_period_power_effect_0.5": {
     "none": 0.385,
-    "linear": 0.3067,
-    "curved": 0.3567
+    "linear": 0.305,
+    "curved": 0.3583
   },
   "e06_n_studies_per_cell": 150,
   "e06_early_n_pseudo_median": 9.0,

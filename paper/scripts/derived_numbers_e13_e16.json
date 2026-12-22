@@ -18,7 +18,7 @@
   0.9375,
   0.96
  ],
- "e13_coupling_iid_se_ratio_rho0.8_null": 0.6163,
+ "e13_coupling_iid_se_ratio_rho0.8_null": 0.6162,
  "e13_treatment_iid_fpr_max": 0.37,
  "e13_treatment_iid_fpr_max_over_nominal": 7.4,
  "e13_treatment_car1_fpr_range": [
@@ -37,7 +37,7 @@
   0.945,
   0.9575
  ],
- "e13_treatment_iid_se_ratio_rho0.8_null": 0.4614,
+ "e13_treatment_iid_se_ratio_rho0.8_null": 0.4615,
  "e13_car1_null_cells": 8,
  "e13_car1_cells_wilson_excludes_0.05": 1,
  "e13_car1_rho_hat_abs_bias_max": 0.0318,
@@ -259,7 +259,7 @@
   0.93
  ],
  "e16_staggered_phase_linear_bias_range": [
-  -0.1996,
+  -0.1998,
   -0.1978
  ],
  "e16_staggered_phase_linear_fpr_range": [
@@ -272,10 +272,10 @@
  ],
  "e16_staggered_phase_period_bias_range": [
   -0.0188,
-  -0.0028
+  -0.0029
  ],
  "e16_staggered_phase_period_fpr_range": [
-  0.04,
+  0.03,
   0.05
  ],
  "e16_staggered_phase_period_coverage_range": [
@@ -311,8 +311,8 @@
   1.0
  ],
  "e16_coupling_mean_se_over_emp_se_N5": [
-  1.085,
-  1.3247
+  1.0853,
+  1.3262
  ],
  "e16_coupling_cells_within_2mcse": 6,
  "e16_grant_grid_cells": 98,

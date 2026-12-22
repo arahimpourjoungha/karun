@@ -97,6 +97,8 @@ Script: `scripts/validation/e09_alignment.py`
 - `e09_alignment.pdf/.png`: Figure E9: coverage per measure x rule, sleep aligned vs true, steps relative to the true daily total, within-person correlation with the planted quantity.
 - `e09_rules.csv`: Per seed x measure x rule: package-default flag, coverage, MAE and median ratio to the true value, within-person r with the planted reference, reference name.
 - `e09_sleep_pairs.csv`: Per session (all seeds): rule, aligned and true minutes asleep.
+- `e09_intraday.pdf/.png`: Figure E9b: within-person r of each heart-rate and EMA rule with the stress state at session start, against the size of within-day variation, for two time constants.
+- `e09_intraday.csv`: Per seed x within-day SD x time constant x measure x rule: coverage and within-person r with the state at session start and with the day's state.
 
 ## E10: End to end from raw files
 

@@ -6,6 +6,24 @@ All notable changes to `karun` (called `precisionwear` up to 0.3.2) are listed h
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-22
+
+### Added
+- Simulator: within-day state variation (`StateConfig.intraday_sd`,
+  `intraday_minutes`), an Ornstein-Uhlenbeck deviation from the day's state
+  that minute heart rate, step bouts and EMA responses follow. The truth
+  records the state at each session's start (`visits["<state>_z_now"]`). Off
+  by default, and simulated studies are unchanged when it is off.
+- E9 part 2: which alignment rule tracks the state at session start as
+  within-day variation grows (`e09_intraday.*`). The short windows beat a
+  same-day mean only once within-day variation is about as large as (EMA) or
+  twice (heart rate) the day-to-day variation.
+
+### Changed
+- All validation experiments rerun with `wnirs` 0.2.2. Results that use
+  correlated random effects moved in the third or fourth decimal after the
+  `fit_mixed` fix of `wnirs` 0.2.1; no conclusion changed.
+
 ## [0.4.1] - 2026-12-21
 
 ### Added
@@ -104,7 +122,8 @@ All notable changes to `karun` (called `precisionwear` up to 0.3.2) are listed h
   multilevel VAR, leakage-safe multimodal forecasting, and a generative
   simulator with planted ground truth.
 
-[Unreleased]: https://github.com/arahimpourjoungha/karun/compare/v0.4.1...HEAD
+[Unreleased]: https://github.com/arahimpourjoungha/karun/compare/v0.4.2...HEAD
+[0.4.2]: https://github.com/arahimpourjoungha/karun/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/arahimpourjoungha/karun/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/arahimpourjoungha/karun/compare/v0.3.2...v0.4.0
 [0.3.2]: https://github.com/arahimpourjoungha/karun/compare/v0.3.1...v0.3.2

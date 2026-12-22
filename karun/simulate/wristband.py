@@ -8,6 +8,7 @@ import pandas as pd
 from scipy.signal import lfilter
 
 from .config import WristbandConfig
+from .states import Intraday
 
 MINUTES = 1440
 
@@ -29,11 +30,14 @@ class WristbandData:
 
 
 def simulate_wristband(cfg: WristbandConfig, enrolled: pd.Timestamp, z: np.ndarray, states: tuple[str, ...],
-                       minute_days: np.ndarray, rng: np.random.Generator) -> WristbandData:
+                       minute_days: np.ndarray, rng: np.random.Generator,
+                       intraday: Intraday | None = None) -> WristbandData:
     """Simulate one subject.
 
     Sleep on the night ending on day ``d`` depends on day ``d - 1``'s state
     (a lag of one day); heart rate, steps and RMSSD on the same day's state.
+    With ``intraday``, minute heart rate and step bouts follow the state at
+    that minute (the day's state plus the within-day deviation).
     """
     n_days = z.shape[0]
     zs = {k: z[:, states.index(k)] if k in states else np.zeros(n_days) for k in ("stress", "energy", "sleep_need")}
@@ -78,12 +82,24 @@ def simulate_wristband(cfg: WristbandConfig, enrolled: pd.Timestamp, z: np.ndarr
                 for d in np.flatnonzero(gap_on)]
     nonwear = pd.DataFrame(sorted(nonwear), columns=["start", "end"])
 
-    frames = [_minute_day(cfg, params, d, dates[d], zs, onset, wake, off_day[d],
-                          gap_start[d] if gap_on[d] else None, gap_len[d], rng)
+    frames = [_minute_day(cfg, params, d, dates[d], _minute_states(zs, d, states, intraday), onset, wake,
+                          off_day[d], gap_start[d] if gap_on[d] else None, gap_len[d], rng)
               for d in np.asarray(minute_days, int) if 0 <= d < n_days]
     minutes = (pd.concat(frames, ignore_index=True) if frames
                else pd.DataFrame({"timestamp": pd.Series(dtype="datetime64[ns]"), "hr": [], "steps": []}))
     return WristbandData(minutes, nights, nonwear, params)
+
+
+def _minute_states(zs: dict, d: int, states: tuple[str, ...], intraday: Intraday | None) -> dict:
+    """Stress and energy at every minute of day ``d``."""
+    m = np.arange(MINUTES)
+    out = {}
+    for k in ("stress", "energy"):
+        v = np.full(MINUTES, zs[k][d])
+        if intraday is not None and k in states:
+            v = v + intraday.at(d, m)[:, states.index(k)]
+        out[k] = v
+    return out
 
 
 def _minute_day(cfg: WristbandConfig, params: dict, d: int, date: pd.Timestamp, zs: dict, onset: np.ndarray,
@@ -93,7 +109,7 @@ def _minute_day(cfg: WristbandConfig, params: dict, d: int, date: pd.Timestamp, 
     in_bed = ((m >= onset[d]) & (m < wake[d])) | (m >= MINUTES + onset[d + 1])
     awake = ~in_bed
 
-    p_start = cfg.bout_rate / 60.0 * np.exp(cfg.bout_energy * zs["energy"][d])
+    p_start = cfg.bout_rate / 60.0 * np.exp(cfg.bout_energy * zs["energy"])
     starts = np.flatnonzero(awake & (rng.random(MINUTES) < p_start))
     lengths = rng.geometric(1.0 / cfg.bout_minutes, starts.size)
     cadence = np.clip(cfg.cadence + 15.0 * rng.standard_normal(starts.size), 40, 160)
@@ -108,7 +124,7 @@ def _minute_day(cfg: WristbandConfig, params: dict, d: int, date: pd.Timestamp, 
     a = cfg.hr_noise_ar
     noise = lfilter([cfg.hr_noise_sd * np.sqrt(1 - a * a)], [1, -a], rng.standard_normal(MINUTES))
     effort = lfilter([0.3], [1, -0.7], steps)
-    hr = (params["hr_base"] + params["hr_stress"] * zs["stress"][d]
+    hr = (params["hr_base"] + params["hr_stress"] * zs["stress"]
           + cfg.circadian_amplitude * np.cos(2 * np.pi * (m / 60.0 - 16.0) / 24.0)
           + cfg.step_hr * effort - cfg.sleep_hr_drop * in_bed + noise)
     hr = np.round(np.clip(hr, 35, 200))

@@ -18,7 +18,7 @@ from .config import StudyConfig
 from .design import build_schedule, child_rng, session_table
 from .ema import check_items, ema_streams, simulate_ema
 from .maps import MapTruth, fnirs_channels, simulate_maps
-from .states import draw_dynamics, simulate_states
+from .states import draw_dynamics, simulate_intraday, simulate_states
 from .truth import GroundTruth
 from .wristband import WristbandData, simulate_wristband, wristband_streams
 
@@ -116,6 +116,16 @@ def simulate_study(config: StudyConfig | None = None, seed: int | None = None) -
     z_session = np.vstack([z_by_subject[s][d] for s, d in zip(visits["subject"], vday)])
     for j, k in enumerate(names):
         visits[f"{k}_z"] = z_session[:, j]
+    intraday = {}
+    if cfg.states.intraday_sd > 0:
+        corr = np.asarray(cfg.states.innovation_corr, float)
+        for sid, row in zip(subj_ids, subjects.itertuples()):
+            intraday[sid] = simulate_intraday(row.n_days, cfg.states.intraday_sd, cfg.states.intraday_minutes, corr,
+                                              child_rng(seed, "intraday", sid))
+        minute = ((visits["start"] - visits["start"].dt.normalize()) / pd.Timedelta(minutes=1)).to_numpy()
+        now = np.vstack([intraday[s].at(d, m) for s, d, m in zip(visits["subject"], vday, minute)])
+        for j, k in enumerate(names):
+            visits[f"{k}_z_now"] = z_session[:, j] + now[:, j]
 
     # ---- streams -------------------------------------------------------------
     streams, wb_data, ema_frames, nonwear = [], {}, [], []
@@ -124,12 +134,13 @@ def simulate_study(config: StudyConfig | None = None, seed: int | None = None) -
         z = z_by_subject[sid]
         days = (np.arange(row.n_days) if cov == "all" else
                 visits.loc[visits.subject == sid, "day"].to_numpy() if cov == "sessions" else np.array([], int))
-        wb = simulate_wristband(cfg.wristband, row.enrolled, z, names, days, child_rng(seed, "wristband", sid))
+        wb = simulate_wristband(cfg.wristband, row.enrolled, z, names, days, child_rng(seed, "wristband", sid),
+                                intraday.get(sid))
         wb_data[sid] = wb
         streams.append(wristband_streams(sid, wb))
         nonwear.append(wb.nonwear.assign(subject=sid))
         prompts = simulate_ema(cfg.ema, row.enrolled, z, dyns[subj_ids.index(sid)].u, names,
-                               child_rng(seed, "ema", sid))
+                               child_rng(seed, "ema", sid), intraday.get(sid))
         ema_frames.append(prompts.assign(subject=sid))
         streams.append(ema_streams(sid, prompts, cfg.ema.items))
     prompts_all = pd.concat(ema_frames, ignore_index=True)
@@ -202,8 +213,8 @@ def simulate_study(config: StudyConfig | None = None, seed: int | None = None) -
                            "conditions": copy.deepcopy(cfg.behaviour.conditions)},
         maps=maps_truth,
         lags={"states": "VAR(1): today's state depends on yesterday's through A",
-              "ema": "same-day state (lag 0)",
-              "hr_steps_rmssd": "same-day state (lag 0)",
+              "ema": "same-day state (lag 0), plus the within-day deviation at the response minute if intraday_sd > 0",
+              "hr_steps_rmssd": "same-day state (lag 0); minute HR and steps also follow the within-day deviation",
               "sleep": "night ending on day d depends on day d-1's state (lag 1)",
               "behaviour": "session-day state (lag 0)",
               **{f"{m}/{t}/{x}": f"state {fx.lag_days} day(s) before the session"

@@ -36,7 +36,9 @@ class GroundTruth:
         (within-person standardised deviation from the trait mean).
     visits : DataFrame
         One row per subject x session: order, day, date, start, phase,
-        treated, weeks since first session and ``<state>_z`` on the session day.
+        treated, weeks since first session and ``<state>_z`` on the session day;
+        with ``StateConfig.intraday_sd > 0`` also ``<state>_z_now``, the state
+        at the session's start (day's state plus the within-day deviation).
     ema_items : DataFrame
         item, state, loading (within-person correlation of the latent
         response with the state), between_loading, reverse, scale, intercept.

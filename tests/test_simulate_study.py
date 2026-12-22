@@ -155,3 +155,23 @@ def test_lag_needs_lead_in():
     cfg.brain.fnirs_activation = MapEffects(lag_days=3)
     with pytest.raises(ValueError, match="lead-in"):
         simulate_study(cfg)
+
+
+def test_intraday_variation_is_off_by_default_and_moves_minute_streams():
+    from karun.simulate.states import simulate_intraday
+    cfg = StudyConfig(design=DesignConfig(n_subjects=3, n_sessions=4, n_baseline=2))
+    base = simulate_study(cfg)
+    assert "stress_z_now" not in base.truth.visits
+    cfg_i = replace(cfg, states=replace(cfg.states, intraday_sd=1.5))
+    moved = simulate_study(cfg_i)
+    v = moved.truth.visits
+    assert {"stress_z_now", "energy_z_now"} <= set(v.columns)
+    assert not np.allclose(v["stress_z_now"], v["stress_z"])
+    pd.testing.assert_frame_equal(base.truth.daily, moved.truth.daily)       # daily states untouched
+    hr = lambda s: s.study.streams.query("measure == 'HeartRate'")["value"].to_numpy()
+    assert hr(base).shape == hr(moved).shape and not np.array_equal(hr(base), hr(moved))
+    sleep = lambda s: s.study.streams.query("measure == 'SleepMinutes'")["value"].to_numpy()
+    assert np.array_equal(sleep(base), sleep(moved))                          # nightly measures follow the day
+    z = simulate_intraday(60, 2.0, 90.0, np.eye(2), np.random.default_rng(0)).z[:, 0]
+    assert abs(z.std() - 2.0) < 0.3
+    assert abs(np.corrcoef(z[:-18], z[18:])[0, 1] - np.exp(-1)) < 0.1        # 90 min = 18 steps of 5 min

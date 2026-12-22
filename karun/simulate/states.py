@@ -5,6 +5,7 @@ from dataclasses import dataclass
 
 import numpy as np
 from scipy.linalg import solve_discrete_lyapunov
+from scipy.signal import lfilter
 
 from .config import StateConfig
 from .design import child_rng
@@ -102,3 +103,35 @@ def simulate_states(dyn: Dynamics, n_days: int, treatment_start_day: int | None,
         treated[int(treatment_start_day):] = True
     x = dyn.mu + e + np.outer(treated, np.asarray(shift) * dyn.sd)
     return x, (x - dyn.mu) / dyn.sd, treated
+
+
+INTRADAY_STEP = 5          # minutes per step of the within-day process
+
+
+@dataclass
+class Intraday:
+    """A subject's within-day state deviations on a 5-minute grid from the first study midnight.
+
+    ``z[i, k]`` is state ``k`` in daily within-person SD units at minutes
+    ``[5 i, 5 i + 5)``; :meth:`at` looks it up for (day, minute-of-day).
+    """
+    z: np.ndarray
+
+    def at(self, day, minute) -> np.ndarray:
+        i = (np.asarray(day, int) * 1440 + np.asarray(minute, int)) // INTRADAY_STEP
+        return self.z[np.clip(i, 0, len(self.z) - 1)]
+
+
+def simulate_intraday(n_days: int, sd: float, tau_minutes: float, corr: np.ndarray,
+                      rng: np.random.Generator) -> Intraday:
+    """Stationary Ornstein-Uhlenbeck deviations, SD ``sd`` and time constant ``tau_minutes``."""
+    K = corr.shape[0]
+    n = (n_days + 1) * 1440 // INTRADAY_STEP
+    phi = float(np.exp(-INTRADAY_STEP / tau_minutes))
+    L = np.linalg.cholesky(np.asarray(corr, float))
+    eta = rng.standard_normal((n, K)) @ L.T
+    z = np.empty((n, K))
+    z[0] = sd * eta[0]
+    scale = sd * np.sqrt(1 - phi * phi)
+    z[1:] = lfilter([scale], [1, -phi], eta[1:], axis=0, zi=(phi * z[0])[None, :])[0]
+    return Intraday(z)

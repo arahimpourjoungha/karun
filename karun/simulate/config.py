@@ -82,6 +82,14 @@ class StateConfig:
     ``innovation_corr`` is the population correlation of the daily shocks.
     ``intervention_shift`` moves each state's mean, in within-person SDs, from
     the first treated day on.
+
+    ``intraday_sd`` adds a within-day component: an Ornstein-Uhlenbeck process
+    with time constant ``intraday_minutes``, in units of the state's daily
+    within-person SD, with shocks correlated as ``innovation_corr``. Minute
+    heart rate, step bouts and EMA responses then follow the state at that
+    minute; nightly measures, behaviour and brain maps keep following the
+    day's state. The default 0 holds each state constant over a day (and
+    draws nothing, so studies are unchanged).
     """
     names: tuple[str, ...] = STATES
     group_means: dict[str, tuple[float, ...]] = field(
@@ -104,6 +112,8 @@ class StateConfig:
         (0.0, 0.1, -0.3, 1.0),
     )
     intervention_shift: tuple[float, ...] = (0.0, 0.0, 0.0, 0.0)
+    intraday_sd: float = 0.0
+    intraday_minutes: float = 90.0
 
 
 @dataclass

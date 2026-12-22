@@ -7,6 +7,7 @@ from scipy.special import expit, logit
 from scipy.stats import norm
 
 from .config import EMAConfig, EMAItem
+from .states import Intraday
 
 
 def item_cuts(item: EMAItem, between_ratio: float) -> np.ndarray:
@@ -31,8 +32,12 @@ def check_items(cfg: EMAConfig, states: tuple[str, ...]) -> None:
 
 
 def simulate_ema(cfg: EMAConfig, enrolled: pd.Timestamp, z: np.ndarray, u: np.ndarray,
-                 states: tuple[str, ...], rng: np.random.Generator) -> pd.DataFrame:
+                 states: tuple[str, ...], rng: np.random.Generator,
+                 intraday: Intraday | None = None) -> pd.DataFrame:
     """All prompts of one subject, answered or not.
+
+    Items answer the state at the response minute: the day's state, plus the
+    within-day deviation when ``intraday`` is given.
 
     Returns one row per prompt: day, prompt (timestamp), answered, response
     (timestamp, to the minute, NaT if unanswered) and one column per item
@@ -53,10 +58,13 @@ def simulate_ema(cfg: EMAConfig, enrolled: pd.Timestamp, z: np.ndarray, u: np.nd
     response = pd.Series(prompt + pd.to_timedelta(delay, unit="min")).where(answered)
 
     out = pd.DataFrame({"day": day, "prompt": prompt, "answered": answered, "response": response})
+    zm = z[day]
+    if intraday is not None:
+        zm = zm + intraday.at(day, np.round(hours * 60) + delay)
     for it in cfg.items:
         k = states.index(it.state)
         lam, lam_b = it.loading, cfg.between_loading_ratio * it.loading
-        ystar = (it.intercept + lam * z[day, k] + lam_b * u[k]
+        ystar = (it.intercept + lam * zm[:, k] + lam_b * u[k]
                  + np.sqrt(1 - lam * lam) * rng.standard_normal(day.size))
         y = 1.0 + np.searchsorted(item_cuts(it, cfg.between_loading_ratio), ystar)
         y[~answered | (rng.random(day.size) < cfg.item_skip)] = np.nan
