@@ -6,6 +6,32 @@ All notable changes to `karun` (called `precisionwear` up to 0.3.2) are listed h
 
 ## [Unreleased]
 
+Planned as 0.5.0.
+
+### Changed
+- `change_detection` tests change against a stationary AR(1) bootstrap by
+  default (`null='ar1'`), with one coefficient pooled over the study's series
+  (`rho_pool='study'`), estimated from the residuals of the best change model
+  and corrected for short-series bias by indirect inference. The shuffle null
+  (`null='shuffle'`, the previous behaviour) treats autocorrelated noise as
+  change: at a lag-one correlation of 0.6 it rejected a true null at about
+  0.35-0.40, against about 0.05 for the pooled AR(1) null. A warning is raised
+  when fewer than 10 series are pooled. Results gain a `rho` column.
+- `gtheory` documents that R_c over many elements assumes residuals
+  independent across elements and that the person x session component
+  includes shared session artefacts.
+
+### Fixed
+- `missingness_diagnostics`: the leave-one-person-out refits started the
+  person intercepts at zero next to the full fit's slopes, which could make
+  the fit diverge (standard errors of order 1e15) when a time effect was
+  large; refits now start from the full fit's intercepts.
+
+### Validation
+- E2 adds dependent channels (spatially correlated residuals and a shared
+  session artefact); E3 adds a serial-correlation arm comparing the two
+  nulls; E10 labels each check by what it can show.
+
 ## [0.4.4] - 2026-12-22
 
 ### Added
