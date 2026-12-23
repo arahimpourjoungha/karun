@@ -100,3 +100,22 @@ def test_mixed_model_imputation_and_shift_column(mnar_pair):
     assert R.table["fmi"].between(0, 1).all()
     with pytest.raises(ValueError):
         impute_mar(obs.dropna(subset=["value"]))
+
+
+def test_jackknife_stays_finite_with_a_strong_time_effect_and_varied_people():
+    # regression: warm-starting each leave-one-person-out fit with zero person
+    # intercepts next to a large time slope made IRLS diverge (SE ~ 1e15)
+    rng = np.random.default_rng(5)
+    rows = []
+    for i in range(40):
+        a = rng.normal(0, 2)
+        n = int(rng.integers(30, 90))
+        t = np.arange(n, dtype=float)
+        miss = rng.random(n) < 1 / (1 + np.exp(-(a + 4.5 * (t / n - 0.5))))
+        v = np.where(miss, np.nan, rng.normal(size=n))
+        rows.append(pd.DataFrame({"subject": f"p{i}", "time": t, "measure": "m", "value": v,
+                                  "cov": rng.normal(size=n)}))
+    d = missingness_diagnostics(pd.concat(rows, ignore_index=True), treated=None, covariates=["cov"])
+    se = d.pooled.set_index("term")["se"]
+    assert np.isfinite(se).all() and (se < 5).all()
+    assert 3.0 < d.pooled.set_index("term").loc["time", "log_odds"] < 6.0

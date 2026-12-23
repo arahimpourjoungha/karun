@@ -20,6 +20,17 @@ sleep and today's mood. The script writes, to ``--out``:
   change in the probability of reporting the mood per SD of x), with
   independent and CAR(1) residuals;
 * ``lagged.csv``: last night's sleep and tiredness at lags -3..3 days;
+* ``logistic.csv``: the same within/between coupling as a logistic GEE
+  (person clusters, exchangeable working correlation), because the moods are
+  binary; with the average marginal effect of the within-person term and the
+  contextual (between minus within) effect and its p value;
+* ``min_reports.csv``: the CAR(1) coupling of the four within-person
+  associations that survived correction, among people with at least 20 mood
+  reports;
+* ``missingness.csv`` / ``missingness_joint.csv``: does a day's mood report
+  go missing more often after a short night, on a low-step day, or after a
+  tired report (person-fixed-effects logistic regression, karun's
+  missingness diagnostic)?
 * ``lifesnaps.pdf``/``.png``: the figure.
 """
 from __future__ import annotations
@@ -129,6 +140,82 @@ def couple(study: kr.Study) -> pd.DataFrame:
     return pd.concat(out, ignore_index=True)
 
 
+def day_table(study: kr.Study) -> pd.DataFrame:
+    """One row per person-day: day index and every feature as a column."""
+    f = study.features.assign(name=study.features["modality"] + ":" + study.features["measure"])
+    W = f.pivot_table(index=["subject", "session"], columns="name", values="value", aggfunc="mean").reset_index()
+    S = study.sessions[["subject", "session", "start"]].drop_duplicates(["subject", "session"])
+    W = S.merge(W, on=["subject", "session"], how="left").sort_values(["subject", "start"], ignore_index=True)
+    W["day"] = (W["start"] - W.groupby("subject")["start"].transform("min")).dt.days.astype(float)
+    return W
+
+
+def logistic(study: kr.Study) -> pd.DataFrame:
+    """Logistic GEE: within/between coupling (and the contextual effect) for every mood x driver pair."""
+    import statsmodels.api as sm
+    W = day_table(study)
+    rows = []
+    for y in MOODS:
+        for x in DRIVERS:
+            d = W[["subject", "day", y, x]].dropna().copy()
+            d["z"] = (d[x] - d[x].mean()) / d[x].std()
+            d["z_between"] = d.groupby("subject")["z"].transform("mean")
+            d["z_within"] = d["z"] - d["z_between"]
+            d["day_z"] = (d["day"] - d["day"].mean()) / d["day"].std()
+            fam, cov = sm.families.Binomial(), sm.cov_struct.Exchangeable()
+            wb = sm.GEE(d[y], sm.add_constant(d[["z_within", "z_between", "day_z"]]), groups=d["subject"],
+                        family=fam, cov_struct=cov).fit()
+            # Mundlak form: the person-mean coefficient is between minus within (the contextual effect)
+            mk = sm.GEE(d[y], sm.add_constant(d[["z", "z_between", "day_z"]]), groups=d["subject"],
+                        family=fam, cov_struct=sm.cov_struct.Exchangeable()).fit()
+            pr = wb.fittedvalues if hasattr(wb, "fittedvalues") else wb.predict()
+            ame = float(np.mean(pr * (1 - pr)) * wb.params["z_within"])
+            rows.append(dict(y=y, x=x, log_odds_within=wb.params["z_within"], se_within=wb.bse["z_within"],
+                             p_within=wb.pvalues["z_within"], ame_within=ame,
+                             log_odds_between=wb.params["z_between"], p_between=wb.pvalues["z_between"],
+                             contextual=mk.params["z_between"], p_contextual=mk.pvalues["z_between"],
+                             n_subjects=d["subject"].nunique(), n_obs=len(d)))
+    out = pd.DataFrame(rows)
+    from wnirs.analysis import fdr_bh
+    out["q_within"] = fdr_bh(out["p_within"].to_numpy())
+    return out
+
+
+SURVIVED = [("ema:tired", "wristband:SleepMinutes"), ("ema:rested", "wristband:SleepMinutes"),
+            ("ema:happy", "wristband:Steps"), ("ema:tense", "wristband:Steps")]
+
+
+def min_reports(study: kr.Study, minimum: int = 20) -> pd.DataFrame:
+    """CAR(1) coupling of the surviving pairs among people with at least ``minimum`` mood reports."""
+    f = study.features
+    n = f[(f["modality"] == "ema") & (f["measure"] == "tired")].groupby("subject")["session"].nunique()
+    keep = n.index[n >= minimum]
+    sub = kr.Study(sessions=study.sessions[study.sessions["subject"].isin(keep)],
+                   features=f[f["subject"].isin(keep)])
+    z = standardise(sub, DRIVERS)
+    out = []
+    for y, x in SURVIVED:
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            out.append(kr.coupling.coupling(z, y, x, covariates=["order"], residual="car1", time="start").table)
+    return pd.concat(out, ignore_index=True).assign(min_reports=minimum)
+
+
+def missingness(study: kr.Study):
+    """Is a missing mood report predicted by last night's sleep, the day's steps or the last report?"""
+    W = day_table(study)
+    occ = W[["subject", "day", "ema:tired", "wristband:SleepMinutes", "wristband:Steps"]].rename(
+        columns={"day": "time", "ema:tired": "value"}).assign(measure="ema:tired")
+    for c in ("wristband:SleepMinutes", "wristband:Steps"):
+        g = occ.groupby("subject")[c]
+        occ[c] = (occ[c] - g.transform("mean")) / g.transform("std")
+    occ = occ.rename(columns={"wristband:SleepMinutes": "sleep", "wristband:Steps": "steps"})
+    occ = occ.dropna(subset=["sleep", "steps"])
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        return kr.missing.missingness_diagnostics(occ, treated=None, covariates=["sleep", "steps"])
+
+
 LABEL = {"wristband:RestingHR": "Resting HR", "wristband:HRV_RMSSD": "HRV (RMSSD)",
          "wristband:SkinTemp": "Skin temperature", "wristband:Steps": "Steps",
          "wristband:SleepMinutes": "Sleep minutes", "ema:tired": "Mood: tired", "ema:tense": "Mood: tense",
@@ -166,7 +253,7 @@ def figure(icc: pd.DataFrame, cpl: pd.DataFrame, lag: pd.DataFrame, out: Path) -
     ax[2].bar(lag["lag"], lag["r"], color=[style.SERIES[0] if q < 0.05 else style.INK_MUTED for q in lag["q"]],
               width=0.6)
     ax[2].axhline(0, color=style.INK_MUTED, lw=0.6)
-    ax[2].set(xlabel="Lag (days; sleep leads at > 0)", ylabel="Within-person r (sleep, tired)",
+    ax[2].set(xlabel="Lag (days; 0 = the night before the report)", ylabel="Within-person r (sleep, tired)",
               xticks=lag["lag"])
     style.label_panels(ax)
     style.save(fig, "lifesnaps", out)
@@ -206,6 +293,19 @@ def main() -> None:
     lag.to_csv(a.out / "lagged.csv", index=False)
     print(lag.round(4).to_string(index=False))
     figure(icc, cpl, lag, a.out)
+
+    lg = logistic(study)
+    lg.to_csv(a.out / "logistic.csv", index=False)
+    print(lg.round(4).to_string(index=False))
+    mr = min_reports(study)
+    mr.to_csv(a.out / "min_reports.csv", index=False)
+    print(mr[["y", "x", "beta_within", "se_within", "p_within", "n_subjects", "n_obs"]].round(4).to_string(index=False))
+    md = missingness(study)
+    md.pooled.to_csv(a.out / "missingness.csv", index=False)
+    md.joint.to_csv(a.out / "missingness_joint.csv", index=False)
+    print(md.pooled.round(4).to_string(index=False))
+    print(md.joint.round(4).to_string(index=False))
+    print(md.message)
 
 
 if __name__ == "__main__":

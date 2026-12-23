@@ -284,8 +284,12 @@ def _pooled_logit(y: pd.Series, P: pd.DataFrame, subject: pd.Series) -> tuple[pd
     Xp = P.to_numpy(float)
     D = (subj[:, None] == people[None, :]).astype(float)
     yv = y.to_numpy(float)
-    b = _logit_fe(yv, Xp, D)
-    jack = np.array([_logit_fe(yv[subj != g], Xp[subj != g], D[subj != g][:, people != g], start=b)
+    full = _logit_fe(yv, Xp, D, all_params=True)
+    b, a = full[:k], full[k:]
+    # warm start from the full fit, person intercepts included: starting the
+    # intercepts at zero next to large slopes can make IRLS diverge
+    jack = np.array([_logit_fe(yv[subj != g], Xp[subj != g], D[subj != g][:, people != g],
+                               start=np.concatenate([b, a[people != g]]))
                      for g in people])
     dev = jack - jack.mean(axis=0)
     V = (G - 1) / G * dev.T @ dev
@@ -301,14 +305,19 @@ def _pooled_logit(y: pd.Series, P: pd.DataFrame, subject: pd.Series) -> tuple[pd
     return tab, dict(F=F, df1=k, df2=G - k, p=float(stats.f.sf(F, k, G - k)), n_subjects=G)
 
 
-def _logit_fe(y: np.ndarray, X: np.ndarray, D: np.ndarray, start: np.ndarray | None = None) -> np.ndarray:
-    """Predictor coefficients of a logistic regression with one intercept per person."""
+def _logit_fe(y: np.ndarray, X: np.ndarray, D: np.ndarray, start: np.ndarray | None = None,
+              all_params: bool = False) -> np.ndarray:
+    """Coefficients of a logistic regression with one intercept per person.
+
+    Returns the predictor coefficients, or with ``all_params`` the person
+    intercepts after them. ``start``, if given, holds both.
+    """
     A = np.column_stack([X, D])
-    s = None if start is None else np.concatenate([start, np.zeros(D.shape[1])])
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
-        fit = sm.GLM(y, A, family=sm.families.Binomial()).fit(start_params=s)
-    return np.asarray(fit.params)[:X.shape[1]]
+        fit = sm.GLM(y, A, family=sm.families.Binomial()).fit(start_params=start)
+    params = np.asarray(fit.params)
+    return params if all_params else params[:X.shape[1]]
 
 
 def _person_logit(y: pd.Series, P: pd.DataFrame, min_events: int) -> list[dict]:
