@@ -115,6 +115,7 @@ then pass the path of `daily_fitbit_sema_df_unprocessed.csv` with `--csv`.
 ```bash
 pip install karun            # core (brings wnirs from PyPI)
 pip install "karun[ml,gui]"  # plus forecasting models and the browser GUI
+pip install "karun[brain]"   # plus cortical renders of fNIRS maps and connectivity (nilearn)
 ```
 
 For development:
@@ -122,7 +123,7 @@ For development:
 ```bash
 git clone https://github.com/arahimpourjoungha/karun.git && cd karun
 python -m venv .venv && source .venv/bin/activate
-pip install -e ".[ml,dev,gui]"
+pip install -e ".[ml,dev,gui,brain]"
 pytest                               # 452 tests
 ```
 

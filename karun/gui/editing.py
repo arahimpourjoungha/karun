@@ -13,7 +13,7 @@ from typing import Mapping, Sequence
 import numpy as np
 import pandas as pd
 
-from ..align import default_rule, rule
+from ..align import effective_default, rule
 from ..core import Study
 from ..io import EMAItem, item_catalogue
 from ..io.wristband import BrandPreset, ColumnMapping
@@ -141,10 +141,10 @@ def rule_frame(study: Study, catalogue: Mapping[str, EMAItem] | None = None,
     rules = rules or {}
     if not len(study.streams):
         return pd.DataFrame(columns=RULE_COLUMNS)
-    n = study.streams.groupby(["modality", "measure"]).size()
     rows = []
-    for (modality, measure), k in n.items():
-        d = default_rule(modality, measure, catalogue or None)
+    for (modality, measure), g in study.streams.groupby(["modality", "measure"]):
+        k = len(g)
+        d = effective_default(modality, measure, g, study.sessions, catalogue or None)
         chosen = rules.get(f"{modality}:{measure}", rules.get(measure, d))
         rows.append({"modality": modality, "measure": measure, "readings": int(k), "default_rule": d,
                      "rule": chosen})

@@ -7,7 +7,8 @@ prompt, last value, rolling N-day mean); every measure has a default
 returns the features and a coverage report saying which sessions got no value
 and why.
 """
-from .align import Alignment, AlignmentWarning, align, default_rule
+from .align import Alignment, AlignmentWarning, align, default_rule, effective_default
 from .rules import RULES, Rule, rule, rule_table
 
-__all__ = ["Alignment", "AlignmentWarning", "RULES", "Rule", "align", "default_rule", "rule", "rule_table"]
+__all__ = ["Alignment", "AlignmentWarning", "RULES", "Rule", "align", "default_rule", "effective_default", "rule",
+           "rule_table"]

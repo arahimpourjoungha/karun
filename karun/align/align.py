@@ -83,14 +83,43 @@ def default_rule(modality: str, measure: str, items: Mapping[str, EMAItem] | Non
     answered at whatever hour suited the person, and a two-hour pre-session
     window is the wrong shape for that and halves coverage. Anything else is
     most likely a state-like sensor channel, and gets ``during``: the
-    wristband is assumed to be worn while the session is recorded. (When no
-    session has an end time, :func:`align` falls back to ``presession``.)
+    wristband is assumed to be worn while the session is recorded. (In
+    :func:`align`, a sensor measure with about one reading per day, such as a
+    nightly HRV summary, gets ``previous_night`` instead, and when no session
+    has an end time ``during`` falls back to ``presession``.)
     """
     if modality == EMA:
         item = (DEFAULT_ITEMS if items is None else items).get(measure)
         return item.default_rule if item is not None else "nearest"
     m = MEASURES.get(measure)
     return m.default_rule if m is not None else "during"
+
+
+def _adjust(rule_id: str, modality: str, has_end: bool, daily: bool) -> str:
+    if rule_id in ("during", "presession") and daily and modality != EMA:
+        return "previous_night"
+    if rule_id == "during" and not has_end:
+        return "presession"
+    return rule_id
+
+
+def effective_default(modality: str, measure: str, readings: pd.DataFrame | None = None,
+                      sessions: pd.DataFrame | None = None, items: Mapping[str, EMAItem] | None = None) -> str:
+    """The rule :func:`align` will use for a measure the study does not override, given its data.
+
+    :func:`default_rule` adjusted as ``align`` adjusts it: a sensor measure
+    with about one reading per day gets ``previous_night``, and ``during``
+    becomes ``presession`` when no session has an end time.
+    """
+    base = default_rule(modality, measure, items)
+    daily = False
+    if readings is not None and len(readings):
+        g = readings.assign(timestamp=pd.to_datetime(readings["timestamp"], errors="coerce"))
+        daily = _one_per_day(g)
+    has_end = True
+    if sessions is not None and len(sessions):
+        has_end = "end" in sessions and bool(pd.to_datetime(sessions["end"], errors="coerce").notna().any())
+    return _adjust(base, modality, has_end, daily)
 
 
 def align(data: Study | pd.DataFrame, sessions: pd.DataFrame | None = None,
@@ -152,7 +181,8 @@ def align(data: Study | pd.DataFrame, sessions: pd.DataFrame | None = None,
 
     cov = []
     for (modality, measure), g in streams.groupby(["modality", "measure"], sort=True):
-        specs = _resolve(rules or {}, modality, measure, items, has_end=bool(U["end"].notna().any()))
+        specs = _resolve(rules or {}, modality, measure, items, has_end=bool(U["end"].notna().any()),
+                         daily=_one_per_day(g))
         for r in specs:
             feature = measure if len(specs) == 1 else f"{measure}_{r.id}"
             stat = _statistic(r, measure)
@@ -191,15 +221,19 @@ def _session_spans(sessions: pd.DataFrame) -> pd.DataFrame:
 
 
 def _resolve(rules: Mapping[str, RuleSpec], modality: str, measure: str,
-             items: Mapping[str, EMAItem] | None, has_end: bool = True) -> list[Rule]:
+             items: Mapping[str, EMAItem] | None, has_end: bool = True, daily: bool = False) -> list[Rule]:
     spec = rules.get(f"{modality}:{measure}", rules.get(measure))
     if spec is None:
-        spec = default_rule(modality, measure, items)
-        if spec == "during" and not has_end:
+        base = default_rule(modality, measure, items)
+        spec = _adjust(base, modality, has_end, daily)
+        if spec != base and spec == "previous_night":
+            warnings.warn(f"{measure} has about one reading per day (a nightly or daily summary), so its default "
+                          f"'{base}' window would miss most sessions; using 'previous_night' instead. Choose a rule "
+                          "explicitly to override.", AlignmentWarning, stacklevel=4)
+        elif spec != base:
             warnings.warn(f"{measure}: no session has an end time, so the default 'during' window cannot be "
                           "used; falling back to 'presession' (the two hours before the start). Give session "
                           "ends, or choose a rule explicitly.", AlignmentWarning, stacklevel=4)
-            spec = "presession"
     specs = [spec] if isinstance(spec, (str, Rule)) else list(spec)
     return [rule(s) for s in specs]
 
@@ -228,6 +262,13 @@ def _warn_if_coarse(U: pd.DataFrame, r: Rule, feature: str) -> None:
                       "session times are only known to the day. The window will pick readings near a nominal "
                       "time, not the real one; supply real start times or use a day-scale rule.",
                       AlignmentWarning, stacklevel=4)
+
+
+def _one_per_day(g: pd.DataFrame) -> bool:
+    """About one reading per subject-day: a nightly or daily summary rather than a sensor stream."""
+    if g.empty:
+        return False
+    return bool(g.groupby(["subject", g["timestamp"].dt.normalize()]).size().median() <= 1)
 
 
 def _warn_if_sparse(g: pd.DataFrame, r: Rule, feature: str) -> None:

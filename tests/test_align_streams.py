@@ -182,8 +182,12 @@ def test_zoned_session_times_keep_their_wall_clock():
 
 def test_a_nightly_summary_under_a_window_rule_warns():
     nightly = _streams().query("measure == 'SleepMinutes'").assign(measure="HRV_RMSSD")
+    with pytest.warns(AlignmentWarning, match="using 'previous_night' instead"):
+        default = align(nightly, _sessions())
+    assert set(default.coverage.rule) == {"previous_night"}
+    assert len(default.features) == 2 * N_SES                  # every session has the night before it
     with pytest.warns(AlignmentWarning) as caught:
-        align(nightly, _sessions())
+        align(nightly, _sessions(), {"HRV_RMSSD": "during"})  # an explicit window rule still warns
     assert any("about one reading per day" in str(w.message) for w in caught)
     with warnings.catch_warnings():
         warnings.simplefilter("error", AlignmentWarning)
@@ -219,3 +223,13 @@ def test_sensor_default_falls_back_to_presession_without_session_ends():
         warnings.simplefilter("error", AlignmentWarning)
         explicit = align(_streams(), _sessions(), {"HeartRate": "during"}, measures=["HeartRate"])
     assert (explicit.coverage.dropna(subset=["value"]).rule == "during").all()
+
+
+def test_effective_default_matches_what_align_uses():
+    from karun.align import effective_default
+    nightly = _streams().query("measure == 'SleepMinutes'").assign(measure="HRV_RMSSD")
+    assert effective_default("wristband", "HRV_RMSSD", nightly, _sessions()) == "previous_night"
+    hr = _streams().query("measure == 'HeartRate'")
+    assert effective_default("wristband", "HeartRate", hr, _sessions()) == "during"
+    assert effective_default("wristband", "HeartRate", hr, _sessions().drop(columns="end")) == "presession"
+    assert effective_default("ema", "stress") == "nearest"

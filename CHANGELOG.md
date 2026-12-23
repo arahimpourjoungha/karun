@@ -6,6 +6,26 @@ All notable changes to `karun` (called `precisionwear` up to 0.3.2) are listed h
 
 ## [Unreleased]
 
+## [0.4.4] - 2026-12-22
+
+### Added
+- `karun.viz.brain` (optional extra `karun[brain]`, nilearn): channel values on
+  the fsaverage cortex (`surface_map`), the strongest channel-to-channel
+  connections over a translucent cortex (`connectivity_map`) and the
+  connectivity matrix ordered by region (`connectivity_matrix`). Channels are
+  moved to the nearest cortical vertex and spread with a Gaussian kernel; a
+  display convention, not a reconstruction.
+- `align.effective_default`: the rule `align` will use for a measure given its
+  data; the GUI's rule table now shows it.
+- `paper/scripts/make_brain_maps.py`: the cortical-render figure of the paper.
+
+### Changed
+- A sensor measure with about one reading per day (a nightly HRV summary, a
+  daily skin temperature) now defaults to `previous_night` instead of an
+  hour-scale window that would miss most sessions, with a warning. EMA items
+  are not affected.
+- E9 figures redrawn in 2 x 2 layouts with the rule names on the axis.
+
 ## [0.4.3] - 2026-12-22
 
 ### Changed
@@ -136,7 +156,8 @@ All notable changes to `karun` (called `precisionwear` up to 0.3.2) are listed h
   multilevel VAR, leakage-safe multimodal forecasting, and a generative
   simulator with planted ground truth.
 
-[Unreleased]: https://github.com/arahimpourjoungha/karun/compare/v0.4.3...HEAD
+[Unreleased]: https://github.com/arahimpourjoungha/karun/compare/v0.4.4...HEAD
+[0.4.4]: https://github.com/arahimpourjoungha/karun/compare/v0.4.3...v0.4.4
 [0.4.3]: https://github.com/arahimpourjoungha/karun/compare/v0.4.2...v0.4.3
 [0.4.2]: https://github.com/arahimpourjoungha/karun/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/arahimpourjoungha/karun/compare/v0.4.0...v0.4.1

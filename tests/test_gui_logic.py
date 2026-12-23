@@ -177,8 +177,10 @@ def test_rule_table_reports_defaults_and_returns_only_overrides(demo):
     row = frame.set_index("measure").loc["stressed"]
     assert row["default_rule"] == "nearest" == row["rule"]
     assert E.rules_from_frame(frame) == {}
-    frame.loc[frame["measure"] == "HRV_RMSSD", "rule"] = "previous_night"
-    assert E.rules_from_frame(frame) == {"wristband:HRV_RMSSD": "previous_night"}
+    hrv = frame.set_index("measure").loc["HRV_RMSSD"]
+    assert hrv["default_rule"] == "previous_night"          # nightly summary: the data-aware default
+    frame.loc[frame["measure"] == "HRV_RMSSD", "rule"] = "last"
+    assert E.rules_from_frame(frame) == {"wristband:HRV_RMSSD": "last"}
     with pytest.raises(KeyError):
         E.rules_from_frame(frame.assign(rule="whenever"))
 
