@@ -265,8 +265,8 @@ SPECS: dict[str, Spec] = {s.key: s for s in (
          "Reliability of within-person change (R_c) separately from reliability of between-person "
          "differences (R_1F).", _gtheory),
     Spec("change", "Change detection", "Change", "feature", ("change_detection",),
-         "Flat, drifting or shifted: the best of constant, linear trend and step per person, with a "
-         "permutation test.", _change),
+         "Flat, drifting or shifted: the best of constant, linear trend and step per person, tested "
+         "against session-to-session carry-over (an AR(1) null pooled over the study).", _change),
     Spec("growth", "Growth curve", "Change", "feature", ("growth_curve", "growth_random_slope"),
          "Population trajectory across people; a slope variance only with enough people.", _growth),
     Spec("coupling", "Within/between coupling", "Coupling", "pair",
