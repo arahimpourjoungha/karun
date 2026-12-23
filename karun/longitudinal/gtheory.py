@@ -10,7 +10,9 @@ separately from one variance decomposition,
     y(person, session, element) = mu + p + ps + c + pc + e,
 
 where ``ps`` is the person x session effect (the whole profile moving
-together on one occasion: genuine change), ``p`` the person's stable level and
+together on one occasion: occasion-level change shared by the elements, which
+includes session artefacts such as headband placement or global physiology
+as well as change in the measured state), ``p`` the person's stable level and
 ``pc`` their stable profile shape. Over k elements
 
     R_c  = var(ps) / (var(ps) + var(e)/k)
@@ -20,6 +22,14 @@ The elements are channels or edges for a map source and items for a feature
 profile, which is the classic persons x days x items design for daily-diary
 scales. Change is only separable from error because several elements
 measure the same occasion: a single scalar feature cannot give R_c.
+
+Both coefficients assume residuals independent across elements. fNIRS
+channels share systemic physiology and optodes, and network edges share
+nodes; positively correlated residuals that move the whole map are absorbed
+into ``ps`` and leave fewer effectively independent elements than k, so R_c
+over k elements is then an upper bound on how reliably the k-element average
+tracks change in the measured state (validation E2, dependent channels).
+Prefer ``Rc_single`` and read R_c(k) for large k as a ceiling.
 """
 from __future__ import annotations
 

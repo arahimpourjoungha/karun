@@ -35,6 +35,19 @@ plus person x channel). :func:`~karun.longitudinal.plan_sessions`
 fits rho from the observed curve; the curve is compared with
 ``sqrt(R(n_ref) R(k))`` at the planted rho, and the planner's rho and k*
 (sessions for reliability 0.8) with the planted ones.
+
+(g, h) Dependent channels. The G-theory model treats residuals as
+independent across elements; fNIRS channels share systemic physiology and
+optodes. Maps on the 31 long channels (10 people x 12 sessions; person,
+person x session, channel and person x channel variance 0.5, 0.5, 1 and
+0.5) get residuals of variance 1 with spatial correlation
+``exp(-d / L)`` between channel midpoints ``d`` mm apart (L = 0, 10, 20, 30
+mm) plus a session artefact of variance ``a`` shared by every channel of one
+session (a = 0, 0.25, 0.5), which the model cannot tell from a person x
+session effect. The target is the reliability with which the 31-channel
+average tracks the planted person x session (neural) change,
+``ps / (ps + a + 1'S1 / k^2)`` with ``S`` the residual covariance;
+estimated R_c over 31 channels is compared with it.
 """
 from __future__ import annotations
 
@@ -134,6 +147,54 @@ def planner(seed: int) -> tuple[list[dict], pd.DataFrame]:
     return rows, cur
 
 
+DEP_L = (0.0, 10.0, 20.0, 30.0)
+DEP_A = (0.0, 0.25, 0.5)
+
+
+def _channel_distances() -> np.ndarray:
+    from karun.viz.brain import channel_positions
+    xyz = channel_positions()[["x", "y", "z"]].to_numpy(float)
+    return np.linalg.norm(xyz[:, None] - xyz[None], axis=-1)
+
+
+def dependence(arg) -> dict:
+    from wnirs.analysis import SessionMeasure
+
+    from karun import Study
+    from karun.longitudinal import gtheory
+    L, a, seed = arg
+    rng = np.random.default_rng(seed)
+    D = _channel_distances()
+    k = len(D)
+    S = np.nan_to_num(np.exp(-D / L), nan=0.0) if L > 0 else np.eye(k)   # a channel without a position: independent
+    np.fill_diagonal(S, 1.0)
+    w, V = np.linalg.eigh(S)                 # channels sharing a midpoint make S singular
+    chol = V * np.sqrt(np.clip(w, 0, None))
+    n_sub, n_ses, var_p, var_ps, var_c, var_pc = 10, 12, 0.5, 0.5, 1.0, 0.5
+    c = rng.normal(0, np.sqrt(var_c), k)
+    maps, rows = [], []
+    for i in range(n_sub):
+        p, pc = rng.normal(0, np.sqrt(var_p)), rng.normal(0, np.sqrt(var_pc), k)
+        for j in range(n_ses):
+            y = (p + rng.normal(0, np.sqrt(var_ps)) + np.sqrt(a) * rng.normal() + c + pc
+                 + chol @ rng.standard_normal(k))
+            sb, ses = f"s{i + 1:02d}", str(j + 1)
+            maps.append(SessionMeasure(subject=sb, session=ses, measure=y, task="rest"))
+            rows.append(dict(subject=sb, session=ses, start=pd.Timestamp("2026-01-05") + pd.Timedelta(days=j),
+                             order=float(j + 1), phase=None, task="rest"))
+    sessions = pd.DataFrame(rows)
+    sessions["end"] = sessions["start"] + pd.Timedelta(minutes=30)
+    st = Study(sessions=sessions)
+    st.add_maps("fnirs", "rest", "hbo_beta", maps)
+    g = gtheory(st, ("fnirs", "rest", "hbo_beta"), rng=seed)
+    err_mean = float(S.sum()) / k**2
+    comp = g.components.set_index("component")["variance"]
+    return dict(L=L, a=a, seed=seed, k=k, Rc=g.Rc, Rc_single=g.Rc_single,
+                Rc_true=var_ps / (var_ps + a + err_mean), Rc_independent=var_ps / (var_ps + 1.0 / k),
+                k_eff=1.0 / err_mean, var_ps_est=float(comp["personSession"]),
+                var_e_est=float(comp["residual"]))
+
+
 def run(ctx: C.Context) -> dict:
     nd = ctx.n(100, 6)
     D = pd.DataFrame(ctx.map(dissociation, [(m, 1000 + i + (0 if m == "state" else 50_000))
@@ -152,7 +213,11 @@ def run(ctx: C.Context) -> dict:
     # the example curve: the study whose first person's planted rho is closest to 0.3 (a typical noisy map)
     curve = min((c for _, c in out), key=lambda c: abs(c["rho_true"].iloc[0] - 0.3))
     ctx.table(curve, "e02_curve")
-    plot(ctx, D, R, P, PL, curve)
+    DEP = pd.DataFrame(ctx.map(dependence, [(L, a, 5000 + 1000 * i + 100 * j + r) for i, L in enumerate(DEP_L)
+                                            for j, a in enumerate(DEP_A) for r in range(ctx.n(40, 3))],
+                               chunksize=4))
+    ctx.table(DEP, "e02_dependence")
+    plot(ctx, D, R, P, PL, curve, DEP)
 
     def err(df, col):
         d = df[col] - df[f"{col}_planted"]
@@ -176,11 +241,15 @@ def run(ctx: C.Context) -> dict:
                         "r": C.r4(np.corrcoef(ok["rho"], ok["rho_true"])[0, 1])},
         "planner_k_median_ratio": C.r4(np.median(ok["k_needed"] / ok["k_true"])),
         "planner_k_band_contains_planted": C.r4(within.mean()),
+        "dependence": {f"L{int(L)}_a{a}": {"Rc31_est": C.r4(q["Rc"].mean()), "Rc31_true": C.r4(q["Rc_true"].mean()),
+                                            "k_eff": C.r4(q["k_eff"].mean()),
+                                            "var_ps_est": C.r4(q["var_ps_est"].mean())}
+                       for (L, a), q in DEP.groupby(["L", "a"])},
     }
 
 
-def plot(ctx, D, R, P, PL, curve) -> None:
-    fig, axes = style.figure(2, 4, height=4.4)
+def plot(ctx, D, R, P, PL, curve, DEP) -> None:
+    fig, axes = style.figure(3, 4, height=6.6)
     colors = {"state": style.SERIES[0], "trait": style.SERIES[1]}
 
     ax = axes[0]
@@ -273,7 +342,34 @@ def plot(ctx, D, R, P, PL, curve) -> None:
     ax.set_xlabel("planted sessions for R = 0.8")
     ax.set_ylabel("planner k* (split band)")
     ax.set_title("Session planner")
-    style.label_panels(axes)
+
+    ax = axes[8]
+    for j, a in enumerate(DEP_A):
+        q = DEP[DEP.a == a].groupby("L")
+        x = q["Rc"].mean().index.to_numpy()
+        ax.plot(x, q["Rc"].mean(), color=style.SERIES[j], marker="o", ms=3, label=f"estimated, artefact {a}")
+        style.band(ax, x, q["Rc"].quantile(0.05), q["Rc"].quantile(0.95), style.SERIES[j])
+        ax.plot(x, q["Rc_true"].mean(), color=style.SERIES[j], ls="--", lw=0.9)
+    ax.plot([], [], color=style.TRUTH, ls="--", lw=0.9, label="true for neural change")
+    ax.set_xticks(DEP_L)
+    ax.set_xlabel("residual correlation length L (mm)")
+    ax.set_ylabel("R$_c$ of the 31-channel average")
+    ax.set_title("Dependent channels")
+    ax.set_ylim(0, 1.02)
+    ax.legend(loc="lower left", fontsize=5.2)
+
+    ax = axes[9]
+    q = DEP[DEP.a == 0].groupby("L")["k_eff"].mean()
+    ax.bar(np.arange(len(q)), q.to_numpy(), color=style.SERIES[0], width=0.6)
+    for x, v in enumerate(q.to_numpy()):
+        ax.text(x, v + 0.6, f"{v:.1f}", ha="center", fontsize=5.8)
+    ax.set_xticks(np.arange(len(q)), [f"{int(L)}" for L in q.index])
+    ax.set_xlabel("residual correlation length L (mm)")
+    ax.set_ylabel("effective independent channels")
+    ax.set_title("31 channels are fewer")
+    for ax in axes[10:]:
+        ax.axis("off")
+    style.label_panels(axes[:10])
     ctx.figure(fig, NAME)
 
 
