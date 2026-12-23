@@ -30,7 +30,9 @@ Planned as 0.5.0.
 ### Validation
 - E2 adds dependent channels (spatially correlated residuals and a shared
   session artefact); E3 adds a serial-correlation arm comparing the two
-  nulls; E10 labels each check by what it can show.
+  nulls; E10 labels each check by what it can show, and calls the
+  change-detection check inconclusive when neither group of people has steps
+  called above the test's 5% false-positive rate.
 
 ## [0.4.4] - 2026-12-22
 
