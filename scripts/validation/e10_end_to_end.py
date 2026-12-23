@@ -27,8 +27,8 @@ NAME = "e10_end_to_end"
 TITLE = "End to end from raw files"
 OUTPUTS = {
     "e10_end_to_end.pdf/.png": "Figure E10: maps rebuilt from raw fNIRS/EEG files vs planted maps; every recovered-vs-"
-                               "planted check of the worked example with pass/fail.",
-    "e10_checks.csv": "The worked example's comparison table: quantity, recovered, planted, ok, note.",
+                               "planted check of the worked example, labelled by what it can show.",
+    "e10_checks.csv": "The worked example's comparison table: quantity, recovered, planted, ok, note, kind.",
     "e10_alignment.csv": "Coverage of every aligned stream feature in the rebuilt study.",
 }
 
@@ -55,6 +55,7 @@ def run(ctx: C.Context) -> dict:
     with tempfile.TemporaryDirectory() as tmp:
         report, res, rebuilt = e2e.run(cfg, Path(tmp), n_perm=200 if ctx.quick else 500, fnirs_options=opts)
     sim = simulate_study(cfg)
+    report = report.assign(kind=[check_kind(r.quantity, r.recovered, r.planted, r.ok) for r in report.itertuples()])
     ctx.table(report.assign(recovered=report["recovered"].astype(str), planted=report["planted"].astype(str)),
               "e10_checks")
     ctx.table(rebuilt.alignment.summary(), "e10_alignment")
@@ -67,8 +68,38 @@ def run(ctx: C.Context) -> dict:
     return {"n_subjects": n_sub, "n_sessions": n_ses, "design": str(res["design"].id),
             "checks_passed": int(report["ok"].sum()), "checks_total": int(len(report)),
             "failed_checks": report.loc[~report["ok"], "quantity"].tolist(),
+            "checks_by_kind": {k: int(v) for k, v in report["kind"].value_counts().items()},
             "fnirs_map_r": C.r4(np.corrcoef(*pairs["fNIRS activation (HbO beta)"].to_numpy().T)[0, 1]),
             "eeg_map_r": C.r4(np.corrcoef(*pairs["EEG log10 alpha power"].to_numpy().T)[0, 1])}
+
+
+# What each check of the worked example can show. "exact" and "close" compare a
+# recovered number or label with the planted one (close: within 10%); "up to
+# scale" is a correlation with the planted values whose slope depends on units;
+# "direction" only checks a sign, an ordering or a better-than-chance result;
+# "inconclusive" marks a check that cannot fail on this design (no step was
+# detected anywhere, so stepped and other people do not differ).
+_EXACT = ("design", "design diagnostic", "lagged coupling")
+_CLOSE = ("EEG log alpha power", "fNIRS Rc", "fNIRS R1F", "EEG Rc", "EEG R1F", "treatment - baseline map")
+_SCALE = ("fNIRS map from raw",)
+_INCONCLUSIVE = ("change detection",)
+KIND_LABEL = {"exact": "exact", "close": "within 10%", "scale": "up to scale", "direction": "direction only",
+              "inconclusive": "inconclusive", "fail": "FAIL"}
+
+
+def check_kind(quantity: str, recovered, planted, ok: bool) -> str:
+    if not ok:
+        return "fail"
+    if quantity.startswith(_INCONCLUSIVE):
+        return "inconclusive"
+    if quantity.startswith(_SCALE):
+        return "scale"
+    if quantity.startswith(_EXACT):
+        return "exact" if str(recovered) == str(planted) else "fail"
+    if quantity.startswith(_CLOSE):
+        rec, pl = float(recovered), float(planted)
+        return "close" if abs(rec - pl) <= 0.10 * abs(pl) else "direction"
+    return "direction"
 
 
 def _fmt(v) -> str:
@@ -110,10 +141,11 @@ def plot(ctx, report: pd.DataFrame, pairs: dict) -> None:
         ax.text(0.0, i, q, va="center", fontsize=5.6)
         ax.text(0.62, i, _fmt(r.recovered)[:30], va="center", ha="right", fontsize=5.6)
         ax.text(0.80, i, _fmt(r.planted)[:30], va="center", ha="right", fontsize=5.6)
-        ax.text(0.99, i, "pass" if r.ok else "FAIL", va="center", ha="right", fontsize=5.8, fontweight="bold",
-                color=style.GOOD if r.ok else style.BAD)
-    ax.set_title(f"c   Recovered vs planted: {int(report['ok'].sum())} of {n} checks pass", loc="left",
-                 fontweight="bold")
+        colour = {"fail": style.BAD, "inconclusive": style.BAD, "direction": style.INK_MUTED}.get(r.kind, style.GOOD)
+        ax.text(0.99, i, KIND_LABEL[r.kind], va="center", ha="right", fontsize=5.6, fontweight="bold", color=colour)
+    counts = report["kind"].value_counts()
+    summary = ", ".join(f"{counts[k]} {KIND_LABEL[k]}" for k in KIND_LABEL if k in counts)
+    ax.set_title(f"c   Recovered vs planted, {n} checks: {summary}", loc="left", fontweight="bold")
     style.label_panels(axes)
     ctx.figure(fig, NAME)
 

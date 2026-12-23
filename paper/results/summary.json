@@ -727,6 +727,13 @@
     "checks_passed": 21,
     "checks_total": 21,
     "failed_checks": [],
+    "checks_by_kind": {
+      "direction": 10,
+      "close": 6,
+      "exact": 3,
+      "scale": 1,
+      "inconclusive": 1
+    },
     "fnirs_map_r": 0.9958,
     "eeg_map_r": 0.9976,
     "runtime_s": 190.6

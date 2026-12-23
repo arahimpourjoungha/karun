@@ -104,8 +104,8 @@ Script: `scripts/validation/e09_alignment.py`
 
 Script: `scripts/validation/e10_end_to_end.py`
 
-- `e10_end_to_end.pdf/.png`: Figure E10: maps rebuilt from raw fNIRS/EEG files vs planted maps; every recovered-vs-planted check of the worked example with pass/fail.
-- `e10_checks.csv`: The worked example's comparison table: quantity, recovered, planted, ok, note.
+- `e10_end_to_end.pdf/.png`: Figure E10: maps rebuilt from raw fNIRS/EEG files vs planted maps; every recovered-vs-planted check of the worked example, labelled by what it can show.
+- `e10_checks.csv`: The worked example's comparison table: quantity, recovered, planted, ok, note, kind.
 - `e10_alignment.csv`: Coverage of every aligned stream feature in the rebuilt study.
 
 ## E11: Multimodal forecasting
