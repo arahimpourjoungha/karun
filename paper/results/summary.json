@@ -4,7 +4,7 @@
     "jobs": 6,
     "python": "3.12.15",
     "machine": "arm64",
-    "total_runtime_s": 4295.7
+    "total_runtime_s": 4483.8
   },
   "e01_design": {
     "n_analyses": 23,
@@ -25,7 +25,7 @@
     },
     "fingerprint_perm_fpr_mean": 0.0451,
     "fingerprint_perm_fpr_max": 0.0733,
-    "runtime_s": 92.7
+    "runtime_s": 99.7
   },
   "e02_reliability": {
     "dissociation": {
@@ -164,7 +164,7 @@
         "var_ps_est": 1.1437
       }
     },
-    "runtime_s": 529.9
+    "runtime_s": 603.6
   },
   "e03_change": {
     "fpr_perm_by_sessions": {
@@ -249,7 +249,92 @@
       "n24_rho0.6": 0.617,
       "n24_rho0.8": 0.8097
     },
-    "runtime_s": 72.2
+    "robust": {
+      "het_channel|0.1/0.3/0.5/0.7|n12|rho 0-0.2: AR(1)": 0.0317,
+      "het_channel|0.1/0.3/0.5/0.7|n12|rho 0-0.2: AR(1) by group": 0.0783,
+      "het_channel|0.1/0.3/0.5/0.7|n12|rho 0-0.2: shuffle": 0.0917,
+      "het_channel|0.1/0.3/0.5/0.7|n12|rho 0.2-0.4: AR(1)": 0.0367,
+      "het_channel|0.1/0.3/0.5/0.7|n12|rho 0.2-0.4: AR(1) by group": 0.0517,
+      "het_channel|0.1/0.3/0.5/0.7|n12|rho 0.2-0.4: shuffle": 0.1267,
+      "het_channel|0.1/0.3/0.5/0.7|n12|rho 0.4-0.6: AR(1)": 0.0967,
+      "het_channel|0.1/0.3/0.5/0.7|n12|rho 0.4-0.6: AR(1) by group": 0.0617,
+      "het_channel|0.1/0.3/0.5/0.7|n12|rho 0.4-0.6: shuffle": 0.24,
+      "het_channel|0.1/0.3/0.5/0.7|n12|rho 0.6-0.8: AR(1)": 0.2033,
+      "het_channel|0.1/0.3/0.5/0.7|n12|rho 0.6-0.8: AR(1) by group": 0.095,
+      "het_channel|0.1/0.3/0.5/0.7|n12|rho 0.6-0.8: shuffle": 0.44,
+      "het_channel|0.1/0.3/0.5/0.7|n24|rho 0-0.2: AR(1)": 0.005,
+      "het_channel|0.1/0.3/0.5/0.7|n24|rho 0-0.2: AR(1) by group": 0.0483,
+      "het_channel|0.1/0.3/0.5/0.7|n24|rho 0-0.2: shuffle": 0.0867,
+      "het_channel|0.1/0.3/0.5/0.7|n24|rho 0.2-0.4: AR(1)": 0.0333,
+      "het_channel|0.1/0.3/0.5/0.7|n24|rho 0.2-0.4: AR(1) by group": 0.0683,
+      "het_channel|0.1/0.3/0.5/0.7|n24|rho 0.2-0.4: shuffle": 0.205,
+      "het_channel|0.1/0.3/0.5/0.7|n24|rho 0.4-0.6: AR(1)": 0.1083,
+      "het_channel|0.1/0.3/0.5/0.7|n24|rho 0.4-0.6: AR(1) by group": 0.0633,
+      "het_channel|0.1/0.3/0.5/0.7|n24|rho 0.4-0.6: shuffle": 0.3067,
+      "het_channel|0.1/0.3/0.5/0.7|n24|rho 0.6-0.8: AR(1)": 0.2533,
+      "het_channel|0.1/0.3/0.5/0.7|n24|rho 0.6-0.8: AR(1) by group": 0.0617,
+      "het_channel|0.1/0.3/0.5/0.7|n24|rho 0.6-0.8: shuffle": 0.5667,
+      "het_person|U(0, 0.8)|n12|rho 0-0.2: AR(1)": 0.0111,
+      "het_person|U(0, 0.8)|n12|rho 0-0.2: AR(1) by group": 0.062,
+      "het_person|U(0, 0.8)|n12|rho 0-0.2: shuffle": 0.07,
+      "het_person|U(0, 0.8)|n12|rho 0.2-0.4: AR(1)": 0.0284,
+      "het_person|U(0, 0.8)|n12|rho 0.2-0.4: AR(1) by group": 0.0472,
+      "het_person|U(0, 0.8)|n12|rho 0.2-0.4: shuffle": 0.1473,
+      "het_person|U(0, 0.8)|n12|rho 0.4-0.6: AR(1)": 0.0964,
+      "het_person|U(0, 0.8)|n12|rho 0.4-0.6: AR(1) by group": 0.0867,
+      "het_person|U(0, 0.8)|n12|rho 0.4-0.6: shuffle": 0.2597,
+      "het_person|U(0, 0.8)|n12|rho 0.6-0.8: AR(1)": 0.2165,
+      "het_person|U(0, 0.8)|n12|rho 0.6-0.8: AR(1) by group": 0.0936,
+      "het_person|U(0, 0.8)|n12|rho 0.6-0.8: shuffle": 0.4367,
+      "het_person|U(0, 0.8)|n24|rho 0-0.2: AR(1)": 0.0068,
+      "het_person|U(0, 0.8)|n24|rho 0-0.2: AR(1) by group": 0.0481,
+      "het_person|U(0, 0.8)|n24|rho 0-0.2: shuffle": 0.0771,
+      "het_person|U(0, 0.8)|n24|rho 0.2-0.4: AR(1)": 0.0307,
+      "het_person|U(0, 0.8)|n24|rho 0.2-0.4: AR(1) by group": 0.0634,
+      "het_person|U(0, 0.8)|n24|rho 0.2-0.4: shuffle": 0.2028,
+      "het_person|U(0, 0.8)|n24|rho 0.4-0.6: AR(1)": 0.1078,
+      "het_person|U(0, 0.8)|n24|rho 0.4-0.6: AR(1) by group": 0.08,
+      "het_person|U(0, 0.8)|n24|rho 0.4-0.6: shuffle": 0.395,
+      "het_person|U(0, 0.8)|n24|rho 0.6-0.8: AR(1)": 0.2348,
+      "het_person|U(0, 0.8)|n24|rho 0.6-0.8: AR(1) by group": 0.0438,
+      "het_person|U(0, 0.8)|n24|rho 0.6-0.8: shuffle": 0.5537,
+      "irregular|0.85 per day, gaps 1-7 d|n12|AR(1)": 0.0604,
+      "irregular|0.85 per day, gaps 1-7 d|n12|shuffle": 0.3104,
+      "irregular|0.85 per day, gaps 1-7 d|n24|AR(1)": 0.0558,
+      "irregular|0.85 per day, gaps 1-7 d|n24|shuffle": 0.4113,
+      "mixture|0.3|n12|null series": 0.0544,
+      "mixture|0.3|n12|rho_hat": 0.2889,
+      "mixture|0.3|n12|stepped series": 0.315,
+      "mixture|0.3|n24|null series": 0.0561,
+      "mixture|0.3|n24|rho_hat": 0.3026,
+      "mixture|0.3|n24|stepped series": 0.5533,
+      "mixture|0.6|n12|null series": 0.0628,
+      "mixture|0.6|n12|rho_hat": 0.5978,
+      "mixture|0.6|n12|stepped series": 0.2267,
+      "mixture|0.6|n24|null series": 0.0394,
+      "mixture|0.6|n24|rho_hat": 0.6139,
+      "mixture|0.6|n24|stepped series": 0.295,
+      "pool_size|4|n12|null series": 0.0833,
+      "pool_size|6|n12|null series": 0.075,
+      "pool_size|8|n12|null series": 0.0938,
+      "pool_size|10|n12|null series": 0.0633,
+      "pool_size|20|n12|null series": 0.0683,
+      "pool_size|40|n12|null series": 0.0537,
+      "spatial|0.0|n12|per person, any after BH": 0.04,
+      "spatial|0.0|n12|per person, any channel": 0.3617,
+      "spatial|0.0|n12|per test": 0.0546,
+      "spatial|0.0|n24|per person, any after BH": 0.0667,
+      "spatial|0.0|n24|per person, any channel": 0.3683,
+      "spatial|0.0|n24|per test": 0.0537,
+      "spatial|20|n12|per person, any after BH": 0.045,
+      "spatial|20|n12|per person, any channel": 0.2817,
+      "spatial|20|n12|per test": 0.0502,
+      "spatial|20|n24|per person, any after BH": 0.05,
+      "spatial|20|n24|per person, any channel": 0.2667,
+      "spatial|20|n24|per test": 0.046
+    },
+    "robust_studies_per_cell": 60,
+    "runtime_s": 73.3
   },
   "e04_growth": {
     "fixed_slope_mean_by_people": {
@@ -305,7 +390,7 @@
       "gamma": 0.3,
       "gamma_sd": 0.15
     },
-    "runtime_s": 150.3
+    "runtime_s": 153.8
   },
   "e05_coupling": {
     "planted": {
@@ -343,7 +428,7 @@
     "phase_power": 0.6667,
     "phase_fpr": 0.0433,
     "phase_fisher_fpr": 0.0533,
-    "runtime_s": 125.0
+    "runtime_s": 123.6
   },
   "e06_intervention": {
     "false_positive_rate": {
@@ -467,7 +552,7 @@
     "selection_effect_circular_minus_planted": 0.5913,
     "selection_effect_heldout_minus_planted": 0.0022,
     "selection_fold_reconstruction_ok": true,
-    "runtime_s": 662.3
+    "runtime_s": 676.4
   },
   "e07_dynamics": {
     "var_rmse_by_T": {
@@ -573,7 +658,7 @@
       "50": -0.0265,
       "100": -0.0131
     },
-    "runtime_s": 317.9
+    "runtime_s": 323.1
   },
   "e08_eeg": {
     "catalogue_mixing": {
@@ -622,7 +707,7 @@
       "plv": 0.7188,
       "wpli": 0.9199
     },
-    "runtime_s": 23.4
+    "runtime_s": 25.2
   },
   "e09_alignment": {
     "by_measure_and_rule": {
@@ -836,7 +921,7 @@
         }
       }
     },
-    "runtime_s": 19.1
+    "runtime_s": 20.7
   },
   "e10_end_to_end": {
     "n_subjects": 10,
@@ -854,7 +939,7 @@
     },
     "fnirs_map_r": 0.9958,
     "eeg_map_r": 0.9976,
-    "runtime_s": 191.1
+    "runtime_s": 192.8
   },
   "e11_forecasting": {
     "n_seeds": 5,
@@ -943,7 +1028,7 @@
     "leakage_disguised_flagged": "5/5",
     "leaky_skill_vs_ar1": 0.926,
     "oracle_skill_vs_ar1": 0.05,
-    "runtime_s": 209.4
+    "runtime_s": 218.8
   },
   "e12_fnirs_physiology": {
     "fpr": {
@@ -1030,7 +1115,7 @@
         "short": 1.0
       }
     },
-    "runtime_s": 270.5
+    "runtime_s": 273.9
   },
   "e13_autocorrelation": {
     "planted": {
@@ -1314,7 +1399,7 @@
         }
       }
     },
-    "runtime_s": 310.3
+    "runtime_s": 312.0
   },
   "e14_location_scale": {
     "planted": {
@@ -1486,7 +1571,7 @@
       "20": 0.7732,
       "50": 0.7616
     },
-    "runtime_s": 268.3
+    "runtime_s": 280.0
   },
   "e15_its_missing": {
     "its_per_person": {
@@ -1693,7 +1778,7 @@
       "mean_oracle_delta": 0.9585,
       "mean_imputation_sigma": 1.4974
     },
-    "runtime_s": 94.6
+    "runtime_s": 93.4
   },
   "e16_design_planner": {
     "a_staggered": {
@@ -2211,7 +2296,7 @@
     ],
     "e_cells_simulated": 21,
     "b_blocked_period_refusal_rate": 1.0,
-    "runtime_s": 952.9
+    "runtime_s": 976.4
   },
   "e17_r_agreement": {
     "n_replicates": 20,
@@ -2232,6 +2317,6 @@
       "lmm_hetero:se_x": "12/20: SE convention: karun uses the observed information of all parameters, nlme conditions on the variance parameters"
     },
     "py_lower_likelihood": 0,
-    "runtime_s": 36.0
+    "runtime_s": 36.9
   }
 }

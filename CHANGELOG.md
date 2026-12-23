@@ -6,7 +6,7 @@ All notable changes to `karun` (called `precisionwear` up to 0.3.2) are listed h
 
 ## [Unreleased]
 
-Planned as 0.5.2.
+## [0.5.2] - 2026-12-23
 
 ### Added
 - `change_detection(rho_pool='element')`: one AR(1) coefficient per element,
@@ -215,7 +215,8 @@ Planned as 0.5.2.
   multilevel VAR, leakage-safe multimodal forecasting, and a generative
   simulator with planted ground truth.
 
-[Unreleased]: https://github.com/arahimpourjoungha/karun/compare/v0.5.1...HEAD
+[Unreleased]: https://github.com/arahimpourjoungha/karun/compare/v0.5.2...HEAD
+[0.5.2]: https://github.com/arahimpourjoungha/karun/compare/v0.5.1...v0.5.2
 [0.5.1]: https://github.com/arahimpourjoungha/karun/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/arahimpourjoungha/karun/compare/v0.4.4...v0.5.0
 [0.4.4]: https://github.com/arahimpourjoungha/karun/compare/v0.4.3...v0.4.4

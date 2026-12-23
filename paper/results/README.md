@@ -44,6 +44,9 @@ Script: `scripts/validation/e03_change.py`
 - `e03_rates.csv`: Per scenario x n_sessions x effect: mean rate over people with 95% t interval for detection, naive BIC and correct classification.
 - `e03_serial.csv`: Per study under AR(1) noise: n_sessions, rho, scenario (null/step), pooled rho estimate, rejection rate with the shuffle and with the AR(1) null.
 - `e03_serial_rates.csv`: Per n_sessions x rho x scenario x null: mean rejection rate over studies, 95% t interval.
+- `e03_robust.csv`: Robustness of the AR(1) reference, one row per series: arm (het_person, het_channel, mixture, pool_size, irregular, spatial), setting, n_sessions, study seed, person, channel, the series' true rho, whether it carries a planted step, the pooled rho estimate, and the AR(1) and shuffle p values (shuffle only where computed).
+- `e03_robust_rates.csv`: Per arm x setting x n_sessions x group: mean rate over studies with a 95% t interval (the study is the unit), number of studies.
+- `e03_robust.pdf/.png`: Figure E3 (robustness): calibration of the AR(1) reference when rho varies between people or channels, when some series change, against the number of series pooled, with irregular spacing, and with spatially and serially correlated channels.
 
 ## E04: Growth curves and identification
 
