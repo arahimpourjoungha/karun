@@ -24,7 +24,9 @@ by a parametric bootstrap from a stationary AR(1) process. Its coefficient
 is estimated from the residuals of the best change model (so that a real
 step or trend is not mistaken for autocorrelation), pooled over the
 study's series by default, and corrected for short-series bias by indirect
-inference. ``G`` is invariant to the level and scale of the series, so the
+inference. A study-wide coefficient assumes the series share one carry-over;
+when it differs between people or elements, pool within the group that
+shares it (``rho_pool='subject'`` or ``'element'``). ``G`` is invariant to the level and scale of the series, so the
 bootstrap series need only the coefficient. Use the AR(1) null when the
 question is whether the level shifted beyond what stationary carry-over from
 session to session produces; use the shuffle when any departure from
@@ -73,11 +75,16 @@ def change_detection(study: Study, source: Source, *, task: str | None = None, n
         carry over; see the module docstring). The AR(1) process runs on
         session order whatever ``time`` is. ``p_trend`` and ``p_step`` always
         come from the shuffle.
-    rho_pool : {'study', 'subject', 'series'}
+    rho_pool : {'study', 'subject', 'element', 'series'}
         For ``null='ar1'``: estimate one coefficient for all series (the
         default; one short series hardly identifies it, and a single
-        series' estimate leaves the test liberal), one per person, or one per
-        series.
+        series' estimate leaves the test liberal), one per person (pooled
+        over that person's elements), one per element (pooled over people),
+        or one per series. A study-wide coefficient assumes the series share
+        one carry-over: where it differs between people or elements, the test
+        is liberal for the more autocorrelated series and conservative for the
+        others, and pooling within the group that shares it ('subject' or
+        'element', with at least ten series per group) restores calibration.
 
     Returns
     -------
@@ -93,8 +100,8 @@ def change_detection(study: Study, source: Source, *, task: str | None = None, n
     """
     if null not in ("shuffle", "ar1"):
         raise ValueError(f"null must be 'shuffle' or 'ar1', not {null!r}.")
-    if rho_pool not in ("study", "subject", "series"):
-        raise ValueError(f"rho_pool must be 'study', 'subject' or 'series', not {rho_pool!r}.")
+    if rho_pool not in ("study", "subject", "element", "series"):
+        raise ValueError(f"rho_pool must be 'study', 'subject', 'element' or 'series', not {rho_pool!r}.")
     T, _ = gated_table(study, source, "change_detection", task=task, override=override)
     T = T.assign(t=time_axis(T, time)).sort_values(["subject", "element", "order"], kind="stable")
     rng = np.random.default_rng(rng)
@@ -102,7 +109,7 @@ def change_detection(study: Study, source: Source, *, task: str | None = None, n
               if len(g) >= max(8, 2 * min_shift + 2)]
     rho_of: dict = {}
     if null == "ar1" and rho_pool != "series" and groups:
-        pool_key = (lambda k: None) if rho_pool == "study" else (lambda k: k[0])
+        pool_key = {"study": lambda k: None, "subject": lambda k: k[0], "element": lambda k: k[1]}[rho_pool]
         by: dict = {}
         for k, g in groups:
             by.setdefault(pool_key(k), []).append((g["value"].to_numpy(float), g["t"].to_numpy(float)))
@@ -111,7 +118,7 @@ def change_detection(study: Study, source: Source, *, task: str | None = None, n
         if fewest < MIN_POOL:
             warnings.warn(f"The AR(1) null was estimated from {fewest} series; with fewer than {MIN_POOL} the "
                           "coefficient is poorly determined and the test tends to be liberal. Pool over more "
-                          "series (rho_pool='study') or read p_change with caution.", KarunWarning, stacklevel=2)
+                          "series or read p_change with caution.", KarunWarning, stacklevel=2)
     elif null == "ar1" and rho_pool == "series":
         warnings.warn("rho_pool='series' estimates the AR(1) null from each short series alone, which leaves "
                       "the test liberal; 'study' is calibrated when sessions share one carry-over.",
@@ -120,7 +127,7 @@ def change_detection(study: Study, source: Source, *, task: str | None = None, n
     for (sb, el), g in groups:
         y, t = g["value"].to_numpy(float), g["t"].to_numpy(float)
         model, slope, at, size, p_trend, p_step = fit_series(y, t, n_perm=n_perm, min_shift=min_shift, rng=rng)
-        pooled = rho_of.get(None if rho_pool == "study" else sb) if rho_of else None
+        pooled = rho_of.get({"study": None, "subject": sb, "element": el}[rho_pool]) if rho_of else None
         p_change, bic, rho = change_test(y, t, null=null, n_perm=n_perm, min_shift=min_shift, rho=pooled, rng=rng)
         step_after = g["session"].iloc[int(at) - 1] if np.isfinite(at) else None
         rows.append([sb, el, len(g), "", False, model, slope, step_after, size, *bic, p_change, np.nan,

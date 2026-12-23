@@ -216,6 +216,58 @@ def missingness(study: kr.Study):
         return kr.missing.missingness_diagnostics(occ, treated=None, covariates=["sleep", "steps"])
 
 
+DELTAS = (-2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5, 2.0)
+
+
+def delta_adjusted(study: kr.Study, n_imp: int = 20, seed: int = 0) -> pd.DataFrame:
+    """Tipping-point analysis on the log-odds scale for the surviving within-person associations.
+
+    Days inside each person's reporting window (first to last mood report) with the predictor recorded but no
+    report are imputed from the logistic GEE of the analysis (within, between, day), with coefficients drawn from
+    their sampling distribution, after adding ``delta`` to the log-odds: delta > 0 means that people were more
+    likely to have the mood on days they did not report than the observed data predict. Each completed data set is
+    refitted and the within-person log-odds are pooled by Rubin's rules.
+    """
+    import statsmodels.api as sm
+    from scipy import stats as st
+    W = day_table(study)
+    rng = np.random.default_rng(seed)
+    rows = []
+    for y, x in SURVIVED:
+        d = W[["subject", "day", y, x]].dropna(subset=[x]).copy()
+        seen = d.dropna(subset=[y]).groupby("subject")["day"].agg(["min", "max"])
+        d = d.merge(seen, left_on="subject", right_index=True)
+        d = d[(d["day"] >= d["min"]) & (d["day"] <= d["max"])].drop(columns=["min", "max"])
+        d["z"] = (d[x] - d[x].mean()) / d[x].std()
+        d["z_between"] = d.groupby("subject")["z"].transform("mean")
+        d["z_within"] = d["z"] - d["z_between"]
+        d["day_z"] = (d["day"] - d["day"].mean()) / d["day"].std()
+        X = sm.add_constant(d[["z_within", "z_between", "day_z"]])
+        obs = d[y].notna().to_numpy()
+        fit = sm.GEE(d.loc[obs, y], X[obs], groups=d.loc[obs, "subject"], family=sm.families.Binomial(),
+                     cov_struct=sm.cov_struct.Exchangeable()).fit()
+        draws = rng.multivariate_normal(fit.params.to_numpy(), fit.cov_params().to_numpy(), n_imp)
+        for delta in DELTAS:
+            est, var = [], []
+            for b in draws:
+                yy = d[y].to_numpy().copy()
+                eta = X[~obs].to_numpy() @ b + delta
+                yy[~obs] = rng.random((~obs).sum()) < 1 / (1 + np.exp(-eta))
+                f = sm.GEE(yy, X, groups=d["subject"], family=sm.families.Binomial(),
+                           cov_struct=sm.cov_struct.Exchangeable()).fit()
+                est.append(f.params["z_within"])
+                var.append(f.bse["z_within"] ** 2)
+            est, var = np.array(est), np.array(var)
+            qbar, ubar, bvar = est.mean(), var.mean(), est.var(ddof=1)
+            T = ubar + (1 + 1 / n_imp) * bvar
+            dfr = (n_imp - 1) * (1 + ubar / ((1 + 1 / n_imp) * bvar)) ** 2
+            p = 2 * st.t.sf(abs(qbar) / np.sqrt(T), dfr)
+            rows.append(dict(y=y, x=x, delta=delta, log_odds_within=qbar, se=np.sqrt(T), p=p,
+                             n_obs=int(obs.sum()), n_imputed=int((~obs).sum()), n_subjects=d["subject"].nunique(),
+                             n_imp=n_imp))
+    return pd.DataFrame(rows)
+
+
 LABEL = {"wristband:RestingHR": "Resting HR", "wristband:HRV_RMSSD": "HRV (RMSSD)",
          "wristband:SkinTemp": "Skin temperature", "wristband:Steps": "Steps",
          "wristband:SleepMinutes": "Sleep minutes", "ema:tired": "Mood: tired", "ema:tense": "Mood: tense",
@@ -306,6 +358,9 @@ def main() -> None:
     print(md.pooled.round(4).to_string(index=False))
     print(md.joint.round(4).to_string(index=False))
     print(md.message)
+    da = delta_adjusted(study)
+    da.to_csv(a.out / "delta_adjusted.csv", index=False)
+    print(da.round(4).to_string(index=False))
 
 
 if __name__ == "__main__":

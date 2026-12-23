@@ -127,3 +127,12 @@ def test_unknown_null_or_pool_is_rejected():
         change_detection(st, "pain", null="block")
     with pytest.raises(ValueError, match="rho_pool"):
         change_detection(st, "pain", rho_pool="channel")
+
+
+def test_rho_pool_element_estimates_one_coefficient_per_element():
+    st = map_study(np.random.default_rng(5), 12, 12, 3, var_e=1.0)
+    by_element = change_detection(st, MAP_KEY, n_perm=29, rho_pool="element", rng=0)
+    study = change_detection(st, MAP_KEY, n_perm=29, rho_pool="study", rng=0)
+    assert study["rho"].nunique() == 1
+    assert (by_element.groupby("element")["rho"].nunique() == 1).all()
+    assert by_element["rho"].nunique() == 3                      # one per element, pooled over the 12 people

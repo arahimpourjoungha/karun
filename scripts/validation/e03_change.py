@@ -61,6 +61,15 @@ OUTPUTS = {
     "e03_serial.csv": "Per study under AR(1) noise: n_sessions, rho, scenario (null/step), pooled rho estimate, "
                       "rejection rate with the shuffle and with the AR(1) null.",
     "e03_serial_rates.csv": "Per n_sessions x rho x scenario x null: mean rejection rate over studies, 95% t interval.",
+    "e03_robust.csv": "Robustness of the AR(1) reference, one row per series: arm (het_person, het_channel, mixture, "
+                      "pool_size, irregular, spatial), setting, n_sessions, study seed, person, channel, the series' "
+                      "true rho, whether it carries a planted step, the pooled rho estimate, and the AR(1) and "
+                      "shuffle p values (shuffle only where computed).",
+    "e03_robust_rates.csv": "Per arm x setting x n_sessions x group: mean rate over studies with a 95% t interval "
+                            "(the study is the unit), number of studies.",
+    "e03_robust.pdf/.png": "Figure E3 (robustness): calibration of the AR(1) reference when rho varies between "
+                           "people or channels, when some series change, against the number of series pooled, "
+                           "with irregular spacing, and with spatially and serially correlated channels.",
 }
 
 SERIAL_RHO = (0.0, 0.3, 0.6, 0.8)
@@ -113,6 +122,215 @@ def serial(arg) -> dict:
                 shuffle=float(np.mean(np.array(p_sh) < 0.05)), ar1=float(np.mean(np.array(p_ar) < 0.05)))
 
 
+HET_CHANNEL_RHO = (0.1, 0.3, 0.5, 0.7)
+POOL_SIZES = (4, 6, 8, 10, 20, 40)
+
+
+def _ar1_rows(rhos: np.ndarray, n: int, rng: np.random.Generator, innov: np.ndarray | None = None) -> np.ndarray:
+    """Stationary AR(1) series, one per entry of ``rhos``, scaled to marginal SD 1. ``innov`` (series x n) overrides
+    the independent standard-normal innovations, e.g. to correlate them across channels."""
+    e = rng.standard_normal((len(rhos), n)) if innov is None else innov
+    y = np.empty_like(e)
+    y[:, 0] = e[:, 0] / np.sqrt(1 - rhos**2)
+    for i in range(1, n):
+        y[:, i] = rhos * y[:, i - 1] + e[:, i]
+    return y * np.sqrt(1 - rhos**2)[:, None]
+
+
+def robust(arg) -> pd.DataFrame:
+    """One simulated study for the robustness arms of the AR(1) reference; one row per series."""
+    from karun.longitudinal.change import change_test, pooled_ar1_rho
+    arm, setting, n, seed = arg
+    rng = np.random.default_rng(seed)
+    t = np.arange(n, dtype=float)
+    person = np.repeat(np.arange(10), 4)
+    channel = np.tile(np.arange(4), 10)
+    step = np.zeros(40, bool)
+    if arm == "het_person":                       # each person has their own rho, shared by their eight channels
+        person, channel = np.repeat(np.arange(10), 8), np.tile(np.arange(8), 10)
+        rho, step = rng.uniform(0.0, 0.8, 10)[person], np.zeros(80, bool)
+    elif arm == "het_channel":                    # each channel has its own rho, shared across people
+        rho = np.asarray(HET_CHANNEL_RHO)[channel]
+    elif arm == "mixture":                        # common rho; a quarter of the series carry a real step
+        rho = np.full(40, float(setting))
+        step[rng.choice(40, 10, replace=False)] = True
+    elif arm == "pool_size":                      # only `setting` series inform the pooled rho
+        k = int(setting)
+        rho = np.full(k, 0.6)
+        person, channel, step = np.arange(k), np.zeros(k, int), np.zeros(k, bool)
+    elif arm == "irregular":                      # CAR(1) in days, sessions 1-7 days apart, tested on session order
+        rho = np.full(40, np.nan)
+    elif arm == "spatial":                        # 10 people x 8 channels 10 mm apart; AR(1) 0.5 over sessions
+        L = float(setting)
+        person, channel = np.repeat(np.arange(10), 8), np.tile(np.arange(8), 10)
+        rho, step = np.full(80, 0.5), np.zeros(80, bool)
+    else:
+        raise ValueError(arm)
+    if arm == "irregular":
+        Y = np.empty((40, n))
+        for i in range(40):
+            gaps = rng.integers(1, 8, n - 1)
+            phi = 0.85 ** gaps
+            y = np.empty(n)
+            y[0] = rng.standard_normal()
+            for j in range(1, n):
+                y[j] = phi[j - 1] * y[j - 1] + np.sqrt(1 - phi[j - 1] ** 2) * rng.standard_normal()
+            Y[i] = y
+    elif arm == "spatial":
+        d = np.abs(np.subtract.outer(np.arange(8), np.arange(8))) * 10.0
+        S = np.exp(-d / L) if L > 0 else np.eye(8)
+        Lc = np.linalg.cholesky(S)
+        innov = np.concatenate([(Lc @ rng.standard_normal((8, n))) for _ in range(10)])
+        Y = _ar1_rows(rho, n, rng, innov)
+    else:
+        Y = _ar1_rows(rho, n, rng)
+    for i in np.flatnonzero(step):
+        m = rng.integers(int(np.ceil(0.3 * n)), int(np.floor(0.7 * n)) + 1)
+        Y[i, m:] += SERIAL_STEP
+    r = pooled_ar1_rho([(y, t) for y in Y])
+    p_ar = np.array([change_test(y, t, null="ar1", rho=r, n_perm=N_PERM, rng=rng)[0] for y in Y])
+    p_sh = (np.array([change_test(y, t, null="shuffle", n_perm=N_PERM, rng=rng)[0] for y in Y])
+            if arm in ("het_person", "het_channel", "irregular") else np.full(len(Y), np.nan))
+    # pooling within the group that shares rho: by person (8 channels) or by channel (10 people)
+    p_grp = np.full(len(Y), np.nan)
+    if arm in ("het_person", "het_channel"):
+        key = person if arm == "het_person" else channel
+        for k in np.unique(key):
+            idx = np.flatnonzero(key == k)
+            rk = pooled_ar1_rho([(Y[i], t) for i in idx])
+            for i in idx:
+                p_grp[i] = change_test(Y[i], t, null="ar1", rho=rk, n_perm=N_PERM, rng=rng)[0]
+    return pd.DataFrame(dict(arm=arm, setting=setting, n_sessions=n, seed=seed, person=person, channel=channel,
+                             rho=rho, step=step, rho_hat=r, p_ar1=p_ar, p_group=p_grp, p_shuffle=p_sh))
+
+
+def robust_rates(D: pd.DataFrame) -> pd.DataFrame:
+    """Rates per study first, then a t interval over studies (the study is the unit of replication)."""
+    from scipy.stats import false_discovery_control
+    per_study = []
+    for (arm, setting, n, seed), g in D.groupby(["arm", "setting", "n_sessions", "seed"]):
+        base = dict(arm=arm, setting=setting, n_sessions=n, seed=seed)
+        rej = g["p_ar1"] < 0.05
+        if arm in ("het_person", "het_channel"):
+            band = pd.cut(g["rho"], [-0.01, 0.2, 0.4, 0.6, 0.8], labels=["0-0.2", "0.2-0.4", "0.4-0.6", "0.6-0.8"])
+            for b, h in g.groupby(band, observed=True):
+                per_study.append(base | dict(group=f"rho {b}: AR(1)", rate=float((h["p_ar1"] < 0.05).mean())))
+                per_study.append(base | dict(group=f"rho {b}: AR(1) by group", rate=float((h["p_group"] < 0.05).mean())))
+                per_study.append(base | dict(group=f"rho {b}: shuffle", rate=float((h["p_shuffle"] < 0.05).mean())))
+        elif arm == "mixture":
+            per_study.append(base | dict(group="null series", rate=float(rej[~g["step"]].mean())))
+            per_study.append(base | dict(group="stepped series", rate=float(rej[g["step"]].mean())))
+            per_study.append(base | dict(group="rho_hat", rate=float(g["rho_hat"].iloc[0])))
+        elif arm == "pool_size":
+            per_study.append(base | dict(group="null series", rate=float(rej.mean())))
+        elif arm == "irregular":
+            per_study.append(base | dict(group="AR(1)", rate=float(rej.mean())))
+            per_study.append(base | dict(group="shuffle", rate=float((g["p_shuffle"] < 0.05).mean())))
+        elif arm == "spatial":
+            any_raw = g.groupby("person")["p_ar1"].apply(lambda p: bool((p < 0.05).any()))
+            any_bh = g.groupby("person")["p_ar1"].apply(lambda p: bool((false_discovery_control(p) < 0.05).any()))
+            per_study.append(base | dict(group="per test", rate=float(rej.mean())))
+            per_study.append(base | dict(group="per person, any channel", rate=float(any_raw.mean())))
+            per_study.append(base | dict(group="per person, any after BH", rate=float(any_bh.mean())))
+    P = pd.DataFrame(per_study)
+    out = []
+    for (arm, setting, n, grp), g in P.groupby(["arm", "setting", "n_sessions", "group"]):
+        m = C.mean_ci(g["rate"])
+        out.append(dict(arm=arm, setting=setting, n_sessions=n, group=grp, rate=m["mean"], lo=m["lo"], hi=m["hi"],
+                        n_studies=len(g)))
+    return pd.DataFrame(out)
+
+
+def plot_robust(ctx, RR: pd.DataFrame) -> None:
+    fig, axes = style.figure(2, 3, height=4.4)
+
+    def get(arm, n, group, setting=None):
+        q = RR[(RR.arm == arm) & (RR.n_sessions == n) & (RR.group == group)]
+        return q if setting is None else q[q.setting == setting]
+
+    for ax, arm, title in ((axes[0], "het_person", "rho varies between people"),
+                           (axes[1], "het_channel", "rho varies between channels")):
+        bands = ["0-0.2", "0.2-0.4", "0.4-0.6", "0.6-0.8"]
+        grp_name = "pooled within person" if arm == "het_person" else "pooled within channel"
+        for k, (nl, ls, mk, name) in enumerate((("AR(1)", "-", "o", "AR(1), pooled over study"),
+                                                 ("AR(1) by group", "-.", "D", f"AR(1), {grp_name}"),
+                                                 ("shuffle", "--", "s", "shuffle"))):
+            q = pd.concat([get(arm, 24, f"rho {b}: {nl}") for b in bands])
+            x = [bands.index(g.split()[1].rstrip(":")) for g in q["group"]]
+            ax.errorbar(x, q["rate"], yerr=C.yerr(q["rate"], q["lo"], q["hi"]), color=style.SERIES[k], ls=ls,
+                        marker=mk, ms=3, mfc="white" if nl == "shuffle" else None, label=name)
+        ax.set_ylim(0, None)
+        style.nominal(ax, 0.05)
+        ax.set_xticks(range(4), bands)
+        ax.set_xlabel("true lag-1 autocorrelation of the series")
+        ax.set_ylabel("false-positive rate")
+        ax.set_title(f"{title} (24 sessions)")
+        if arm == "het_person":
+            ax.legend(loc="upper left", fontsize=5.2)
+
+    ax = axes[2]
+    for j, n in enumerate((12, 24)):
+        for grp, ls, mk in (("null series", "-", "o"), ("stepped series", ":", "s")):
+            q = get("mixture", n, grp).sort_values("setting")
+            ax.errorbar(q["setting"].astype(float), q["rate"], yerr=C.yerr(q["rate"], q["lo"], q["hi"]),
+                        color=style.SERIES[j], ls=ls, marker=mk, ms=3, label=f"{n} sessions, {grp}")
+    style.nominal(ax, 0.05)
+    ax.set_xlabel("common autocorrelation")
+    ax.set_xticks([0.3, 0.6])
+    ax.set_ylim(0, 1.0)
+    ax.set_xlim(0.2, 0.7)
+    ax.set_ylabel("share of series detected")
+    ax.set_title("A quarter of series change")
+    ax.legend(loc="upper right", fontsize=5.2)
+
+    ax = axes[3]
+    q = get("pool_size", 12, "null series").assign(k=lambda d: d["setting"].astype(int)).sort_values("k")
+    ax.errorbar(q["k"], q["rate"], yerr=C.yerr(q["rate"], q["lo"], q["hi"]), color=style.SERIES[0], marker="o", ms=3,
+                label="12 sessions, rho 0.6")
+    style.nominal(ax, 0.05, label="nominal 5%")
+    ax.axvline(10, color=style.INK_MUTED, ls=":", lw=0.8, label="package warns below 10")
+    ax.set_ylim(0, None)
+    ax.set_xscale("log")
+    ax.set_xticks(POOL_SIZES, [str(k) for k in POOL_SIZES])
+    ax.minorticks_off()
+    ax.set_xlabel("series pooled to estimate rho")
+    ax.set_ylabel("false-positive rate")
+    ax.set_title("Number of series pooled")
+    ax.legend(loc="upper right", fontsize=5.2)
+
+    ax = axes[4]
+    for j, n in enumerate((12, 24)):
+        for k, nl in enumerate(("AR(1)", "shuffle")):
+            q = get("irregular", n, nl)
+            x = j + (k - 0.5) * 0.36
+            ax.bar(x, q["rate"], width=0.34, color=style.SERIES[k], label=nl if j == 0 else None)
+            ax.errorbar(x, q["rate"], yerr=C.yerr(q["rate"], q["lo"], q["hi"]), color=style.TRUTH, ls="none", lw=0.8)
+    style.nominal(ax, 0.05)
+    ax.set_xticks([0, 1], ["12 sessions", "24 sessions"])
+    ax.set_ylim(0, None)
+    ax.set_ylabel("false-positive rate")
+    ax.set_title("Irregular spacing (CAR(1) in days)")
+    ax.legend(loc="upper left", fontsize=5.2)
+
+    ax = axes[5]
+    groups = ("per test", "per person, any channel", "per person, any after BH")
+    for k, L in enumerate((0.0, 20.0)):
+        for j, grp in enumerate(groups):
+            q = get("spatial", 24, grp, L)
+            x = j + (k - 0.5) * 0.36
+            ax.bar(x, q["rate"], width=0.34, color=style.SERIES[k],
+                   label=("independent channels" if L == 0 else f"spatial L = {L:.0f} mm") if j == 0 else None)
+            ax.errorbar(x, q["rate"], yerr=C.yerr(q["rate"], q["lo"], q["hi"]), color=style.TRUTH, ls="none", lw=0.8)
+    style.nominal(ax, 0.05)
+    ax.set_xticks(range(3), ["per test", "per person:\nany channel", "per person:\nany after BH"])
+    ax.set_ylim(0, None)
+    ax.set_ylabel("false-positive rate")
+    ax.set_title("8 channels, rho 0.5, 24 sessions")
+    ax.legend(loc="upper left", fontsize=5.2)
+    style.label_panels(axes)
+    ctx.figure(fig, "e03_robust")
+
+
 def run(ctx: C.Context) -> dict:
     k_null, k_eff = ctx.n(24, 2), ctx.n(8, 1)
     jobs = [("null", n, 0.0, 5000 + 100 * n + r) for n in (8, 12, 16, 24, 32) for r in range(k_null)]
@@ -134,6 +352,18 @@ def run(ctx: C.Context) -> dict:
                                n_studies=len(g), rho_hat=g["rho_hat"].mean()))
     SRR = pd.DataFrame(srates)
     ctx.table(SRR, "e03_serial_rates")
+    k_rob = ctx.n(60, 3)
+    cells = [("het_person", "U(0, 0.8)", n) for n in (12, 24)] + [("het_channel", "0.1/0.3/0.5/0.7", n) for n in (12, 24)]
+    cells += [("mixture", r, n) for r in (0.3, 0.6) for n in (12, 24)]
+    cells += [("pool_size", k, 12) for k in POOL_SIZES]
+    cells += [("irregular", "0.85 per day, gaps 1-7 d", n) for n in (12, 24)]
+    cells += [("spatial", L, n) for L in (0.0, 20.0) for n in (12, 24)]
+    rjobs = [(arm, st, n, 31000 + 1000 * c + r) for c, (arm, st, n) in enumerate(cells) for r in range(k_rob)]
+    RD = pd.concat(ctx.map(robust, rjobs), ignore_index=True)
+    ctx.table(RD, "e03_robust")
+    RR = robust_rates(RD)
+    ctx.table(RR, "e03_robust_rates")
+    plot_robust(ctx, RR)
     S = pd.concat([o[0] for o in out], ignore_index=True)
     L = pd.concat([o[1] for o in out], ignore_index=True)
     ctx.table(S, "e03_series")
@@ -167,7 +397,9 @@ def run(ctx: C.Context) -> dict:
             "serial": {f"{sc}_{nl}_n{int(n)}_rho{rho}": C.r4(v) for (sc, nl, n, rho), v in
                        SRR.set_index(["scenario", "null", "n_sessions", "rho"])["rate"].items()},
             "serial_rho_hat": {f"n{int(n)}_rho{rho}": C.r4(v) for (n, rho), v in
-                               SRR[SRR.scenario == "null"].groupby(["n_sessions", "rho"])["rho_hat"].mean().items()}}
+                               SRR[SRR.scenario == "null"].groupby(["n_sessions", "rho"])["rho_hat"].mean().items()},
+            "robust": {f"{r.arm}|{r.setting}|n{int(r.n_sessions)}|{r.group}": C.r4(r.rate) for r in RR.itertuples()},
+            "robust_studies_per_cell": int(RR["n_studies"].max())}
 
 
 def plot(ctx, R, L, SRR) -> None:

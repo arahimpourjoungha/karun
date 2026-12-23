@@ -150,10 +150,22 @@ def _gtheory(study: Study, p: dict) -> Output:
     g = gtheory(study, map_key(p["map"]))
     coefs = pd.DataFrame([{"Rc": g.Rc, "R1F": g.R1F, "Rc_single": g.Rc_single, "R1F_single": g.R1F_single,
                            "n_subjects": g.n_subjects, "n_sessions": g.n_sessions, "n_elements": g.n_elements}])
-    return Output({"coefficients": coefs, "variance components": g.components, "projection": g.projection},
-                  [F.gtheory_figure(g)],
-                  [f"R_c (within-person change) = {g.Rc:.3f}; R_1F (between-person differences) = {g.R1F:.3f}.",
-                   g.note])
+    out = Output({"coefficients": coefs, "variance components": g.components, "projection": g.projection},
+                 [F.gtheory_figure(g)],
+                 [f"R_c (within-person change) = {g.Rc:.3f}; R_1F (between-person differences) = {g.R1F:.3f}.",
+                  g.note])
+    if g.n_elements > 1:
+        out.messages = [Message("warning", "note", POOLED_RELIABILITY_NOTE.format(k=g.n_elements,
+                                                                                  rc1=g.Rc_single))]
+    return out
+
+
+POOLED_RELIABILITY_NOTE = (
+    "R_c and R_1F over all {k} elements divide the residual by {k}, which assumes residuals independent across "
+    "elements. Neighbouring channels and shared physiology correlate them, so the pooled values are optimistic; "
+    "the one-element R_c ({rc1:.3f}) does not rely on that assumption. Neither separates change in the measured "
+    "state from session artefacts shared by all elements (headband placement, global physiology), which the "
+    "person x session component also contains.")
 
 
 def _change(study: Study, p: dict) -> Output:

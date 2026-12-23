@@ -311,3 +311,20 @@ def test_importing_the_package_and_gui_logic_does_not_import_streamlit():
             "karun.gui.report, karun.gui.sources; print('streamlit' in sys.modules)")
     assert subprocess.run([sys.executable, "-c", code], capture_output=True, text=True,
                           check=True).stdout.strip() == "False"
+
+
+def test_pooled_reliability_carries_its_independence_caveat(session):
+    session.run_alignment()
+    r = A.run(session.study, "gtheory", {"map": "fnirs / NBack / hbo_beta/task"}, id=1)
+    text = " ".join(m.text for m in r.messages)
+    assert "assumes residuals independent across elements" in text
+    assert "session artefacts" in text
+
+
+def test_launch_is_private_by_default_and_overridable():
+    from karun.gui import streamlit_args
+    args = streamlit_args(["--server.port", "8600"])
+    assert args[args.index("--server.address") + 1] == "localhost"
+    assert args[args.index("--browser.gatherUsageStats") + 1] == "false"
+    mine = streamlit_args(["--server.address", "0.0.0.0"])
+    assert mine.count("--server.address") == 1 and "0.0.0.0" in mine

@@ -6,6 +6,29 @@ All notable changes to `karun` (called `precisionwear` up to 0.3.2) are listed h
 
 ## [Unreleased]
 
+Planned as 0.5.2.
+
+### Added
+- `change_detection(rho_pool='element')`: one AR(1) coefficient per element,
+  pooled over people. A study-wide coefficient assumes the series share one
+  carry-over; when it differs between people or elements, pooling within the
+  group that shares it ('subject' or 'element') restores calibration (E3).
+
+### Changed
+- `karun gui` listens on localhost and turns off Streamlit's usage statistics
+  unless those options are passed explicitly.
+- The G-theory result in the interface warns that coefficients pooled over
+  elements assume independent residuals and do not separate change from
+  session artefacts shared by all elements.
+
+### Validation
+- E3 adds robustness settings for the AR(1) reference: coefficients that vary
+  between people or channels, a mixture of changing and stable series, the
+  number of series pooled, irregular session spacing, and spatially and
+  serially correlated channels with per-test and per-person error rates.
+- The LifeSnaps script adds a delta-adjusted (log-odds) sensitivity analysis
+  for missing mood reports.
+
 ## [0.5.1] - 2026-12-23
 
 ### Fixed
