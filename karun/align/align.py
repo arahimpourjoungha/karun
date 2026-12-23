@@ -82,13 +82,15 @@ def default_rule(modality: str, measure: str, items: Mapping[str, EMAItem] | Non
     the item catalogue, and an undeclared EMA item gets ``nearest``: it is
     answered at whatever hour suited the person, and a two-hour pre-session
     window is the wrong shape for that and halves coverage. Anything else is
-    most likely a state-like sensor channel, and gets ``presession``.
+    most likely a state-like sensor channel, and gets ``during``: the
+    wristband is assumed to be worn while the session is recorded. (When no
+    session has an end time, :func:`align` falls back to ``presession``.)
     """
     if modality == EMA:
         item = (DEFAULT_ITEMS if items is None else items).get(measure)
         return item.default_rule if item is not None else "nearest"
     m = MEASURES.get(measure)
-    return m.default_rule if m is not None else "presession"
+    return m.default_rule if m is not None else "during"
 
 
 def align(data: Study | pd.DataFrame, sessions: pd.DataFrame | None = None,
@@ -150,7 +152,7 @@ def align(data: Study | pd.DataFrame, sessions: pd.DataFrame | None = None,
 
     cov = []
     for (modality, measure), g in streams.groupby(["modality", "measure"], sort=True):
-        specs = _resolve(rules or {}, modality, measure, items)
+        specs = _resolve(rules or {}, modality, measure, items, has_end=bool(U["end"].notna().any()))
         for r in specs:
             feature = measure if len(specs) == 1 else f"{measure}_{r.id}"
             stat = _statistic(r, measure)
@@ -189,8 +191,15 @@ def _session_spans(sessions: pd.DataFrame) -> pd.DataFrame:
 
 
 def _resolve(rules: Mapping[str, RuleSpec], modality: str, measure: str,
-             items: Mapping[str, EMAItem] | None) -> list[Rule]:
-    spec = rules.get(f"{modality}:{measure}", rules.get(measure, default_rule(modality, measure, items)))
+             items: Mapping[str, EMAItem] | None, has_end: bool = True) -> list[Rule]:
+    spec = rules.get(f"{modality}:{measure}", rules.get(measure))
+    if spec is None:
+        spec = default_rule(modality, measure, items)
+        if spec == "during" and not has_end:
+            warnings.warn(f"{measure}: no session has an end time, so the default 'during' window cannot be "
+                          "used; falling back to 'presession' (the two hours before the start). Give session "
+                          "ends, or choose a rule explicitly.", AlignmentWarning, stacklevel=4)
+            spec = "presession"
     specs = [spec] if isinstance(spec, (str, Rule)) else list(spec)
     return [rule(s) for s in specs]
 

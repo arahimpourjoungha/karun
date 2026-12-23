@@ -15,7 +15,7 @@ SleepMinutes   previous_night          presession, previous_day
 HRV_RMSSD      previous_night          presession, previous_day
 Steps          daily_sum               presession (2 h total), same-day mean of a
                                        stream not catalogued as a count
-HeartRate      presession              same_day_mean, during
+HeartRate      during                  presession, same_day_mean
 EMA stressed   nearest                 presession, same_day_mean
 =============  ======================  =========================================
 
@@ -28,12 +28,12 @@ within-person (repeated-measures) correlation with the planted quantity.
 
 By default the simulator holds each latent state constant over a calendar
 day, so for heart rate and momentary EMA a whole-day mean is the best possible
-estimate of the day's state and beats the short default windows.
+estimate of the day's state and beats the short windows.
 
 Part 2 adds within-day variation (``StateConfig.intraday_sd``: an
 Ornstein-Uhlenbeck deviation in units of the day-to-day within-person SD,
 time constant 90 or 360 minutes) and asks which rule best tracks the stress
-state *at the session's start*. Heart rate (pre-session, during, same-day
+state *at the session's start*. Heart rate (during, pre-session, same-day
 mean) and the EMA stress item (nearest prompt, pre-session, same-day mean)
 are aligned in demo studies over a grid of within-day SDs, and each rule's
 within-person correlation with the planted momentary state is recorded.
@@ -66,14 +66,14 @@ OUTPUTS = {
 
 INTRADAY_SD = (0.0, 0.5, 1.0, 2.0, 4.0)
 INTRADAY_TAU = (90.0, 360.0)
-INTRADAY_RULES = {"HeartRate": ("presession", "during", "same_day_mean"),
+INTRADAY_RULES = {"HeartRate": ("during", "presession", "same_day_mean"),
                   "stressed": ("nearest", "presession", "same_day_mean")}
 
 RULES = {
     "SleepMinutes": ("previous_night", ["presession", "previous_day"]),
     "HRV_RMSSD": ("previous_night", ["presession", "previous_day"]),
     "Steps": ("daily_sum", ["presession", "mean, uncatalogued"]),
-    "HeartRate": ("presession", ["same_day_mean", "during"]),
+    "HeartRate": ("during", ["presession", "same_day_mean"]),
     "stressed": ("nearest", ["presession", "same_day_mean"]),
 }
 

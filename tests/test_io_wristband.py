@@ -26,7 +26,7 @@ def test_catalogue_kinds_fix_the_aggregation():
     assert set(t.loc[t.kind == "count", "aggregation"]) == {"sum"}
     assert wb.get_measure("Steps").default_rule == "daily_sum"
     assert wb.get_measure("SleepMinutes").default_rule == "previous_night"
-    assert wb.get_measure("HRV_RMSSD").default_rule == "presession"
+    assert wb.get_measure("HRV_RMSSD").default_rule == "during"
     assert wb.get_measure("NotAMeasure") is None
 
 

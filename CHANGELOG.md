@@ -6,6 +6,20 @@ All notable changes to `karun` (called `precisionwear` up to 0.3.2) are listed h
 
 ## [Unreleased]
 
+## [0.4.3] - 2026-12-22
+
+### Changed
+- Default alignment rule for heart rate, HRV, EDA and the other continuous
+  wristband channels (and for uncatalogued sensor channels) is now `during`,
+  the session itself, instead of the two hours before it. The package is built
+  for wristbands worn while the headband records, and in E9 the session window
+  tracked the state at session start better than the pre-session window
+  whenever a short window was the right choice. When no session has an end
+  time, `align` falls back to `presession` with a warning. Pass
+  `rules={"HeartRate": "presession"}` to keep the old behaviour.
+- E9 figures label `during` as the heart-rate default; their numbers are
+  unchanged.
+
 ## [0.4.2] - 2026-12-22
 
 ### Added
@@ -122,7 +136,8 @@ All notable changes to `karun` (called `precisionwear` up to 0.3.2) are listed h
   multilevel VAR, leakage-safe multimodal forecasting, and a generative
   simulator with planted ground truth.
 
-[Unreleased]: https://github.com/arahimpourjoungha/karun/compare/v0.4.2...HEAD
+[Unreleased]: https://github.com/arahimpourjoungha/karun/compare/v0.4.3...HEAD
+[0.4.3]: https://github.com/arahimpourjoungha/karun/compare/v0.4.2...v0.4.3
 [0.4.2]: https://github.com/arahimpourjoungha/karun/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/arahimpourjoungha/karun/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/arahimpourjoungha/karun/compare/v0.3.2...v0.4.0

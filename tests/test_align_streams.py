@@ -79,7 +79,8 @@ def test_defaults_follow_the_measure():
     assert default_rule("ema", "mood") == "same_day_mean"
     assert default_rule("ema", "stress") == "nearest"
     assert default_rule("ema", "never_declared") == "nearest"
-    assert default_rule("wristband", "SomeChannel") == "presession"
+    assert default_rule("wristband", "SomeChannel") == "during"
+    assert default_rule("wristband", "HeartRate") == "during"
     assert set(rule_table().rule) >= {"presession", "during", "postsession", "same_day_mean", "daily_sum",
                                       "previous_day", "previous_night", "nearest", "last", "rolling_mean"}
 
@@ -205,4 +206,16 @@ def test_study_input_adds_features():
     W = study.wide()
     assert {"wristband:HeartRate", "wristband:SleepMinutes", "ema:mood"} <= set(W.columns)
     row = W[(W.subject == "B") & (W.session == "3")].iloc[0]
-    assert row["wristband:HeartRate"] == 72.0
+    assert row["wristband:HeartRate"] == 90.0          # default: the session window
+
+
+def test_sensor_default_falls_back_to_presession_without_session_ends():
+    no_end = _sessions().drop(columns="end")
+    with pytest.warns(AlignmentWarning, match="falling back to 'presession'"):
+        res = align(_streams(), no_end, measures=["HeartRate"])
+    assert res.coverage.rule.unique().tolist() == ["presession"]
+    assert _values(res, "HeartRate")["3"] == 72.0
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", AlignmentWarning)
+        explicit = align(_streams(), _sessions(), {"HeartRate": "during"}, measures=["HeartRate"])
+    assert (explicit.coverage.dropna(subset=["value"]).rule == "during").all()

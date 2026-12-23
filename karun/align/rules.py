@@ -79,9 +79,11 @@ _R = Rule
 RULES: dict[str, Rule] = {r.id: r for r in (
     _R("presession", "Pre-session window", "start", "aggregate", (-2.0, 0.0),
        description="The two hours before the session starts: the state the person brought to the task. "
-                   "The default for heart rate, HRV and EDA."),
+                   "For a wristband not worn during recording; the fallback default when sessions have no end."),
     _R("during", "During the session", "session", "aggregate",
-       description="From session start to end. The tightest coupling, for a device worn during recording."),
+       description="From session start to end: the state during the recording itself. The default for "
+                   "heart rate, HRV, EDA and other continuous sensor channels, for a wristband worn during "
+                   "the session."),
     _R("postsession", "Post-session window", "end", "aggregate", (0.0, 2.0),
        description="The two hours after the session ends, for measures the task is expected to move."),
     _R("same_day_mean", "Same day, mean", "day", "mean",

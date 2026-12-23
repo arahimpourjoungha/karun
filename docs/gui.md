@@ -93,7 +93,7 @@ daily sum, previous day, previous night, nearest prompt, last value, rolling
 mean). *Run alignment* calls `align.align` and shows:
 
 * every `AlignmentWarning`, verbatim (a nightly HRV summary under an
-  hour-scale pre-session window, a count measure given an averaging rule, a
+  hour-scale window, a count measure given an averaging rule, a
   feature that got no value at all);
 * the coverage summary per feature and a chart of the share of sessions with a
   value, coloured by the reason for each missing one;
