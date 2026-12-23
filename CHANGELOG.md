@@ -6,7 +6,7 @@ All notable changes to `karun` (called `precisionwear` up to 0.3.2) are listed h
 
 ## [Unreleased]
 
-Planned as 0.5.0.
+## [0.5.0] - 2026-12-23
 
 ### Changed
 - `change_detection` tests change against a stationary AR(1) bootstrap by
@@ -184,7 +184,8 @@ Planned as 0.5.0.
   multilevel VAR, leakage-safe multimodal forecasting, and a generative
   simulator with planted ground truth.
 
-[Unreleased]: https://github.com/arahimpourjoungha/karun/compare/v0.4.4...HEAD
+[Unreleased]: https://github.com/arahimpourjoungha/karun/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/arahimpourjoungha/karun/compare/v0.4.4...v0.5.0
 [0.4.4]: https://github.com/arahimpourjoungha/karun/compare/v0.4.3...v0.4.4
 [0.4.3]: https://github.com/arahimpourjoungha/karun/compare/v0.4.2...v0.4.3
 [0.4.2]: https://github.com/arahimpourjoungha/karun/compare/v0.4.1...v0.4.2
