@@ -175,23 +175,25 @@ def run_intraday(ctx: C.Context) -> dict:
 
 
 def plot_intraday(ctx, D) -> None:
-    fig, axes = style.figure(1, 4, height=2.3)
+    fig, axes = style.figure(2, 2, height=4.6, sharey=True)
     panels = [(m, tau) for m in INTRADAY_RULES for tau in INTRADAY_TAU]
-    for ax, (m, tau) in zip(axes, panels):
+    names = {"HeartRate": "Heart rate", "stressed": "EMA stress item"}
+    for k, (ax, (m, tau)) in enumerate(zip(axes, panels)):
         for j, rule in enumerate(INTRADAY_RULES[m]):
             q = D[(D.measure == m) & (D.tau_minutes == tau) & (D.rule == rule)].groupby("intraday_sd")["r_now"]
             mu, se = q.mean(), q.std() / np.sqrt(q.count())
-            ax.errorbar(mu.index, mu, yerr=1.96 * se.fillna(0), color=style.SERIES[j], marker="o", ms=3, lw=1.2,
-                        capsize=0, label=rule.replace("_", " ") + (" (default)" if rule == RULES[m][0] else ""))
+            ax.errorbar(mu.index, mu, yerr=1.96 * se.fillna(0), color=style.SERIES[j], marker="o", ms=4, lw=1.4,
+                        elinewidth=0.9, label=_RULE_LABEL.get(rule, rule) + (" (default)" if rule == RULES[m][0] else ""))
         ax.set_xscale("symlog", linthresh=0.5)
         ax.set_xticks(INTRADAY_SD, [f"{v:g}" for v in INTRADAY_SD])
         ax.xaxis.set_minor_locator(NullLocator())
         ax.set_ylim(0, 1)
-        ax.set_xlabel("within-day SD / day-to-day SD")
-        ax.set_title(f"{'Heart rate' if m == 'HeartRate' else 'EMA stress'}, {int(tau)} min", fontsize=7)
-        if ax is axes[0] or ax is axes[2]:
-            ax.legend(fontsize=5, loc="lower left")
-    axes[0].set_ylabel("within-person r with\nstress at session start")
+        ax.set_title(f"{names[m]}, within-day time constant {int(tau)} min")
+        if k >= 2:
+            ax.set_xlabel("within-day SD / day-to-day SD")
+        if k % 2 == 0:
+            ax.set_ylabel("within-person r with the\nstress state at session start")
+            ax.legend(loc="lower left")
     style.label_panels(axes)
     ctx.figure(fig, "e09_intraday")
 
@@ -219,83 +221,125 @@ def run_constant(ctx: C.Context) -> dict:
     return {"by_measure_and_rule": summ, "reference": {m: R[R.measure == m]["reference"].iloc[0] for m in RULES}}
 
 
-def plot(ctx, R, P) -> None:
-    fig, axes = style.figure(1, 4, height=2.6)
-    measures = list(RULES)
-    ax = axes[0]
-    for i, m in enumerate(measures):
+def _rows(measures):
+    """y positions: a header row per measure, then one row per rule (default first)."""
+    rows, y = [], 0.0
+    for m in measures:
+        rows.append((y, m, None)); y += 0.9
         good, bad = RULES[m]
-        for j, rule in enumerate([good, *bad]):
-            q = R[(R.measure == m) & (R.rule == rule)]["coverage"]
-            ax.barh(i + (j - 1) * 0.27, q.mean(), height=0.25, color=style.SERIES[j], xerr=q.std(),
-                    error_kw=dict(lw=0.6, ecolor=style.INK))
-            ax.text(0.02, i + (j - 1) * 0.27, rule.replace("_", " "), va="center", fontsize=4.8,
-                    color="white" if q.mean() > 0.35 else style.INK)
-    ax.set_yticks(range(len(measures)), measures)
-    ax.invert_yaxis()
-    ax.set_xlim(0, 1.0)
-    ax.set_xlabel("sessions given a value")
-    ax.set_title("Coverage")
+        for rule in [good, *bad]:
+            rows.append((y, m, rule)); y += 1.0
+        y += 0.35
+    return rows
+
+
+def _rule_axis(ax, rows, x0):
+    """Rule names as tick labels, measure names as bold headers."""
+    ticks = [(y, r) for y, _, r in rows if r is not None]
+    ax.set_yticks([y for y, _ in ticks], [_RULE_LABEL.get(r, r.replace("_", " ")) for _, r in ticks])
+    for y, m, r in rows:
+        if r is None:
+            ax.text(-0.02, y, _MEASURE_LABEL[m], transform=ax.get_yaxis_transform(), ha="right", va="center",
+                    fontsize=7, fontweight="bold", color=style.INK)
+    ax.set_ylim(rows[-1][0] + 0.7, rows[0][0] - 0.6)
     ax.grid(axis="y", visible=False)
+    ax.tick_params(axis="y", length=0)
+
+
+_MEASURE_LABEL = {"SleepMinutes": "Sleep (min)", "HRV_RMSSD": "HRV (RMSSD)", "Steps": "Steps",
+                  "HeartRate": "Heart rate", "stressed": "EMA stressed"}
+_RULE_LABEL = {"mean, uncatalogued": "mean (uncatalogued)", "presession": "pre-session",
+               "same_day_mean": "same-day mean", "previous_night": "previous night", "previous_day": "previous day",
+               "daily_sum": "daily sum"}
+
+
+def _colour(m, rule):
+    return style.SERIES[0] if rule == RULES[m][0] else style.INK_MUTED
+
+
+def plot(ctx, R, P) -> None:
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+    style.use()
+    fig = plt.figure(figsize=(style.WIDTH, 6.4), layout="constrained")
+    gs = fig.add_gridspec(2, 2, height_ratios=[1.25, 1], width_ratios=[1, 1])
+    axes = [fig.add_subplot(gs[0, 0]), fig.add_subplot(gs[1, 0]), fig.add_subplot(gs[1, 1]),
+            fig.add_subplot(gs[0, 1])]
+    measures = list(RULES)
+
+    ax = axes[0]
+    rows = _rows(measures)
+    for y, m, rule in rows:
+        if rule is None:
+            continue
+        q = R[(R.measure == m) & (R.rule == rule)]["coverage"]
+        ax.barh(y, q.mean(), height=0.72, color=_colour(m, rule), alpha=1 if rule == RULES[m][0] else 0.55)
+        ax.text(min(q.mean(), 1) + 0.02, y, f"{100 * q.mean():.0f}%", va="center", fontsize=6.3,
+                color=style.INK_SECONDARY)
+    _rule_axis(ax, rows, 0)
+    ax.set_xlim(0, 1.18)
+    ax.set_xticks([0, 0.25, 0.5, 0.75, 1], ["0", "25", "50", "75", "100"])
+    ax.set_xlabel("sessions given a value (%)")
+    ax.set_title("Coverage")
 
     ax = axes[1]
-    for j, rule in enumerate(["previous_night", "presession", "previous_day"]):
+    for j, rule in enumerate(["previous_day", "previous_night", "presession"]):
         q = P[P["rule"] == rule].dropna()
+        label = f"{_RULE_LABEL.get(rule, rule.replace('_', ' '))} (n = {len(q)})"
+        colour = _colour("SleepMinutes", rule)
         if len(q):
-            ax.scatter(q["minutes_asleep"], q["aligned"], s=4, alpha=0.6 if j < 2 else 0.25, lw=0,
-                       color=style.SERIES[j], zorder=3 - j,
-                       label=f"{rule.replace('_', ' ')} (n = {len(q)})")
-        else:
-            ax.scatter([], [], color=style.SERIES[j], label=f"{rule.replace('_', ' ')}: no value")
+            ax.scatter(q["minutes_asleep"], q["aligned"], s=5 if rule != "presession" else 9, lw=0,
+                       alpha=0.35 if rule == "previous_day" else 0.8,
+                       color=style.SERIES[1] if rule == "presession" else colour, zorder=2 + j, label=label)
     style.identity(ax, 150, 720)
     ax.set_xlabel("true minutes asleep, previous night")
-    ax.set_ylabel("aligned value")
-    ax.set_title("Sleep")
-    ax.legend(loc="upper left", fontsize=5.2, markerscale=2)
+    ax.set_ylabel("aligned value (min)")
+    ax.set_title("Sleep: aligned against true")
+    ax.legend(loc="lower right", markerscale=2, handletextpad=0.2)
+    ax.set_aspect("equal")
 
     ax = axes[2]
     good, bad = RULES["Steps"]
     for j, rule in enumerate([good, *bad]):
         q = R[(R.measure == "Steps") & (R.rule == rule)]["ratio"].dropna()
-        ax.scatter(np.full(q.size, j) + np.random.default_rng(j).uniform(-0.12, 0.12, q.size), q, s=8,
-                   color=style.SERIES[j], alpha=0.7, lw=0)
+        ax.scatter(np.full(q.size, j) + np.random.default_rng(j).uniform(-0.15, 0.15, q.size), q, s=12,
+                   color=_colour("Steps", rule), alpha=0.8, lw=0)
     ax.axhline(1, color=style.TRUTH, ls="--", lw=0.8)
+    ax.text(2.45, 1.25, "true total", fontsize=6.3, ha="right", va="bottom", color=style.INK_SECONDARY)
     ax.set_yscale("log")
-    ax.set_xticks(range(3), ["daily\nsum", "2 h\nbefore", "mean of\nuncatal.\nstream"], fontsize=5.8)
-    ax.set_ylabel("aligned / true daily steps (median)")
-    ax.set_title("Steps")
+    ax.set_xlim(-0.5, 2.5)
+    ax.set_xticks(range(3), ["daily sum", "2 h before\n(total)", "mean of an\nuncatalogued\nstream"])
+    ax.grid(axis="x", visible=False)
+    ax.set_ylabel("aligned / true daily steps")
+    ax.set_title("Steps: ratio to the daily total")
 
     ax = axes[3]
     valid = [m for m in measures if m != "Steps"]
-    for i, m in enumerate(valid):
-        good, bad = RULES[m]
-        for j, rule in enumerate([good, *bad]):
-            sel = R[(R.measure == m) & (R.rule == rule)]
-            q = sel["r_within"].dropna()
-            if not len(q):
-                continue
-            ci = C.mean_ci(q)
-            y = i + (j - 1) * 0.25
-            sparse = sel["coverage"].mean() < 0.2
-            ax.errorbar(ci["mean"], y, xerr=C.yerr(ci["mean"], ci["lo"], ci["hi"]).reshape(2, 1),
-                        color=style.SERIES[j], marker="o", ms=3.5, lw=0, elinewidth=1,
-                        mfc="white" if sparse else style.SERIES[j])
-            if sparse:
-                ax.text(ci["mean"] - 0.05, y, f"{100 * sel['coverage'].mean():.0f}% of sessions", fontsize=5,
-                        ha="right", va="center", color=style.INK_SECONDARY)
-    ax.set_yticks(range(len(valid)), [f"{m}\nvs {R[R.measure == m]['reference'].iloc[0].replace('planted ', '')}"
-                                      for m in valid], fontsize=5.5)
-    ax.invert_yaxis()
+    rows = _rows(valid)
+    for y, m, rule in rows:
+        if rule is None:
+            continue
+        sel = R[(R.measure == m) & (R.rule == rule)]
+        q = sel["r_within"].dropna()
+        if not len(q):
+            continue
+        ci = C.mean_ci(q)
+        sparse = sel["coverage"].mean() < 0.2
+        colour = _colour(m, rule)
+        ax.errorbar(ci["mean"], y, xerr=C.yerr(ci["mean"], ci["lo"], ci["hi"]).reshape(2, 1), color=colour,
+                    marker="o", ms=4.5, lw=0, elinewidth=1.2, mfc="white" if sparse else colour)
+        if sparse:
+            ax.text(ci["mean"] - 0.06, y, f"only {100 * sel['coverage'].mean():.0f}% of sessions", fontsize=6.3,
+                    ha="right", va="center", color=style.INK_SECONDARY)
+    _rule_axis(ax, rows, 0)
     ax.axvline(0, color=style.INK_MUTED, lw=0.6)
-    ax.set_xlim(-0.2, 1.05)
-    ax.set_xlabel("within-person r with planted value")
+    ax.set_xlim(-0.1, 1.05)
+    ax.set_xlabel("within-person r with the planted value")
     ax.set_title("Validity of the aligned value")
-    from matplotlib.lines import Line2D
-    ax.legend(handles=[Line2D([], [], color=style.SERIES[j], marker="o", lw=0, ms=3.5, label=lab)
-                       for j, lab in enumerate(["package default", "alternative 1", "alternative 2"])],
-              loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=3, fontsize=5.2, handletextpad=0.1,
-              columnspacing=0.6)
-    style.label_panels(axes)
+    ax.legend(handles=[Line2D([], [], color=style.SERIES[0], marker="o", lw=0, ms=4.5, label="package default"),
+                       Line2D([], [], color=style.INK_MUTED, marker="o", lw=0, ms=4.5, label="alternative")],
+              loc="lower left", bbox_to_anchor=(0.0, 0.0))
+    style.label_panels([axes[0], axes[3], axes[1], axes[2]])
     ctx.figure(fig, NAME)
 
 
