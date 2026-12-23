@@ -6,6 +6,14 @@ All notable changes to `karun` (called `precisionwear` up to 0.3.2) are listed h
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-23
+
+### Fixed
+- Graphical interface: running a second analysis in a session could raise
+  `KeyError: unknown stage`, because the browser sent back the pipeline rail's
+  previous label (whose status note had changed) instead of the stage id. Such
+  a label is now mapped back to its stage.
+
 ## [0.5.0] - 2026-12-23
 
 ### Changed
@@ -184,7 +192,8 @@ All notable changes to `karun` (called `precisionwear` up to 0.3.2) are listed h
   multilevel VAR, leakage-safe multimodal forecasting, and a generative
   simulator with planted ground truth.
 
-[Unreleased]: https://github.com/arahimpourjoungha/karun/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/arahimpourjoungha/karun/compare/v0.5.1...HEAD
+[0.5.1]: https://github.com/arahimpourjoungha/karun/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/arahimpourjoungha/karun/compare/v0.4.4...v0.5.0
 [0.4.4]: https://github.com/arahimpourjoungha/karun/compare/v0.4.3...v0.4.4
 [0.4.3]: https://github.com/arahimpourjoungha/karun/compare/v0.4.2...v0.4.3
