@@ -592,11 +592,26 @@ RENDER = {"import": stage_import, "map": stage_map, "align": stage_align, "desig
           "analyses": stage_analyses, "report": stage_report}
 
 
+def stage_id(value: object) -> str:
+    """The stage id for a rail selection. The rail's labels carry a status note that changes as the session
+    advances, and the browser can send back the label it last showed instead of the stage id; such a label is
+    mapped to its stage, and anything else to the first stage."""
+    if value in ORDER:
+        return str(value)
+    text = str(value)
+    return next((s for s in ORDER if f"{ORDER.index(s) + 1}. {LABEL[s]}" in text), ORDER[0])
+
+
+def current_stage() -> str:
+    value = stage_id(st.session_state.get("stage", ORDER[0]))
+    st.session_state.stage = value
+    return value
+
+
 def main() -> None:
     st.set_page_config(page_title="karun", layout="wide")
     sess = session()
-    st.session_state.setdefault("stage", "import")
-    stage = st.session_state.stage
+    stage = current_stage()
     status = sess.status(stage)
     if status.state == "locked":
         st.header(f"{ORDER.index(stage) + 1}. {LABEL[stage]}")

@@ -111,3 +111,18 @@ def test_blocked_demo_shows_the_time_confound_and_the_refusal():
 
     at.selectbox(key="analysis").set_value("growth").run()
     assert "growth_random_slope" in plain(at.warning)                    # four people: no slope variance
+
+
+
+def test_a_stale_rail_label_is_mapped_back_to_its_stage():
+    # the browser can return the label the rail showed rather than the stage id once the label's status note
+    # has changed; that used to raise KeyError on the next run (seen after running a second analysis)
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("karun_gui_app_module", APP)
+    src = APP.read_text().replace("\nmain()\n", "\n")              # import the helpers without running the app
+    mod = importlib.util.module_from_spec(spec)
+    exec(compile(src, str(APP), "exec"), mod.__dict__)
+    assert mod.stage_id("analyses") == "analyses"
+    assert mod.stage_id("○  5. Analyses: choose an analysis") == "analyses"
+    assert mod.stage_id("✓  3. Align: 11 features") == "align"
+    assert mod.stage_id("something else") == "import"
