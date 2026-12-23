@@ -25,6 +25,20 @@ about 3 days apart); classified = detected and BIC choice a trend.
 
 (d) Step location: for steps of 1.0 and 1.5 units, the reported last
 pre-step session minus the planted one, among detected step series.
+
+(a-d) use the default AR(1) null; the simulator's session noise is
+independent, so it and the shuffle null should agree there.
+
+(e, f) Serial dependence. The simulator has no residual autocorrelation, so
+a focused generator is used: one replicate is a study of 40 series of 12 or
+24 sessions of a stationary AR(1) process (rho = 0, 0.3, 0.6, 0.8; marginal
+SD 1), either all without change (e: false-positive rate) or all with a step
+of 1.5 marginal SD at a session drawn uniformly in the middle 30-70% (f:
+detection). Each series is tested against the shuffle null and against the
+AR(1) null with the coefficient pooled over the study's 40 series
+(:func:`~karun.longitudinal.change.pooled_ar1_rho`, as ``change_detection``
+does by default). Rates are averaged within a study; intervals are t
+intervals over studies.
 """
 from __future__ import annotations
 
@@ -44,7 +58,13 @@ OUTPUTS = {
     "e03_location.csv": "Per detected step series: n_sessions, step size, reported minus planted last pre-step session.",
     "e03_rates.csv": "Per scenario x n_sessions x effect: mean rate over people with 95% t interval for detection, "
                      "naive BIC and correct classification.",
+    "e03_serial.csv": "Per study under AR(1) noise: n_sessions, rho, scenario (null/step), pooled rho estimate, "
+                      "rejection rate with the shuffle and with the AR(1) null.",
+    "e03_serial_rates.csv": "Per n_sessions x rho x scenario x null: mean rejection rate over studies, 95% t interval.",
 }
+
+SERIAL_RHO = (0.0, 0.3, 0.6, 0.8)
+SERIAL_STEP = 1.5
 
 N_PERM = 500
 
@@ -76,6 +96,23 @@ def one(arg) -> tuple[pd.DataFrame, pd.DataFrame]:
     return per, loc
 
 
+def serial(arg) -> dict:
+    from karun.longitudinal.change import ar1_series, change_test, pooled_ar1_rho
+    n, rho, scenario, seed = arg
+    rng = np.random.default_rng(seed)
+    Y = ar1_series(rho, n, 40, rng) * np.sqrt(1 - rho**2)          # marginal SD 1
+    if scenario == "step":
+        for i in range(len(Y)):
+            m = rng.integers(int(np.ceil(0.3 * n)), int(np.floor(0.7 * n)) + 1)
+            Y[i, m:] += SERIAL_STEP
+    t = np.arange(n, dtype=float)
+    r = pooled_ar1_rho([(y, t) for y in Y])
+    p_sh = [change_test(y, t, null="shuffle", n_perm=N_PERM, rng=rng)[0] for y in Y]
+    p_ar = [change_test(y, t, null="ar1", rho=r, n_perm=N_PERM, rng=rng)[0] for y in Y]
+    return dict(n_sessions=n, rho=rho, scenario=scenario, seed=seed, rho_hat=r,
+                shuffle=float(np.mean(np.array(p_sh) < 0.05)), ar1=float(np.mean(np.array(p_ar) < 0.05)))
+
+
 def run(ctx: C.Context) -> dict:
     k_null, k_eff = ctx.n(24, 2), ctx.n(8, 1)
     jobs = [("null", n, 0.0, 5000 + 100 * n + r) for n in (8, 12, 16, 24, 32) for r in range(k_null)]
@@ -84,6 +121,19 @@ def run(ctx: C.Context) -> dict:
     jobs += [("drift", n, g, 7000 + 1000 * j + 100 * n + r) for n in (12, 24)
              for j, g in enumerate((0.05, 0.1, 0.2, 0.3, 0.5)) for r in range(k_eff)]
     out = ctx.map(one, jobs)
+    k_ser = ctx.n(40, 3)
+    sjobs = [(n, rho, sc, 9000 + 1000 * i + 100 * n + 10 * (sc == "step") + r * 7919)
+             for i, rho in enumerate(SERIAL_RHO) for n in (12, 24) for sc in ("null", "step") for r in range(k_ser)]
+    SR = pd.DataFrame(ctx.map(serial, sjobs))
+    ctx.table(SR, "e03_serial")
+    srates = []
+    for (n, rho, sc), g in SR.groupby(["n_sessions", "rho", "scenario"]):
+        for nl in ("shuffle", "ar1"):
+            m = C.mean_ci(g[nl])
+            srates.append(dict(n_sessions=n, rho=rho, scenario=sc, null=nl, rate=m["mean"], lo=m["lo"], hi=m["hi"],
+                               n_studies=len(g), rho_hat=g["rho_hat"].mean()))
+    SRR = pd.DataFrame(srates)
+    ctx.table(SRR, "e03_serial_rates")
     S = pd.concat([o[0] for o in out], ignore_index=True)
     L = pd.concat([o[1] for o in out], ignore_index=True)
     ctx.table(S, "e03_series")
@@ -100,7 +150,7 @@ def run(ctx: C.Context) -> dict:
     R0 = R[(R.scenario == "null") & R.n_sessions.isin([12, 24])]
     R = pd.concat([R, R0.assign(scenario="step"), R0.assign(scenario="drift")], ignore_index=True)
     ctx.table(R, "e03_rates")
-    plot(ctx, R, L)
+    plot(ctx, R, L, SRR)
 
     null = R[R.scenario == "null"].set_index("n_sessions")
     step = R[R.scenario == "step"].set_index(["n_sessions", "size"])
@@ -113,14 +163,18 @@ def run(ctx: C.Context) -> dict:
             "power_drift_0.2_per_week": {int(n): C.r4(drift.loc[(n, 0.2), "detect"]) for n in (12, 24)},
             "drift_classified_as_trend_0.2": {int(n): C.r4(drift.loc[(n, 0.2), "correct"]) for n in (12, 24)},
             "step_location_exact": {int(n): C.r4((g["error"] == 0).mean()) for n, g in Lb.groupby("n_sessions")},
-            "step_location_within_1": {int(n): C.r4((g["error"].abs() <= 1).mean()) for n, g in Lb.groupby("n_sessions")}}
+            "step_location_within_1": {int(n): C.r4((g["error"].abs() <= 1).mean()) for n, g in Lb.groupby("n_sessions")},
+            "serial": {f"{sc}_{nl}_n{int(n)}_rho{rho}": C.r4(v) for (sc, nl, n, rho), v in
+                       SRR.set_index(["scenario", "null", "n_sessions", "rho"])["rate"].items()},
+            "serial_rho_hat": {f"n{int(n)}_rho{rho}": C.r4(v) for (n, rho), v in
+                               SRR[SRR.scenario == "null"].groupby(["n_sessions", "rho"])["rho_hat"].mean().items()}}
 
 
-def plot(ctx, R, L) -> None:
-    fig, axes = style.figure(1, 4, height=2.3)
+def plot(ctx, R, L, SRR) -> None:
+    fig, axes = style.figure(2, 3, height=4.4)
     ax = axes[0]
     q = R[R.scenario == "null"].sort_values("n_sessions")
-    for col, c, name in (("detect", style.SERIES[0], "permutation p < .05"), ("naive", style.SERIES[1], "BIC picks change")):
+    for col, c, name in (("detect", style.SERIES[0], "test p < .05"), ("naive", style.SERIES[1], "BIC picks change")):
         ax.errorbar(q["n_sessions"], q[col], yerr=C.yerr(q[col], q[f"{col}_lo"], q[f"{col}_hi"]), color=c,
                     marker="o", ms=3, label=name)
     style.nominal(ax, 0.05, label="nominal 5%")
@@ -162,6 +216,24 @@ def plot(ctx, R, L) -> None:
     ax.set_ylabel("share of detected steps")
     ax.set_title("Step location, size ≥ 1")
     ax.legend(loc="upper right", fontsize=5.5)
+
+    for ax, sc, ylab, title in ((axes[4], "null", "false-positive rate (no change)", "Serial correlation: null"),
+                                (axes[5], "step", f"detected (step {SERIAL_STEP} SD)", "Serial correlation: step")):
+        for j, n in enumerate((12, 24)):
+            for nl, ls, name in (("ar1", "-", "AR(1) null"), ("shuffle", "--", "shuffle")):
+                q = SRR[(SRR.scenario == sc) & (SRR.n_sessions == n) & (SRR.null == nl)].sort_values("rho")
+                ax.errorbar(q["rho"], q["rate"], yerr=C.yerr(q["rate"], q["lo"], q["hi"]), color=style.SERIES[j],
+                            ls=ls, marker="o" if nl == "ar1" else "s", ms=3, mfc="white" if nl == "shuffle" else None,
+                            label=f"{n} sessions, {name}")
+        if sc == "null":
+            style.nominal(ax, 0.05, label="nominal 5%")
+        ax.set_ylim(0, 1.02 if sc == "step" else None)
+        ax.set_xticks(SERIAL_RHO)
+        ax.set_xlabel("residual autocorrelation (lag 1)")
+        ax.set_ylabel(ylab)
+        ax.set_title(title)
+        if sc == "null":
+            ax.legend(loc="upper left", fontsize=5.2)
     style.label_panels(axes)
     ctx.figure(fig, NAME)
 

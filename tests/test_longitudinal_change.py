@@ -85,3 +85,45 @@ def test_refusals():
                       "value": rng.normal(size=10)})
     with pytest.raises(DesignError, match="time order"):
         change_detection(Study(features=f), "pain")
+
+
+def _ar1_rows(rng, n_subjects, n_sessions, rho):
+    from karun.longitudinal.change import ar1_series
+    return ar1_series(rho, n_sessions, n_subjects, rng)
+
+
+def test_ar1_null_is_calibrated_under_serial_correlation_where_the_shuffle_is_not():
+    rng = np.random.default_rng(11)
+    st = _series_study(_ar1_rows(rng, 150, 16, 0.6))
+    ar1 = change_detection(st, "pain", n_perm=199, rng=1)
+    shuffle = change_detection(st, "pain", n_perm=199, null="shuffle", rng=1)
+    assert ar1["rho"].nunique() == 1 and 0.4 <= ar1["rho"].iloc[0] <= 0.8   # one pooled coefficient
+    assert (ar1["p_change"] < 0.05).mean() <= 0.14     # one study: the pooled rho varies between studies
+    assert (shuffle["p_change"] < 0.05).mean() >= 0.2
+    assert shuffle["rho"].isna().all()
+
+
+def test_ar1_null_keeps_power_without_serial_correlation():
+    rng = np.random.default_rng(12)
+    Y = rng.normal(0, 1, (60, 20))
+    Y[:30, 10:] += 2.0
+    out = change_detection(_series_study(Y), "pain", n_perm=199, rng=2)
+    stepped = out["subject"].isin(out["subject"].unique()[:30])
+    assert (out.loc[stepped, "p_change"] < 0.05).mean() >= 0.7
+    assert (out.loc[~stepped, "p_change"] < 0.05).mean() <= 0.15
+
+
+def test_ar1_null_warns_when_too_few_series_are_pooled():
+    rng = np.random.default_rng(13)
+    with pytest.warns(UserWarning, match="estimated from 3 series"):
+        change_detection(_series_study(rng.normal(size=(3, 12))), "pain", n_perm=49, rng=0)
+    with pytest.warns(UserWarning, match="rho_pool='series'"):
+        change_detection(_series_study(rng.normal(size=(12, 12))), "pain", n_perm=49, rho_pool="series", rng=0)
+
+
+def test_unknown_null_or_pool_is_rejected():
+    st = _series_study(np.random.default_rng(14).normal(size=(2, 12)))
+    with pytest.raises(ValueError, match="null"):
+        change_detection(st, "pain", null="block")
+    with pytest.raises(ValueError, match="rho_pool"):
+        change_detection(st, "pain", rho_pool="channel")
