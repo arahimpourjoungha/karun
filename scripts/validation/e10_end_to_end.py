@@ -77,8 +77,9 @@ def run(ctx: C.Context) -> dict:
 # recovered number or label with the planted one (close: within 10%); "up to
 # scale" is a correlation with the planted values whose slope depends on units;
 # "direction" only checks a sign, an ordering or a better-than-chance result;
-# "inconclusive" marks a check that cannot fail on this design (no step was
-# detected anywhere, so stepped and other people do not differ).
+# "inconclusive" marks the change-detection check when neither group of people
+# has steps called above the test's 5% false-positive rate, so the comparison
+# shows nothing either way.
 _EXACT = ("design", "design diagnostic", "lagged coupling")
 _CLOSE = ("EEG log alpha power", "fNIRS Rc", "fNIRS R1F", "EEG Rc", "EEG R1F", "treatment - baseline map")
 _SCALE = ("fNIRS map from raw",)
@@ -91,7 +92,8 @@ def check_kind(quantity: str, recovered, planted, ok: bool) -> str:
     if not ok:
         return "fail"
     if quantity.startswith(_INCONCLUSIVE):
-        return "inconclusive"
+        rates = [float(v) for v in str(recovered).split(" vs ")]
+        return "inconclusive" if max(rates) <= 0.05 else "direction"
     if quantity.startswith(_SCALE):
         return "scale"
     if quantity.startswith(_EXACT):

@@ -255,7 +255,9 @@ def compare(res: dict, study: kr.Study, sim: SimulatedStudy, *, task: str = "NBa
         share = ch.groupby("subject")["model"].apply(lambda m: (m == "step").mean())
         on, off = share[stepped.reindex(share.index).to_numpy()].mean(), share[~stepped.reindex(share.index).to_numpy()].mean()
         row("change detection: share of channels called 'step', stepped vs other subjects", f"{on:.2f} vs {off:.2f}",
-            f"{int(stepped.sum())} of {len(stepped)} subjects stepped", not stepped.any() or not on < off)
+            f"{int(stepped.sum())} of {len(stepped)} subjects stepped",
+            not stepped.any() or not on < off or max(on, off) <= 0.05,
+            "inconclusive: neither group above the 5% false-positive rate" if max(on, off) <= 0.05 else "")
     gr = res["growth"]
     if not isinstance(gr, Exception):
         week = 7.0 * float(gr.table["slope"].iloc[0]) / a

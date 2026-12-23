@@ -42,6 +42,8 @@ Script: `scripts/validation/e03_change.py`
 - `e03_series.csv`: Per person x scenario: scenario (null/step/drift), n_sessions, effect size, rate of p<.05 detection, naive BIC rate, correct-model rate, n_series.
 - `e03_location.csv`: Per detected step series: n_sessions, step size, reported minus planted last pre-step session.
 - `e03_rates.csv`: Per scenario x n_sessions x effect: mean rate over people with 95% t interval for detection, naive BIC and correct classification.
+- `e03_serial.csv`: Per study under AR(1) noise: n_sessions, rho, scenario (null/step), pooled rho estimate, rejection rate with the shuffle and with the AR(1) null.
+- `e03_serial_rates.csv`: Per n_sessions x rho x scenario x null: mean rejection rate over studies, 95% t interval.
 
 ## E04: Growth curves and identification
 

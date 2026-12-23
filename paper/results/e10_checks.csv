@@ -8,7 +8,7 @@ fNIRS fingerprint accuracy,0.7166666666666667,chance 0.09,True,p = 0.002,directi
 "EEG Rc (one channel), raw / planted",0.38421572757780187,0.38835008355841566,True,from the simulated maps directly: 0.38,close
 "EEG R1F (one channel), raw / planted",0.6198688120406718,0.6667229656271983,True,from the simulated maps directly: 0.63,close
 EEG fingerprint accuracy,0.425,chance 0.09,True,p = 0.002,direction
-"change detection: share of channels called 'step', stepped vs other subjects",0.00 vs 0.00,2 of 10 subjects stepped,True,,inconclusive
+"change detection: share of channels called 'step', stepped vs other subjects",0.00 vs 0.02,2 of 10 subjects stepped,True,inconclusive: neither group above the 5% false-positive rate,inconclusive
 linear trend of OFC activation per week (rescaled),0.09331759009752245,0.1434240751489539,True,planted growth term alone 0.05; the rest is treatment-driven state change and step changes,direction
 "within-person coupling sign, activation ~ ema:mood",0.2271995220490535,1.0,True,p = 0.000822,direction
 "within-person coupling sign, activation ~ ema:stress",-0.28213859226073823,-1.0,True,p = 0.00114,direction
