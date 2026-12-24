@@ -114,6 +114,7 @@ def test_impulse_response_matches_matrix_powers_and_orthogonalisation():
 
 
 def test_lasso_zeros_null_edges_and_ridge_shrinks():
+    pytest.importorskip("sklearn")  # the [ml] extra
     rng = np.random.default_rng(8)
     Y = simulate_var(A3, 300, rng)
     Y = (Y - Y.mean(0)) / Y.std(0)
@@ -170,3 +171,14 @@ def test_surrogate_resolution_warning_for_short_series():
         warnings.simplefilter("always", SmallSampleWarning)
         g = granger_tests(f, method="surrogate")
     assert g.p[g.source != g.target].min() >= 1 / 16
+
+
+def test_lasso_without_scikit_learn_names_the_extra(monkeypatch):
+    import importlib.util
+
+    from karun.errors import MissingExtraError
+    real = importlib.util.find_spec
+    monkeypatch.setattr(importlib.util, "find_spec", lambda name, *a: None if name == "sklearn" else real(name, *a))
+    Y = np.random.default_rng(0).normal(size=(40, 2))
+    with pytest.raises(MissingExtraError, match=r"karun\[ml\]"):
+        fit_var(Y, penalty="lasso", alpha="bic")

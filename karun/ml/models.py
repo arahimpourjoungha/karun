@@ -31,6 +31,7 @@ from typing import Sequence
 import numpy as np
 import pandas as pd
 
+from ..errors import require_extra
 from .dataset import HISTORY, Dataset, parse_feature
 
 IDIOGRAPHIC_KINDS = ("value", "missing", "known")
@@ -58,6 +59,7 @@ class _Prep:
 
 
 def _ridge(X: np.ndarray, y: np.ndarray, alphas: Sequence[float], fit_intercept: bool = True):
+    require_extra("sklearn", "ml", "The forecasting models")
     from sklearn.linear_model import RidgeCV
     return RidgeCV(alphas=alphas, fit_intercept=fit_intercept).fit(X, y)
 
@@ -66,6 +68,7 @@ def _enet(X: np.ndarray, y: np.ndarray, l1_ratio: Sequence[float], folds: int):
     """Elastic net with forward-chaining CV. Coordinate descent often stops just short of its tolerance at
     the weakest penalties on a few dozen rows; those penalties are not the ones selected, so the
     convergence warnings are silenced rather than reported for every fold."""
+    require_extra("sklearn", "ml", "The forecasting models")
     from sklearn.exceptions import ConvergenceWarning
     from sklearn.linear_model import ElasticNetCV
     from sklearn.model_selection import TimeSeriesSplit
@@ -258,6 +261,7 @@ class PooledBoosting(_Pooled):
     idiographic: bool = field(default=False, init=False)
 
     def fit(self, X: pd.DataFrame, y: np.ndarray, subjects: np.ndarray) -> "PooledBoosting":
+        require_extra("sklearn", "ml", "PooledBoosting")
         from sklearn.ensemble import HistGradientBoostingRegressor
         self.est_ = HistGradientBoostingRegressor(
             max_iter=self.max_iter, learning_rate=self.learning_rate, max_leaf_nodes=self.max_leaf_nodes,

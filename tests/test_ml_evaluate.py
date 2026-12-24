@@ -7,6 +7,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
+pytest.importorskip("sklearn")  # the [ml] extra
+
 from karun.ml import (IdiographicLinear, PooledBoosting, PooledLinear, benchmark, compare, daily_panel,
                               evaluate, make_dataset, summarise_skill)
 

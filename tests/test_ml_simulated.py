@@ -23,6 +23,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
+pytest.importorskip("sklearn")  # the [ml] extra
+
 from karun.ml import (IdiographicLinear, PooledLinear, evaluate, expected_states, modality_ablation,
                               permutation_importance)
 

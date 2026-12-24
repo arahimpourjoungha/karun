@@ -6,6 +6,18 @@ All notable changes to `karun` (called `precisionwear` up to 0.3.2) are listed h
 
 ## [Unreleased]
 
+### Fixed
+- Without the `[ml]` extra, the forecasting models, `SequenceModel` and
+  `fit_var(..., penalty="lasso")` now raise `MissingExtraError` (an
+  `ImportError`) naming `pip install "karun[ml]"`, instead of a bare
+  `ModuleNotFoundError`; the tests that need the extra are skipped when it is
+  absent. Found by installing 0.5.3 from PyPI into a fresh environment
+  without extras.
+
+### Changed
+- The E2 validation figure is split in two: the session-planning panels are
+  now `e02_reliability_planning`.
+
 ## [0.5.3] - 2026-12-23
 
 ### Changed

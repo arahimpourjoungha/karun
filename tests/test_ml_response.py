@@ -5,6 +5,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
+pytest.importorskip("sklearn")  # the [ml] extra
+
 from karun.ml import daily_panel, evaluate_response, response_table
 
 from helpers_ml import MOOD, simulated

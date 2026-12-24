@@ -17,6 +17,8 @@ SUITE = ROOT / "scripts" / "validation"
 
 @pytest.mark.skipif(os.environ.get("KARUN_SKIP_SLOW") == "1", reason="slow smoke run disabled")
 def test_quick_run_produces_every_file(tmp_path):
+    pytest.importorskip("sklearn")  # E11 needs the [ml] extra
+    pytest.importorskip("torch")
     sys.path.insert(0, str(SUITE))
     try:
         import run_all

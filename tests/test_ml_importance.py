@@ -4,6 +4,8 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
+pytest.importorskip("sklearn")  # the [ml] extra
+
 from karun.ml import (PooledLinear, daily_panel, evaluate, make_dataset, modality_ablation,
                               permutation_importance)
 

@@ -47,6 +47,8 @@ STATIC_KINDS = ("between", "known", "age")
 
 
 def _torch():
+    from ..errors import require_extra
+    require_extra("torch", "ml", "SequenceModel")
     import torch
     from torch import nn
     from wnirs.ml.models import MaskedPool

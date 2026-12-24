@@ -49,4 +49,19 @@ class InsufficientDataError(KarunError, ValueError):
     """The analysis is defined for this design, but the data are too few to estimate it."""
 
 
-__all__ = ["InsufficientDataError", "KarunError", "KarunWarning"]
+class MissingExtraError(KarunError, ImportError):
+    """An optional dependency is not installed; the message names the extra that provides it."""
+
+
+def require_extra(module: str, extra: str, what: str) -> None:
+    """Raise :class:`MissingExtraError` unless ``module`` can be imported.
+
+    ``what`` names the feature that needs it, e.g. ``"penalty='lasso'"``.
+    """
+    import importlib.util
+    if importlib.util.find_spec(module) is None:
+        raise MissingExtraError(f"{what} needs the optional package {module!r}; "
+                                f"install it with: pip install \"karun[{extra}]\"")
+
+
+__all__ = ["InsufficientDataError", "KarunError", "KarunWarning", "MissingExtraError", "require_extra"]

@@ -125,6 +125,8 @@ def _estimate(Y: np.ndarray, X: np.ndarray, penalty: Penalty, alpha: float | str
         D[0, 0] = 0.0
         return np.linalg.solve(Xc.T @ Xc + D, Xc.T @ Y)
     if penalty == "lasso":
+        from ..errors import require_extra
+        require_extra("sklearn", "ml", "penalty='lasso'")
         from sklearn.linear_model import Lasso, LassoLarsIC
         B = np.empty((q + 1, Y.shape[1]))
         for k in range(Y.shape[1]):
