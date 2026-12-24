@@ -162,10 +162,11 @@ def _gtheory(study: Study, p: dict) -> Output:
 
 POOLED_RELIABILITY_NOTE = (
     "R_c and R_1F over all {k} elements divide the residual by {k}, which assumes residuals independent across "
-    "elements. Neighbouring channels and shared physiology correlate them, so the pooled values are optimistic; "
-    "the one-element R_c ({rc1:.3f}) does not rely on that assumption. Neither separates change in the measured "
-    "state from session artefacts shared by all elements (headband placement, global physiology), which the "
-    "person x session component also contains.")
+    "elements. Neighbouring channels and shared physiology correlate them, so the pooled values are optimistic. "
+    "The one-element R_c ({rc1:.3f}) avoids the assumed noise reduction from averaging, but it can still be "
+    "inflated, because correlated residuals and session artefacts shared by all elements (headband placement, "
+    "global physiology) both enter the person x session component. That component cannot separate change in the "
+    "measured state from such artefacts.")
 
 
 def _change(study: Study, p: dict) -> Output:
@@ -222,7 +223,11 @@ def _intervention(study: Study, p: dict) -> Output:
     if ml.ok:
         tables["multilevel phase effect (time modelled)"] = ml.value
     summary = [d.message,
-               f"Pooled r(phase, time) = {d.pooled_r:.2f}; staggered: {d.staggered}; confounded: {d.confounded}."]
+               f"Pooled r(phase, time) = {d.pooled_r:.2f}; switches staggered: {'yes' if d.staggered else 'no'}; "
+               f"shared period effects estimable by design: {'no' if d.confounded else 'yes'}.",
+               "Estimability by design is not absence of confounding: separating treatment from time still "
+               "assumes that the period model fits the shared time course and that when a person starts treatment "
+               "does not depend on how that person is changing."]
     return Output(tables, [F.intervention_figure(eff, d)], summary, ml.all_messages())
 
 

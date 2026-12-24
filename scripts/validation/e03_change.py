@@ -265,8 +265,7 @@ def plot_robust(ctx, RR: pd.DataFrame) -> None:
         ax.set_xlabel("true lag-1 autocorrelation of the series")
         ax.set_ylabel("false-positive rate")
         ax.set_title(f"{title} (24 sessions)")
-        if arm == "het_person":
-            ax.legend(loc="upper left", fontsize=5.2)
+        ax.legend(loc="upper left", fontsize=5.2)
 
     ax = axes[2]
     for j, n in enumerate((12, 24)):
@@ -322,10 +321,10 @@ def plot_robust(ctx, RR: pd.DataFrame) -> None:
                    label=("independent channels" if L == 0 else f"spatial L = {L:.0f} mm") if j == 0 else None)
             ax.errorbar(x, q["rate"], yerr=C.yerr(q["rate"], q["lo"], q["hi"]), color=style.TRUTH, ls="none", lw=0.8)
     style.nominal(ax, 0.05)
-    ax.set_xticks(range(3), ["per test", "per person:\nany channel", "per person:\nany after BH"])
+    ax.set_xticks(range(3), ["per test", "people with any\nfalse rejection", "same, BH\nwithin person"])
     ax.set_ylim(0, None)
     ax.set_ylabel("false-positive rate")
-    ax.set_title("8 channels, rho 0.5, 24 sessions")
+    ax.set_title("8 channels, rho 0.5, all null")
     ax.legend(loc="upper left", fontsize=5.2)
     style.label_panels(axes)
     ctx.figure(fig, "e03_robust")

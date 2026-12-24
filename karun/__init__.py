@@ -34,7 +34,7 @@ from .errors import InsufficientDataError, KarunError, KarunWarning
 if TYPE_CHECKING:
     import pandas as pd
 
-__version__ = "0.5.2"
+__version__ = "0.5.3"
 
 SUBPACKAGES = ("align", "conventions", "coupling", "design", "dynamics", "eeg", "fnirs", "intervention", "io",
                "longitudinal", "missing", "ml", "planning", "simulate")

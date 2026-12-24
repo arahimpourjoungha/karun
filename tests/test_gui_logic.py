@@ -318,7 +318,7 @@ def test_pooled_reliability_carries_its_independence_caveat(session):
     r = A.run(session.study, "gtheory", {"map": "fnirs / NBack / hbo_beta/task"}, id=1)
     text = " ".join(m.text for m in r.messages)
     assert "assumes residuals independent across elements" in text
-    assert "session artefacts" in text
+    assert "session artefacts" in text and "can still be inflated" in text
 
 
 def test_launch_is_private_by_default_and_overridable():
@@ -328,3 +328,13 @@ def test_launch_is_private_by_default_and_overridable():
     assert args[args.index("--browser.gatherUsageStats") + 1] == "false"
     mine = streamlit_args(["--server.address", "0.0.0.0"])
     assert mine.count("--server.address") == 1 and "0.0.0.0" in mine
+
+
+def test_intervention_summary_does_not_claim_absence_of_confounding(session):
+    session.run_alignment()
+    dl = "fnirs:hbo_beta/task/dlPFC"
+    r = A.run(session.study, "intervention", {"measures": [dl], "n_boot": 50, "n_perm": 50, "seed": 0}, id=1)
+    assert r.error is None, r.error
+    text = " ".join(r.summary)
+    assert "confounded:" not in text
+    assert "not absence of confounding" in text

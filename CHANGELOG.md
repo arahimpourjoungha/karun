@@ -6,6 +6,23 @@ All notable changes to `karun` (called `precisionwear` up to 0.3.2) are listed h
 
 ## [Unreleased]
 
+## [0.5.3] - 2026-12-23
+
+### Changed
+- The interface's G-theory caveat no longer says that the one-element R_c is
+  free of the independence assumption: it avoids the assumed noise reduction
+  from averaging but is still inflated by correlated residuals and shared
+  session artefacts.
+- The interface's intervention summary reports whether shared period effects
+  are estimable by design instead of "confounded: True/False", and states the
+  assumptions that separating treatment from time still needs.
+- The analyses stage explains that a passed design check means an analysis is
+  allowed, not that it is well powered or calibrated.
+
+### Validation
+- E3 robustness figure: a legend in both heterogeneous-autocorrelation panels
+  and clearer labels for the per-person error rates (results unchanged).
+
 ## [0.5.2] - 2026-12-23
 
 ### Added
@@ -215,7 +232,8 @@ All notable changes to `karun` (called `precisionwear` up to 0.3.2) are listed h
   multilevel VAR, leakage-safe multimodal forecasting, and a generative
   simulator with planted ground truth.
 
-[Unreleased]: https://github.com/arahimpourjoungha/karun/compare/v0.5.2...HEAD
+[Unreleased]: https://github.com/arahimpourjoungha/karun/compare/v0.5.3...HEAD
+[0.5.3]: https://github.com/arahimpourjoungha/karun/compare/v0.5.2...v0.5.3
 [0.5.2]: https://github.com/arahimpourjoungha/karun/compare/v0.5.1...v0.5.2
 [0.5.1]: https://github.com/arahimpourjoungha/karun/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/arahimpourjoungha/karun/compare/v0.4.4...v0.5.0

@@ -462,6 +462,9 @@ def stage_analyses(sess: Session) -> None:
             st.error(f"**refused**: {text}")
         else:
             st.warning(f"**withheld**: {text}")
+    if any(ch.ok for ch in checks):
+        st.caption("A green check means the design and the data allow the analysis, not that it is well powered "
+                   "or calibrated at this number of people and sessions.")
     if not checks:
         st.caption("This analysis checks its own preconditions (phases, staggering, lagged pairs) and says "
                    "when they are not met.")
