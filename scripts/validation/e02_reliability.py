@@ -51,6 +51,8 @@ estimated R_c over 31 channels is compared with it.
 """
 from __future__ import annotations
 
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
@@ -61,7 +63,9 @@ NAME = "e02_reliability"
 TITLE = "Reliability of change versus differences"
 OUTPUTS = {
     "e02_reliability.pdf/.png": "Figure E2: Rc/R1F double dissociation, recovery, precision vs sessions/elements, "
-                                "reliability curve vs Spearman-Brown, session planner vs planted.",
+                                "dependent channels and a shared session artefact.",
+    "e02_reliability_planning.pdf/.png": "Figure E2, session planning: reliability curve vs Spearman-Brown, "
+                                         "session planner vs planted.",
     "e02_dissociation.csv": "Per replicate: measure (state/trait), estimated Rc_single, R1F_single, fingerprint "
                             "accuracy, planted Rc_single, R1F_single.",
     "e02_recovery.csv": "Per replicate with random variance components: planted and estimated Rc_single, R1F_single.",
@@ -249,7 +253,9 @@ def run(ctx: C.Context) -> dict:
 
 
 def plot(ctx, D, R, P, PL, curve, DEP) -> None:
-    fig, axes = style.figure(3, 4, height=6.6)
+    """Two figures: the coefficients (main text) and session planning (supplement)."""
+    fig, axes = style.figure(2, 4, height=4.5)
+    fig2, axes2 = style.figure(1, 3, height=2.3)
     colors = {"state": style.SERIES[0], "trait": style.SERIES[1]}
 
     ax = axes[0]
@@ -306,7 +312,7 @@ def plot(ctx, D, R, P, PL, curve, DEP) -> None:
     ax.set_ylim(0, 1)
     ax.legend(loc="lower right", fontsize=5.5)
 
-    ax = axes[5]
+    ax = axes2[0]
     cur = curve[curve["overlap"] == 0]
     over = curve[curve["overlap"] > 0]
     ax.plot(cur["k"], cur["r"], color=style.SERIES[0], marker="o", ms=3, label="observed r(k)")
@@ -321,7 +327,7 @@ def plot(ctx, D, R, P, PL, curve, DEP) -> None:
     ax.legend(loc="lower right", fontsize=5.5)
 
     ok = PL.dropna(subset=["rho"])
-    ax = axes[6]
+    ax = axes2[1]
     ax.errorbar(ok["rho_true"], ok["rho"], yerr=C.yerr(ok["rho"], ok["rho_lo"], ok["rho_hi"]), fmt="o",
                 ms=2.5, color=style.SERIES[0], elinewidth=0.4, alpha=0.35)
     style.identity(ax, 0, 1)
@@ -329,7 +335,7 @@ def plot(ctx, D, R, P, PL, curve, DEP) -> None:
     ax.set_ylabel("planner ρ (split band)")
     ax.set_title("Single-session reliability")
 
-    ax = axes[7]
+    ax = axes2[2]
     kk = ok[np.isfinite(ok["k_needed"]) & np.isfinite(ok["k_true"])]
     ax.errorbar(kk["k_true"], kk["k_needed"], yerr=C.yerr(kk["k_needed"], kk["k_lo"], kk["k_hi"]),
                 fmt="o", ms=2.5, color=style.SERIES[0], elinewidth=0.4, alpha=0.35)
@@ -343,7 +349,7 @@ def plot(ctx, D, R, P, PL, curve, DEP) -> None:
     ax.set_ylabel("planner k* (split band)")
     ax.set_title("Session planner")
 
-    ax = axes[8]
+    ax = axes[5]
     for j, a in enumerate(DEP_A):
         q = DEP[DEP.a == a].groupby("L")
         x = q["Rc"].mean().index.to_numpy()
@@ -358,7 +364,7 @@ def plot(ctx, D, R, P, PL, curve, DEP) -> None:
     ax.set_ylim(0, 1.02)
     ax.legend(loc="lower left", fontsize=5.2)
 
-    ax = axes[9]
+    ax = axes[6]
     q = DEP[DEP.a == 0].groupby("L")["k_eff"].mean()
     ax.bar(np.arange(len(q)), q.to_numpy(), color=style.SERIES[0], width=0.6)
     for x, v in enumerate(q.to_numpy()):
@@ -367,10 +373,20 @@ def plot(ctx, D, R, P, PL, curve, DEP) -> None:
     ax.set_xlabel("residual correlation length L (mm)")
     ax.set_ylabel("effective independent channels")
     ax.set_title("31 channels are fewer")
-    for ax in axes[10:]:
-        ax.axis("off")
-    style.label_panels(axes[:10])
+    axes[7].axis("off")
+    style.label_panels(axes[:7])
     ctx.figure(fig, NAME)
+    style.label_panels(axes2)
+    ctx.figure(fig2, f"{NAME}_planning")
+
+
+def replot(results: Path, figures: Path) -> None:
+    """Redraw both figures from the saved tables, without rerunning the simulations."""
+    from types import SimpleNamespace
+    t = {k: pd.read_csv(results / f"e02_{k}.csv")
+         for k in ("dissociation", "recovery", "precision", "planner", "curve", "dependence")}
+    ctx = SimpleNamespace(figure=lambda fig, name: style.save(fig, name, figures))
+    plot(ctx, t["dissociation"], t["recovery"], t["precision"], t["planner"], t["curve"], t["dependence"])
 
 
 if __name__ == "__main__":

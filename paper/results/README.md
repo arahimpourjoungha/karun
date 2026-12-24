@@ -27,7 +27,8 @@ Script: `scripts/validation/e01_design.py`
 
 Script: `scripts/validation/e02_reliability.py`
 
-- `e02_reliability.pdf/.png`: Figure E2: Rc/R1F double dissociation, recovery, precision vs sessions/elements, reliability curve vs Spearman-Brown, session planner vs planted.
+- `e02_reliability.pdf/.png`: Figure E2: Rc/R1F double dissociation, recovery, precision vs sessions/elements, dependent channels and a shared session artefact.
+- `e02_reliability_planning.pdf/.png`: Figure E2, session planning: reliability curve vs Spearman-Brown, session planner vs planted.
 - `e02_dissociation.csv`: Per replicate: measure (state/trait), estimated Rc_single, R1F_single, fingerprint accuracy, planted Rc_single, R1F_single.
 - `e02_recovery.csv`: Per replicate with random variance components: planted and estimated Rc_single, R1F_single.
 - `e02_precision.csv`: Per replicate: varied factor (sessions or elements), its value, estimated and planted Rc and R1F over the elements used.
