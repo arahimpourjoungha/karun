@@ -6,6 +6,21 @@ All notable changes to `karun` (called `precisionwear` up to 0.3.2) are listed h
 
 ## [Unreleased]
 
+## [0.5.4] - 2026-12-27
+
+### Added
+- `scripts/realdata/intergensynchrony.py`: the fNIRS analyses on repeated real
+  recordings (InterGenSynchrony, OpenNeuro ds008192, CC0; 122 adults, six
+  weekly sessions with a wireless fNIRS cap): design gate, reliability of
+  change and of differences for single elements and pooled maps,
+  fingerprinting with and without short-separation correction, regional ICCs,
+  and growth and coupling of closeness ratings with serially correlated
+  residuals and people nested in pairs. Reads SNIRF files with
+  `wnirs.io.read_snirf`.
+
+### Changed
+- Requires `wnirs>=0.2.3` (SNIRF reader).
+
 ### Fixed
 - Without the `[ml]` extra, the forecasting models, `SequenceModel` and
   `fit_var(..., penalty="lasso")` now raise `MissingExtraError` (an
@@ -244,7 +259,8 @@ All notable changes to `karun` (called `precisionwear` up to 0.3.2) are listed h
   multilevel VAR, leakage-safe multimodal forecasting, and a generative
   simulator with planted ground truth.
 
-[Unreleased]: https://github.com/arahimpourjoungha/karun/compare/v0.5.3...HEAD
+[Unreleased]: https://github.com/arahimpourjoungha/karun/compare/v0.5.4...HEAD
+[0.5.4]: https://github.com/arahimpourjoungha/karun/compare/v0.5.3...v0.5.4
 [0.5.3]: https://github.com/arahimpourjoungha/karun/compare/v0.5.2...v0.5.3
 [0.5.2]: https://github.com/arahimpourjoungha/karun/compare/v0.5.1...v0.5.2
 [0.5.1]: https://github.com/arahimpourjoungha/karun/compare/v0.5.0...v0.5.1
