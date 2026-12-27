@@ -110,6 +110,17 @@ resting heart rate, several weeks for sleep and mood) and which day-level
 measures track mood within people but not between them. Download the archive,
 then pass the path of `daily_fitbit_sema_df_unprocessed.csv` with `--csv`.
 
+`scripts/realdata/intergensynchrony.py` runs the fNIRS analyses on
+[InterGenSynchrony](https://doi.org/10.18112/openneuro.ds008192.v1.0.5) (CC0),
+122 adults recorded with a wireless fNIRS cap in six weekly sessions. It
+reports the design gate's decisions, the reliability of change and of
+differences for single channels and pooled maps, fingerprinting with and
+without short-separation correction, regional test-retest ICCs, and the growth
+and coupling of closeness ratings. It reads the SNIRF files with
+`wnirs.io.read_snirf` (`pip install "wnirs[snirf]>=0.2.3"`). Download only the
+`sub-*` folders and `sourcedata/hyperscanning/selfreport` (about 2.8 GB), then
+pass the dataset folder with `--bids`.
+
 ## Install
 
 ```bash
