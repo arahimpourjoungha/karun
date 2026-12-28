@@ -121,6 +121,20 @@ and coupling of closeness ratings. It reads the SNIRF files with
 `sub-*` folders and `sourcedata/hyperscanning/selfreport` (about 2.8 GB), then
 pass the dataset folder with `--bids`.
 
+`scripts/realdata/stieger2021_process.py` and `stieger2021_analyse.py` run
+the EEG analyses on the brain-computer interface learning dataset of
+[Stieger, Engel & He (2021)](https://doi.org/10.6084/m9.figshare.13123148):
+62 adults with up to 11 laboratory EEG sessions each, 33 of them trained in
+mindfulness between the first and second session. No licence is stated; cite
+Stieger et al. (2021, *Scientific Data*) and Stieger et al. (2020, *Cerebral
+Cortex*). The release is 377 GB, so the first script downloads one session at
+a time, saves session-level EEG features, alpha connectivity (wPLI, imaginary
+coherency, coherence, PLV) and BCI accuracy, and deletes the raw file; the
+second merges the sessions and reports the design gate's decisions,
+reliability and fingerprinting of robust against zero-lag connectivity,
+test-retest ICCs, learning curves by arm, change detection and coupling of
+alpha power with accuracy.
+
 ## Install
 
 ```bash
