@@ -6,6 +6,21 @@ All notable changes to `karun` (called `precisionwear` up to 0.3.2) are listed h
 
 ## [Unreleased]
 
+## [0.5.5] - 2026-12-28
+
+### Added
+- `scripts/realdata/stieger2021_process.py` and `stieger2021_analyse.py`: the
+  EEG analyses on repeated real recordings (the brain-computer interface
+  learning dataset of Stieger, Engel & He, 2021; 62 adults with up to 11
+  laboratory EEG sessions, 33 trained in mindfulness after the first). The
+  first streams the 377 GB release one session at a time and keeps
+  session-level features, alpha connectivity and BCI accuracy; the second
+  reports the design gate, reliability and fingerprinting of robust against
+  zero-lag connectivity, ICCs, learning curves by arm, change detection and
+  coupling.
+
+No estimator changed.
+
 ## [0.5.4] - 2026-12-27
 
 ### Added
