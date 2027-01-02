@@ -26,7 +26,7 @@ repeated multimodal N-of-1 data*. Up to version 0.3.2 the package was called
                                          │
    longitudinal   reliability of change (R_c) vs of differences (R_1F), IIV,
                   change detection, growth curves, session planner
-   coupling       within- vs between-person, lagged, phase-moderated
+   coupling       within- vs between-person, lagged, phase-moderated, time-varying
    intervention   phase effects, time-confound diagnostic, stepped-wedge model,
                   early response, cross-validated feature selection, multiverse
    dynamics       person-specific and multilevel VAR, cross-modal lagged chains
@@ -227,9 +227,9 @@ See [docs/gui.md](docs/gui.md).
 | `fnirs` | adapter from `wnirs` recordings to features, maps and PFC-region summaries |
 | `eeg` | OpenBCI/CSV readers, montages, preprocessing, band power, peak alpha, asymmetry, aperiodic exponent, connectivity (wPLI, imaginary coherence, orthogonalised AEC, …) |
 | `design` | design inference, the analysis catalogue that gates every analysis, and a CONSORT-style study flow (enrolled → sessions → usable after QC, per phase) |
-| `longitudinal` | reliability curve, fingerprinting, ICC, G-theory, IIV, change detection, growth curves, state/trait, session planner, mixed models with continuous-time AR(1) residuals, location-scale models of within-person variability |
-| `coupling` | within/between coupling, per-person correlations, rmcorr, lagged coupling, phase moderation |
-| `intervention` | phase effects with permutation baselines, time-confound diagnostic, order-adjusted and stepped-wedge estimators, domain comparison, early response, cross-validated responsive features, multiverse, EZ-diffusion features, interrupted time series (level and slope change), clinically interpretable effect sizes (AUC, success-rate difference, NNT) |
+| `longitudinal` | reliability curve, fingerprinting, ICC, G-theory, IIV, change detection, growth curves, state/trait, state/trait/error of multi-item scales with state carry-over, session planner, mixed models with continuous-time AR(1) residuals, location-scale models of within-person variability |
+| `coupling` | within/between coupling, per-person correlations, rmcorr, lagged coupling, phase moderation, time-varying coupling (TVEM) |
+| `intervention` | phase effects with permutation baselines, time-confound diagnostic, order-adjusted and stepped-wedge estimators, domain comparison, early response, cross-validated responsive features, multiverse, EZ-diffusion and ex-Gaussian RT features, interrupted time series (level and slope change), clinically interpretable effect sizes (AUC, success-rate difference, NNT) |
 | `dynamics` | person-specific VAR(p) with bootstrap and surrogate tests, multilevel VAR(1), cross-modal lagged chains |
 | `ml` | daily panels, leakage guards, idiographic / pooled / sequence models, forward-chaining and leave-one-subject-out evaluation, modality ablation |
 | `simulate` | generative multimodal study with planted ground truth, presets (null, demo, confounded, staggered), raw-file writers |

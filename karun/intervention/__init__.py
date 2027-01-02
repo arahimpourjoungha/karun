@@ -15,6 +15,7 @@ tracking    cross-validated responsive features, their time course and lags
 multiverse  one effect across every defensible pipeline
 maps        treatment - baseline maps with a per-channel session rule
 ddm         EZ-diffusion parameters per session as features
+exgauss     ex-Gaussian RT parameters (mu, sigma, tau) per session as features
 its         interrupted time series: change in level and slope at the switch,
             per person (autocorrelation-corrected) and across people
 clinical    effect sizes as AUC, success-rate difference and NNT
@@ -25,6 +26,7 @@ from .clinical import (EffectInterpretation, auc_mann_whitney, auc_to_d, auc_to_
 from .confound import (DesignDiagnostic, design_diagnostic, multilevel_phase_effect, order_adjusted_effects,
                        within_phase_trends)
 from .ddm import CeilingWarning, ddm_features
+from .exgauss import exgauss_features, fit_exgauss
 from .domains import DEFAULT_DOMAINS, DomainComparison, clinical_change, domain_comparison
 from .early import EarlyResponse, early_response
 from .its import interrupted_time_series, multilevel_its, segmented_regression
@@ -39,7 +41,8 @@ __all__ = [
     "effect_translation", "interpret_effect", "interrupted_time_series", "multilevel_its", "segmented_regression",
     "srd_to_nnt",
     "MultiverseResult", "PhaseMaps", "ResponsiveSelection", "TimeConfoundWarning", "UnidentifiedEffectError",
-    "clinical_change", "ddm_features", "design_diagnostic", "domain_comparison", "early_response", "hedges_g",
+    "clinical_change", "ddm_features", "design_diagnostic", "exgauss_features", "fit_exgauss",
+    "domain_comparison", "early_response", "hedges_g",
     "multilevel_phase_effect", "multiverse", "options", "order_adjusted_effects", "phase_effects", "phase_maps",
     "response_lags", "responsive_features", "track_features", "within_phase_trends",
 ]

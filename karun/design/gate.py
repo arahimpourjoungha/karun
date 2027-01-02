@@ -98,6 +98,9 @@ for _r in (
                 needs_order=True),
     Requirement("state_trait", MULTI_PERSON, 3, 2,
                 "Within-person (state) versus between-person (trait) share of a feature's variance."),
+    Requirement("state_trait_error", MULTI_PERSON, 3, 2,
+                "Trait, occasion-specific state and measurement error of a multi-item scale "
+                "(latent state-trait decomposition)."),
     Requirement("session_planner", PRECISION, 4, 1,
                 "Sessions needed to reach a target reliability, from the reliability curve."),
     Requirement("coupling", PRECISION, 5, 1,
@@ -114,6 +117,9 @@ for _r in (
                 "Coupling of one feature at session t with another at t + k.", needs_order=True),
     Requirement("phase_moderation", PRECISION, 6, 1,
                 "Whether within-person coupling differs between two phases.", needs_phase=True),
+    Requirement("time_varying_coupling", PRECISION, 10, 1,
+                "Within-person coupling as a smooth function of time (time-varying effect model).",
+                needs_order=True),
     Requirement("interrupted_time_series", PRECISION, 8, 1,
                 "Per-person segmented regression: change in level and in slope at the treatment switch, "
                 "with autocorrelation-corrected standard errors.", needs_order=True, needs_phase=True),

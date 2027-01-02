@@ -6,6 +6,28 @@ All notable changes to `karun` (called `precisionwear` up to 0.3.2) are listed h
 
 ## [Unreleased]
 
+## [0.6.0] - 2027-01-01
+
+### Added
+- `coupling.time_varying_coupling`: within-person coupling as a smooth
+  function of time (a time-varying effect model on a cubic B-spline basis),
+  with the time trend of the outcome removed, a pointwise 95% band, and a
+  likelihood-ratio test against constant coupling; optional AR(1)/CAR(1)
+  residuals. Gated: 10 ordered sessions per person. In simulations with a
+  constant coupling the test rejected at 4.5-8% at a nominal 5%.
+- `longitudinal.state_trait_error`: trait, occasion-specific state,
+  item-specific trait and measurement error of a multi-item scale from the
+  persons x occasions x items decomposition (the variance-component
+  counterpart of latent state-trait models), for one item and for the item
+  mean, with consistency and occasion specificity; and the state's lag-1
+  carry-over corrected for measurement error and for person-mean centring
+  (the trait-state-occasion question). Gated: two people.
+- `intervention.exgauss_features` and `fit_exgauss`: ex-Gaussian reaction-time
+  parameters (mu, sigma, tau) per subject, session and task, by maximum
+  likelihood, as Study features.
+
+No existing estimator changed.
+
 ## [0.5.5] - 2026-12-28
 
 ### Added

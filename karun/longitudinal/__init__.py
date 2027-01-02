@@ -8,7 +8,8 @@ reliability of within-person change versus between-person differences
 treatment, time or traits change how much people fluctuate (location-scale
 models, :func:`location_scale`), change
 detection (:func:`change_detection`), growth curves (:func:`growth_curve`),
-the state/trait split of features (:func:`state_trait`) and session planning
+the state/trait split of features (:func:`state_trait`), and of a multi-item scale into
+trait, state and measurement error (:func:`state_trait_error`) and session planning
 (:func:`plan_sessions`). Every analysis passes the design gate
 (:mod:`karun.design`) first.
 """
@@ -23,6 +24,7 @@ from .mixed_ar import ArMixedFit, fit_mixed_ar, lr_test
 from .planner import SessionPlan, plan_sessions, sessions_for, spearman_brown
 from .reliability import fingerprint, icc_curve, reliability_curve
 from .state_trait import StateTrait, state_trait
+from .state_trait_error import StateTraitError, state_trait_error
 from .variability import ORDER_BEARING, ORDER_FREE, SessionGapWarning, iv_metrics
 
 __all__ = [
@@ -32,4 +34,5 @@ __all__ = [
     "SessionPlan", "StateTrait", "change_detection", "feature_wide", "fingerprint", "fit_named", "growth_curve",
     "gtheory", "icc_curve", "iv_metrics", "long_table", "plan_sessions", "reliability_curve",
     "resolve_features", "session_measures", "sessions_for", "spearman_brown", "state_trait",
+    "StateTraitError", "state_trait_error",
 ]
